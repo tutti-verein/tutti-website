@@ -13,6 +13,9 @@ Website des Projekts Tutti (Repo `Tutti`, Apps in `tutti-ios` und `tutti-android
 
 Noch kein Code. Technik und Betrieb werden mit dem ersten Inhalt festgelegt.
 
+Aufbau, Phasen und offene Entscheidungen stehen in [docs/projektplan.md](docs/projektplan.md), der Gesamtplan für
+Server, Apps, Website und Demo in Tutti unter `docs/veroeffentlichung.md`.
+
 ## Befehle
 
 Noch kein Code, keine Tests und kein Lint. Die Befehle kommen mit dem ersten Code hierher.
