@@ -1,0 +1,72 @@
+---
+/**
+ * Privacy policy of the website itself (GitHub Pages as host, no cookies, no tracking). The apps
+ * have their own: src/pages/datenschutz/app.astro. Draft text, no legal advice.
+ */
+import DraftNotice from "../../components/site/DraftNotice.astro";
+import Owner from "../../components/site/Owner.astro";
+import Site from "../../layouts/Site.astro";
+import { href, legal } from "../../lib/site-data";
+---
+
+<Site title="Datenschutz" description="Datenschutzerklärung der Website des Projekts Tutti: keine Cookies, kein Tracking.">
+  <h1>Datenschutzerklärung der Website</h1>
+  <DraftNotice />
+  <p>Stand: {legal.updated}. Für die Apps gilt die <a href={href("/datenschutz/app/")}>Datenschutzerklärung der Apps</a>.</p>
+
+  <h2>Verantwortlicher</h2>
+  <Owner />
+
+  <h2>Kurz gesagt</h2>
+  <ul>
+    <li>Diese Website setzt keine Cookies und nutzt keine Analyse- oder Trackingdienste.</li>
+    <li>Sie lädt keine Inhalte von fremden Servern, auch keine Schriften und keine eingebetteten Videos.</li>
+    <li>Sie hat keine Formulare. Wer uns schreibt, tut das per E-Mail.</li>
+  </ul>
+
+  <h2>Hosting bei GitHub Pages</h2>
+  <p>
+    Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA
+    94107, USA. Beim Aufruf einer Seite verarbeitet GitHub technisch notwendige Daten, insbesondere die IP-Adresse, den
+    Zeitpunkt, die aufgerufene Adresse und die Angaben des Browsers, um die Seite auszuliefern und vor Missbrauch zu
+    schützen. Wir haben auf diese Daten keinen Zugriff.
+  </p>
+  <p>
+    Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website
+    (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-US Data
+    Privacy Framework zertifiziert (Art. 45 DSGVO). Einzelheiten stehen in der Datenschutzerklärung von GitHub.
+  </p>
+
+  <h2>Gespeicherte Einstellung im Browser</h2>
+  <p>
+    Die Website speichert in deinem Browser zwei Einstellungen der Darstellung: den Farbmodus (hell, dunkel oder wie
+    im System) im lokalen Speicher (<code>localStorage</code>) und in der Dokumentation, welche Bereiche der
+    Seitenleiste aufgeklappt sind, im Sitzungsspeicher (<code>sessionStorage</code>, gelöscht beim Schließen des Tabs).
+    Beide Angaben verlassen dein Gerät nicht und werden nicht ausgewertet. Sie sind nötig, damit die Seiten so
+    erscheinen, wie du sie eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Cookies setzt die Website nicht. Du kannst die
+    Angaben über die Einstellungen deines Browsers löschen.
+  </p>
+
+  <h2>Kontakt per E-Mail</h2>
+  <p>
+    Schreibst du uns eine E-Mail, verarbeiten wir deine Adresse und den Inhalt, um zu antworten (Art. 6 Abs. 1 lit. f
+    DSGVO). Wir löschen die Nachricht, wenn die Anfrage erledigt ist und keine Aufbewahrungspflicht besteht.
+  </p>
+
+  <h2>Links zu GitHub</h2>
+  <p>
+    Links zum Quellcode, zu Issues und Releases führen zu GitHub. Erst wenn du einem solchen Link folgst, gelten dort die
+    Bedingungen und die Datenschutzerklärung von GitHub.
+  </p>
+
+  <h2>Deine Rechte</h2>
+  <p>
+    Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
+    Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine Verarbeitung auf Grundlage
+    berechtigter Interessen (Art. 21). Schreib dazu an die oben genannte Adresse.
+  </p>
+  <p>
+    Du kannst dich außerdem bei einer Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der für uns zuständigen:
+    {legal.authority.name}{legal.authority.url && <>, <span>{legal.authority.url}</span></>}.
+  </p>
+</Site>

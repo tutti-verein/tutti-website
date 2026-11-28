@@ -1,0 +1,46 @@
+---
+/**
+ * Replaces the edit link of Starlight at the end of a documentation page. Reference pages copied
+ * by scripts/sync-sources.mjs name their origin here, small and in gray: repository, file and
+ * release, linked to the file on GitHub. Hand-written guides show nothing.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+const { source } = Astro.locals.starlightRoute.entry.data;
+---
+
+{
+  source && (
+    <p class="tutti-source print:hidden">
+      <Icon name="github" size="1em" />
+      <span>
+        Quelle: <a href={source.url}>{source.repo}, {source.file}</a> · Stand {source.ref}
+      </span>
+    </p>
+  )
+}
+
+<style>
+  .tutti-source {
+    display: flex;
+    gap: 0.4rem;
+    align-items: flex-start;
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  /* Beside the first line when the text wraps on narrow screens */
+  .tutti-source :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2em;
+  }
+
+  .tutti-source a {
+    color: inherit;
+  }
+
+  .tutti-source a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

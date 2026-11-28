@@ -1,0 +1,45 @@
+# Questions on the support pages, German on /support/, English on /en/support/.
+
+- id: kosten
+  question: Was kostet Tutti?
+  answer: Nichts. Tutti ist Open Source unter der AGPL. Der Verein betreibt es auf einem eigenen Server und zahlt nur dessen Kosten.
+
+- id: daten
+  question: Wo liegen die Daten meines Vereins?
+  answer: Auf dem Server, auf dem euer Verein Tutti betreibt. Die Apps sprechen nur mit diesem Server. Das Projekt hat keinen Zugriff auf die Daten.
+
+- id: anmeldung
+  question: Wie melden sich die Mitglieder an?
+  answer: Über einen Anmeldeanbieter, den der Verein betreibt oder nutzt, etwa PocketID, Authentik, Authelia oder Microsoft Entra ID. Tutti speichert keine Passwörter.
+
+- id: mitglied
+  question: Ich habe mich angemeldet, sehe aber nichts. Was nun?
+  answer: Anmelden allein macht noch nicht zum Mitglied. Der Vorstand deiner Gruppe nimmt dich unter Verwaltung → Mitglieder auf, danach siehst du die Noten.
+
+- id: app
+  question: Wie verbinde ich die App mit unserem Server?
+  answer: Auf deiner Profilseite in Tutti steht ein QR-Code. Scanne ihn mit der App, sie übernimmt die Adresse des Servers. Alternativ gibst du die Adresse von Hand ein.
+
+- id: fehler
+  question: Wo melde ich einen Fehler?
+  answer: Im Repository auf GitHub über „Issues“. Sicherheitslücken bitte vertraulich melden, wie in SECURITY.md beschrieben.
+
+- id: en-cost
+  lang: en
+  question: What does Tutti cost?
+  answer: Nothing. Tutti is open source under the AGPL. A club runs it on its own server and pays only for that server.
+
+- id: en-data
+  lang: en
+  question: Where is the data of my club stored?
+  answer: On the server where your club runs Tutti. The apps talk only to that server. The project has no access to the data.
+
+- id: en-app
+  lang: en
+  question: How do I connect the app to our server?
+  answer: Your profile page in Tutti shows a QR code. Scan it with the app and it takes over the address of the server. You can also enter the address by hand.
+
+- id: en-bug
+  lang: en
+  question: Where do I report a bug?
+  answer: In the repository on GitHub under “Issues”. Please report security issues confidentially as described in SECURITY.md.

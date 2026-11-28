@@ -1,0 +1,31 @@
+---
+/**
+ * Name, address and e-mail of the responsible person from src/data/legal.yaml, as an address block.
+ *
+ * @prop email Show the e-mail address too.
+ */
+import { legal } from "../../lib/site-data";
+
+interface Props {
+  email?: boolean;
+}
+
+const { email = true } = Astro.props;
+const { owner } = legal;
+---
+
+<address>
+  {owner.name}<br />
+  {owner.street}<br />
+  {owner.postcode}
+  {owner.city}<br />
+  {owner.country}
+  {
+    email && (
+      <>
+        <br />
+        E-Mail: <a href={`mailto:${owner.email}`}>{owner.email}</a>
+      </>
+    )
+  }
+</address>

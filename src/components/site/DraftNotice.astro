@@ -1,0 +1,25 @@
+---
+/**
+ * Notice on the legal pages while src/data/legal.yaml is not approved. The Pages workflow does
+ * not publish in that state (scripts/check-release.mjs); the notice is for previews and local builds.
+ *
+ * @prop lang Language of the notice.
+ */
+import { legal } from "../../lib/site-data";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+---
+
+{
+  !legal.approved && (
+    <p class="notice notice--draft" role="note">
+      {lang === "en"
+        ? "Draft: this text has not been approved yet and still contains placeholders."
+        : "Entwurf: Dieser Text ist noch nicht freigegeben und enthält Platzhalter."}
+    </p>
+  )
+}

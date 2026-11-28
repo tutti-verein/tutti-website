@@ -1,0 +1,51 @@
+---
+/**
+ * The native apps: what they do, how to set them up and where to get them (src/data/apps.yaml).
+ * The address stays the same, it is in the store entries.
+ */
+import StoreButton from "../components/site/StoreButton.astro";
+import Site from "../layouts/Site.astro";
+import { apps, href } from "../lib/site-data";
+---
+
+<Site title="Apps" description="Die Apps von Tutti für iPhone, iPad, Mac und Android: Noten und Setlists offline, Einrichtung per QR-Code.">
+  <p class="eyebrow">Apps</p>
+  <h1>Tutti auf dem Handy und Tablet</h1>
+  <p class="lead">
+    Die Apps verbinden sich mit dem Tutti-Server eures Vereins. Noten, Setlists und eure Mappe sind auch ohne Netz
+    dabei, etwa im Probenraum oder auf der Bühne.
+  </p>
+
+  <div class="cards" style="margin-top: 2rem">
+    {
+      apps.map((app) => (
+        <article class="card">
+          <h2>{app.name}</h2>
+          <p class="muted">{app.platforms}</p>
+          <p>{app.summary}</p>
+          <div class="actions">
+            <StoreButton app={app} />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2>Einrichten</h2>
+  <ol>
+    <li>Meldet euch im Browser bei Tutti an und öffnet eure Profilseite.</li>
+    <li>Dort steht ein QR-Code. Scannt ihn mit der App, sie übernimmt die Adresse des Servers.</li>
+    <li>Meldet euch in der App an, wie im Browser über den Anmeldeanbieter eures Vereins.</li>
+  </ol>
+  <p>
+    Ohne Kamera geht auch die Adresse von Hand. Zeigt die Profilseite keinen QR-Code, hat der Betreiber die App für
+    diesen Server noch nicht eingeschaltet. Wie das geht, steht in der <a href={href("/docs/apps/")}>Dokumentation</a>.
+  </p>
+
+  <h2>Datenschutz</h2>
+  <p>
+    Die Apps senden Daten nur an den Server, den ihr eintragt. Sie enthalten keine Werbung, kein Tracking und keine
+    Analysedienste. Einzelheiten stehen in der <a href={href("/datenschutz/app/")}>Datenschutzerklärung der Apps</a>
+    (<a href={href("/en/privacy/app/")} hreflang="en">English</a>).
+  </p>
+</Site>

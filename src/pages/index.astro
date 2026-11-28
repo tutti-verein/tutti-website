@@ -1,0 +1,178 @@
+---
+/**
+ * Start page: what Tutti is in one sentence, the main functions, screenshots, how a club gets
+ * started, the apps and why it is self-hosted. Texts and lists come from src/data/.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+import icon from "../assets/brand/tutti-icon.svg";
+import Screenshot from "../components/site/Screenshot.astro";
+import StoreButton from "../components/site/StoreButton.astro";
+import Site from "../layouts/Site.astro";
+import { apps, features, generatedFile, href, screenshots, site } from "../lib/site-data";
+
+const highlights = features.filter((feature) => feature.highlight);
+// Only screenshots whose files exist after the sync; the hero takes the ones marked "hero"
+const shots = screenshots.filter((shot) => generatedFile(shot.light));
+const desktop = shots.find((shot) => shot.hero && shot.device === "desktop");
+const phone = shots.find((shot) => shot.hero && shot.device === "phone");
+const phones = shots.filter((shot) => shot.device === "phone").slice(0, 2);
+const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desktop").slice(0, 2);
+---
+
+<Site wide>
+  <section class="hero">
+    <div class="hero__inner">
+      <div>
+        <p class="hero__badge">Open Source · selbst gehostet · ohne Tracking</p>
+        <h1>{site.claim}</h1>
+        <p class="lead">{site.description}</p>
+        <div class="actions">
+          {
+            site.demo && (
+              <a class="button button--primary" href={site.demo}>
+                Demo ausprobieren
+              </a>
+            )
+          }
+          <a class:list={["button", site.demo ? "button--secondary" : "button--primary"]} href={href("/selbst-hosten/")}>
+            Selbst hosten
+          </a>
+          <a class="button button--secondary" href={href("/docs/")}>Zur Dokumentation</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        {
+          desktop ? (
+            <>
+              <Screenshot shot={desktop} caption={false} eager />
+              {phone && <Screenshot shot={phone} caption={false} eager />}
+            </>
+          ) : (
+            <img class="hero__icon" src={icon.src} alt="Tutti-Logo" width="256" height="256" />
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Funktionen</p>
+      <h2>Alles, was der Notenwart und der Vorstand brauchen</h2>
+      <p>Vom ersten Scan des Notenarchivs bis zur Mappe für das Konzert, vom Uniformlager bis zur Inventur.</p>
+    </div>
+    <div class="cards cards--3">
+      {
+        highlights.map((feature) => (
+          <article class="card">
+            <span class="card__icon">
+              <Icon name={feature.icon} size="1.4rem" />
+            </span>
+            <h3>{feature.title}</h3>
+            <p>{feature.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="actions">
+      <a class="button button--secondary" href={href("/funktionen/")}>Alle Funktionen</a>
+    </div>
+  </section>
+
+  {
+    gallery.length > 0 && (
+      <section class="section section--tinted">
+        <div class="section__inner">
+          <div class="section__head">
+            <p class="eyebrow">Einblick</p>
+            <h2>Hell, dunkel, Handy und Desktop</h2>
+            <p>Tutti folgt dem Farbmodus des Geräts. Die Screenshots zeigen die Demo-Daten mit erfundenen Vereinen.</p>
+          </div>
+          <div class="gallery">
+            {gallery.map((shot) => (
+              <Screenshot shot={shot} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">So geht's los</p>
+      <h2>In drei Schritten im Verein</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Server einrichten</h3>
+        <p>
+          Tutti läuft mit Docker auf dem eigenen Server oder einem kleinen VPS, zusammen mit Postgres. Das Image liegt
+          unter <code>{site.image}</code>.
+        </p>
+      </li>
+      <li>
+        <h3>Anmeldung anbinden</h3>
+        <p>Mitglieder melden sich über euren Anbieter an, etwa PocketID, Authentik, Authelia oder Microsoft Entra ID.</p>
+      </li>
+      <li>
+        <h3>Mitglieder aufnehmen</h3>
+        <p>Wer sich angemeldet hat, wird vom Vorstand aufgenommen und bekommt seine Rollen. Danach geht es los.</p>
+      </li>
+    </ol>
+    <div class="actions">
+      <a class="button button--primary" href={href("/selbst-hosten/")}>Anleitung zum Selbsthosten</a>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="section__inner split">
+      <div>
+        <p class="eyebrow">Apps</p>
+        <h2>Die Noten in der Tasche, auch ohne Netz</h2>
+        <p class="lead">
+          Die Apps für iPhone, iPad, Mac und Android verbinden sich mit dem Server eures Vereins. Einrichten per
+          QR-Code von der Profilseite.
+        </p>
+        <div class="actions">
+          {apps.map((app) => <StoreButton app={app} />)}
+        </div>
+        <p><a href={href("/app/")}>Mehr zu den Apps</a></p>
+      </div>
+      <div>
+        {phones.length > 0 && (
+          <div class="gallery gallery--phones">
+            {phones.map((shot) => (
+              <Screenshot shot={shot} caption={false} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Selbst gehostet</p>
+        <h2>Die Daten bleiben beim Verein</h2>
+        <p class="lead">
+          Tutti ist Open Source unter der AGPL. Ihr betreibt es selbst, niemand sonst sieht eure Noten, Mitglieder oder
+          Ausleihen.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li>Keine Werbung, kein Tracking, keine Analysedienste</li>
+        <li>Anmeldung über euren eigenen Anbieter, keine Passwörter in Tutti</li>
+        <li>Mehrere Gruppen eines Vereins in einer Installation, streng getrennt</li>
+        <li>Export des ganzen Vereins als ZIP, jederzeit</li>
+        <li>Offene JSON-API, vollständig dokumentiert</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <a class="button button--secondary" href={site.repository}>Quellcode auf GitHub</a>
+      <a class="button button--secondary" href={href("/docs/referenz/server/api/")}>API-Dokumentation</a>
+    </div>
+  </section>
+</Site>

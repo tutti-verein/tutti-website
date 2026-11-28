@@ -1,0 +1,60 @@
+/*
+ * Color tokens of the website, shared by the project pages and the documentation.
+ *
+ * The values are the neutral tokens and the accent "Petrol" of the Tutti interface
+ * (src/tutti/theme.py and tests/test_theme.py in the repository tutti), so the website looks like
+ * the app. The mode follows the attribute data-theme on <html>, which Starlight and
+ * src/layouts/Site.astro set from the same stored choice ("starlight-theme"); without
+ * JavaScript the system setting decides.
+ */
+
+:root,
+:root[data-theme="light"] {
+  --tutti-bg: #ffffff;
+  --tutti-bg-2: #f5f5f4;
+  --tutti-bg-3: #ebeae8;
+  --tutti-border: #dcdad6;
+  --tutti-text: #1c1b1a;
+  --tutti-text-muted: #5c5a56;
+  --tutti-accent: #0f766e;
+  --tutti-accent-hover: #046059;
+  --tutti-accent-text: #0b756d;
+  --tutti-accent-subtle: #e3f5f2;
+  --tutti-accent-border: #b6dad5;
+  --tutti-on-accent: #ffffff;
+  --tutti-shadow: 0 1px 2px rgb(28 27 26 / 6%), 0 8px 24px rgb(28 27 26 / 8%);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --tutti-bg: #161615;
+  --tutti-bg-2: #1f1f1d;
+  --tutti-bg-3: #2a2927;
+  --tutti-border: #3b3a37;
+  --tutti-text: #ecebe9;
+  --tutti-text-muted: #a7a5a0;
+  --tutti-accent: #0f766e;
+  --tutti-accent-hover: #046059;
+  --tutti-accent-text: #48a198;
+  --tutti-accent-subtle: #0e2f2c;
+  --tutti-accent-border: #22514c;
+  --tutti-on-accent: #ffffff;
+  --tutti-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --tutti-bg: #161615;
+    --tutti-bg-2: #1f1f1d;
+    --tutti-bg-3: #2a2927;
+    --tutti-border: #3b3a37;
+    --tutti-text: #ecebe9;
+    --tutti-text-muted: #a7a5a0;
+    --tutti-accent-text: #48a198;
+    --tutti-accent-subtle: #0e2f2c;
+    --tutti-accent-border: #22514c;
+    --tutti-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+    color-scheme: dark;
+  }
+}

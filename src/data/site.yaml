@@ -1,0 +1,66 @@
+# Settings of the project pages: names, links and contact addresses. Read by src/lib/site-data.ts,
+# which checks every field. An empty URL hides the button or link that needs it.
+
+name: Tutti
+tagline: Vereinsverwaltung für Musikvereine
+claim: Noten, Setlists und Inventar für deinen Verein.
+description: >-
+  Tutti ist die selbst gehostete Vereinsverwaltung für Musikvereine: Notensätze mit PDF-Stimmen,
+  Setlists mit Druckansicht, Inventar mit Ausgabe per Scan und Apps für iPhone, iPad und Android.
+  Open Source, ohne Tracking, die Daten bleiben beim Verein.
+
+repository: https://github.com/tutti-verein/tutti
+issues: https://github.com/tutti-verein/tutti/issues
+security: https://github.com/tutti-verein/tutti/blob/HEAD/SECURITY.md
+license: https://github.com/tutti-verein/tutti/blob/HEAD/LICENSE
+image: ghcr.io/tutti-verein/tutti
+# Public demo instance; empty until it runs
+demo: ""
+
+contact:
+  support: verein@makeitsystems.de
+  privacy: verein@makeitsystems.de
+
+# Main navigation of the project pages, in this order
+navigation:
+  - label: Funktionen
+    href: /funktionen/
+  - label: Apps
+    href: /app/
+  - label: Selbst hosten
+    href: /selbst-hosten/
+  - label: Dokumentation
+    href: /docs/
+  - label: Neuigkeiten
+    href: /neuigkeiten/
+
+# Links in the footer, grouped
+footer:
+  - title: Projekt
+    links:
+      - label: Funktionen
+        href: /funktionen/
+      - label: Apps
+        href: /app/
+      - label: Neuigkeiten
+        href: /neuigkeiten/
+      - label: Quellcode
+        href: https://github.com/tutti-verein/tutti
+  - title: Hilfe
+    links:
+      - label: Dokumentation
+        href: /docs/
+      - label: Support
+        href: /support/
+      - label: Fehler melden
+        href: https://github.com/tutti-verein/tutti/issues
+  - title: Rechtliches
+    links:
+      - label: Impressum
+        href: /impressum/
+      - label: Datenschutz
+        href: /datenschutz/
+      - label: Datenschutz der Apps
+        href: /datenschutz/app/
+      - label: Privacy policy (apps)
+        href: /en/privacy/app/

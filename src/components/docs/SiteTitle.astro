@@ -1,0 +1,17 @@
+---
+/**
+ * Site title of the documentation: Starlight's own title (logo and "Tutti", leads to the start
+ * page of the website) and next to it "Dokumentation", which leads to the start of the docs.
+ * Registered as override in astro.config.mjs (components.SiteTitle).
+ */
+import Default from "@astrojs/starlight/components/SiteTitle.astro";
+
+import { withBase } from "../../../scripts/lib/site.mjs";
+
+const docsHref = withBase("docs/");
+---
+
+<div class="tutti-docs-title">
+  <Default />
+  <a class="tutti-docs-label" href={docsHref}>Dokumentation</a>
+</div>

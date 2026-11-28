@@ -1,0 +1,48 @@
+# Screenshots of the web interface. The files come from the repository tutti (sources.yaml,
+# "files" of the source "server") and lie below public/generated/ after the sync. An entry whose
+# file is missing is left out, so the page also builds without the sources.
+# hero: shown large at the top of the start page (one desktop, one phone).
+# Only invented clubs (Stadtkapelle Beispielstadt, Brassband Musterhausen).
+
+- id: noten
+  hero: true
+  title: Noten
+  caption: Die Notenübersicht einer Gruppe mit Status der Besetzung.
+  light: server/docs/screenshots/noten-desktop-hell.png
+  dark: server/docs/screenshots/noten-desktop-dunkel.png
+  device: desktop
+
+- id: setlist
+  title: Setlist
+  caption: Eine Setlist mit Dauer, Notizen und Stimmen.
+  light: server/docs/screenshots/setlist-desktop-hell.png
+  dark: server/docs/screenshots/setlist-desktop-dunkel.png
+  device: desktop
+
+- id: verwaltung
+  title: Verwaltung
+  caption: Mitglieder, Rollen und Einstellungen der Gruppe.
+  light: server/docs/screenshots/verwaltung-desktop-hell.png
+  dark: server/docs/screenshots/verwaltung-desktop-dunkel.png
+  device: desktop
+
+- id: noten-handy
+  hero: true
+  title: Auf dem Handy
+  caption: Die Navigation liegt unten, alles bleibt mit einer Hand erreichbar.
+  light: server/docs/screenshots/noten-handy-hell.png
+  dark: server/docs/screenshots/noten-handy-dunkel.png
+  device: phone
+
+- id: setlist-handy
+  title: Setlist auf dem Handy
+  caption: Beim Auftritt die nächste Nummer im Blick.
+  light: server/docs/screenshots/setlist-handy-hell.png
+  dark: server/docs/screenshots/setlist-handy-dunkel.png
+  device: phone
+
+- id: druckansicht
+  title: Druckansicht
+  caption: Die A4-Druckansicht einer Setlist im Design der Gruppe, immer auf einer Seite.
+  light: server/docs/screenshots/druckansicht-desktop-hell.png
+  device: desktop

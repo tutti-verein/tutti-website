@@ -1,0 +1,33 @@
+---
+/**
+ * Impressum after § 5 DDG and § 18 Abs. 2 MStV. The data comes from src/data/legal.yaml and is
+ * filled in only by the human. Draft text, no legal advice.
+ */
+import DraftNotice from "../components/site/DraftNotice.astro";
+import Owner from "../components/site/Owner.astro";
+import Site from "../layouts/Site.astro";
+import { href } from "../lib/site-data";
+---
+
+<Site title="Impressum" description="Impressum der Website des Projekts Tutti.">
+  <h1>Impressum</h1>
+  <DraftNotice />
+
+  <h2>Angaben nach § 5 DDG</h2>
+  <Owner />
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <Owner email={false} />
+
+  <h2>Hinweis</h2>
+  <p>
+    Tutti ist ein privates, nicht kommerzielles Open-Source-Projekt. Die Website und die Apps stellen die Software vor
+    und helfen beim Einrichten. Für die Inhalte einer Tutti-Installation ist allein deren Betreiber verantwortlich, in der
+    Regel der jeweilige Verein.
+  </p>
+  <p>
+    Links auf andere Websites zeigen deren Stand zum Zeitpunkt der Verlinkung. Für ihre Inhalte sind ihre Betreiber
+    verantwortlich.
+  </p>
+  <p>Wie diese Website mit Daten umgeht, steht in der <a href={href("/datenschutz/")}>Datenschutzerklärung</a>.</p>
+</Site>

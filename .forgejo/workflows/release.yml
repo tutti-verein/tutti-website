@@ -1,0 +1,77 @@
+name: release
+
+# Creates a Git tag and a Forgejo release on every push to main (a merge from develop or a
+# release branch), named YYYY.MM.N with N counting from 1 in every month. The push mirror copies
+# the tag to GitHub, where .github/workflows/pages.yml publishes the site from main.
+# The automatic Forgejo token may write to its own repository; Forgejo has no "permissions" key.
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    # The runner label "docker" defaults to docker:cli without Node, Git and curl, hence the image
+    runs-on: docker
+    timeout-minutes: 10
+    container:
+      image: node:22-bookworm
+    steps:
+      - name: Check out with tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the next version
+        id: version
+        run: |
+          set -eu
+          # The newest tag before this release, the notes list the commits since then
+          PREV_TAG=$(git tag --sort=-creatordate | head -n1)
+          echo "prev_tag=${PREV_TAG}" >> "$GITHUB_OUTPUT"
+          # Highest N among this month's tags (YYYY.MM.N), plus one; the first release of a month is 1
+          YEAR_MONTH=$(date -u +"%Y.%m")
+          LAST=$(git tag -l "${YEAR_MONTH}.*" | sed "s/^${YEAR_MONTH}\.//" | sort -n | tail -1)
+          VERSION="${YEAR_MONTH}.$(( ${LAST:-0} + 1 ))"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "next version: ${VERSION} (previous tag: ${PREV_TAG:-none})"
+
+      - name: Write the release notes
+        env:
+          PREV_TAG: ${{ steps.version.outputs.prev_tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SERVER: ${{ forgejo.server_url }}
+          REPO: ${{ forgejo.repository }}
+        run: |
+          set -eu
+          # All commits for the first release, otherwise only those since the previous tag
+          RANGE="HEAD"
+          if [ -n "$PREV_TAG" ]; then RANGE="${PREV_TAG}..HEAD"; fi
+          {
+            echo "## Änderungen"
+            echo
+            git log "$RANGE" --no-merges --pretty=format:"* %s"
+            echo
+          } > release-notes.md
+          # Link to the comparison of both tags in Forgejo
+          if [ -n "$PREV_TAG" ]; then
+            printf '\n**Alle Änderungen**: %s/%s/compare/%s...%s\n' "$SERVER" "$REPO" "$PREV_TAG" "$VERSION" >> release-notes.md
+          fi
+
+      - name: Create tag and release
+        env:
+          TOKEN: ${{ forgejo.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ forgejo.sha }}
+          SERVER: ${{ forgejo.server_url }}
+          REPO: ${{ forgejo.repository }}
+        run: |
+          set -eu
+          # The API creates the tag at the commit together with the release
+          node -e 'const fs=require("fs");console.log(JSON.stringify({tag_name:process.env.VERSION,target_commitish:process.env.SHA,name:process.env.VERSION,body:fs.readFileSync("release-notes.md","utf8")}))' > payload.json
+          # The token goes to curl through stdin, so it never shows up in the process list
+          printf 'header = "Authorization: token %s"\n' "${TOKEN}" \
+            | curl --fail --silent --show-error --config - -X POST \
+              -H "Content-Type: application/json" --data @payload.json \
+              "${SERVER}/api/v1/repos/${REPO}/releases" > /dev/null
+          echo "released ${VERSION}"

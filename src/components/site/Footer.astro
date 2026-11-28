@@ -1,0 +1,51 @@
+---
+/**
+ * Footer of the project pages: link groups from src/data/site.yaml, license and the note that
+ * the website sets no cookies and loads nothing from other servers.
+ *
+ * @prop lang Language of the page.
+ */
+import { href, site } from "../../lib/site-data";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__name">{site.name}</p>
+      <p>
+        {
+          lang === "en"
+            ? "Self-hosted club management for music associations. Open source under the AGPL."
+            : "Selbst gehostete Vereinsverwaltung für Musikvereine. Open Source unter der AGPL."
+        }
+      </p>
+      <p class="muted">
+        {
+          lang === "en"
+            ? "This website sets no cookies, tracks nobody and loads nothing from other servers."
+            : "Diese Website setzt keine Cookies, verfolgt niemanden und lädt nichts von fremden Servern."
+        }
+      </p>
+    </div>
+    {
+      site.footer.map((group) => (
+        <nav class="site-footer__group" aria-label={group.title}>
+          <p class="site-footer__title">{group.title}</p>
+          <ul>
+            {group.links.map((item) => (
+              <li>
+                <a href={href(item.href)}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+</footer>

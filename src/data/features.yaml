@@ -1,0 +1,85 @@
+# Functions of Tutti on the start page and on /funktionen/, in this order.
+# icon: name of a Starlight icon (see CLAUDE.md), docs: guide or reference page for the details,
+# highlight: also shown on the start page.
+
+- id: noten
+  title: Noten
+  icon: open-book
+  highlight: true
+  summary: Notensätze mit PDF-Stimmen, Besetzung und Metadaten. Mitglieder sehen zuerst die Stimmen ihres Instruments.
+  points:
+    - Stückekatalog je Verein mit Suche, die Tippfehler verzeiht
+    - Besetzung je Notensatz mit berechnetem Status, fehlende Stimmen auf einen Blick
+    - Kaufdaten und Beleg, Ausleihe mit Verlängern und Rückgabe
+    - Protokoll aller Änderungen, nur für Notenwarte
+  docs: /docs/verein/
+
+- id: setlists
+  title: Setlists
+  icon: list-format
+  highlight: true
+  summary: Setlists per Drag-and-Drop, mit Dauer, A4-Druckansicht und öffentlichem Link.
+  points:
+    - Druckansicht für Musiker, Organisation und GEMA, immer auf einer Seite
+    - GEMA-Musikfolge als CSV
+    - Widerrufbarer Link ohne Anmeldung, ohne interne Angaben
+    - Nach dem Auftritt bleibt der Stand eingefroren
+
+- id: mappe
+  title: Meine Mappe
+  icon: document
+  highlight: true
+  summary: Alle Stimmen der eigenen Instrumente einer Setlist als ein PDF mit Lesezeichen oder als ZIP.
+  points:
+    - Fehlende Stimmen werden aufgelistet
+    - Auch offline in den Apps
+
+- id: import
+  title: Import
+  icon: rocket
+  highlight: true
+  summary: Gesamt-PDFs und Scans hochladen, Tutti erkennt die Stimmen und schlägt Titel, Komponist und Arrangeur vor.
+  points:
+    - Textebene oder Texterkennung, auch für gedrehte Scans
+    - Prüfmaske mit Seitenvorschau, gespeichert wird erst nach Bestätigung
+    - Bestandslisten aus CSV oder Excel übernehmen
+
+- id: inventar
+  title: Inventar
+  icon: puzzle
+  highlight: true
+  summary: Instrumente, Uniformen und Technik mit Ausgabe, Wartung, Inventur und Größen.
+  points:
+    - Ausgabe und Rückgabe per Scan, auch mehrere Teile auf einmal
+    - Wartung und Prüfungen mit Fälligkeit
+    - Inventur mit Soll und Ist
+    - Freigabe des Bestands an andere Gruppen des Vereins
+
+- id: qr
+  title: QR-Codes und Etiketten
+  icon: magnifier
+  summary: Dauerhafte Kurzlinks für Notensätze und Gegenstände, Etiketten für A4-Bögen und Etikettendrucker.
+  points:
+    - Ein Scan führt nach der Anmeldung direkt zum Eintrag
+    - Codes bleiben gültig, auch nach dem Umbenennen einer Gruppe
+
+- id: rollen
+  title: Rollen und Gruppen
+  icon: setting
+  highlight: true
+  summary: Mehrere Gruppen eines Vereins in einer Installation, Rollen wie Vorstand, Notenwart und Inventarwart.
+  points:
+    - Eigene Rollen aus einzelnen Berechtigungen
+    - Gruppen bleiben streng getrennt
+    - Anmeldung über den eigenen Anbieter (PocketID, Authentik, Authelia, Microsoft Entra ID)
+  docs: /docs/referenz/server/rollen-und-rechte/
+
+- id: selbst-hosten
+  title: Selbst gehostet
+  icon: server
+  summary: Läuft auf dem eigenen Server mit Docker. Die Daten bleiben beim Verein.
+  points:
+    - Open Source unter der AGPL
+    - Keine Cookies für Werbung, kein Tracking
+    - Für amd64 und arm64
+  docs: /docs/betrieb/

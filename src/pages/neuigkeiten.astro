@@ -1,0 +1,71 @@
+---
+/**
+ * Release notes of the server and the apps, newest first. They come from the GitHub releases of
+ * every source with "releases: true" in sources.yaml (src/data/generated/releases.json). The
+ * notes are a list of change titles; lines starting with "*" or "-" become list items, other
+ * lines paragraphs. Nothing here is written by hand.
+ */
+import Site from "../layouts/Site.astro";
+import { releases, site } from "../lib/site-data";
+
+/**
+ * Splits release notes into paragraphs and list items, without a Markdown renderer.
+ *
+ * @param body Release notes as written on GitHub.
+ * @returns Blocks of the type "p" or "ul".
+ */
+function blocks(body: string): { type: "p" | "ul"; items: string[] }[] {
+  const result: { type: "p" | "ul"; items: string[] }[] = [];
+  for (const raw of body.split("\n")) {
+    const line = raw.trim().replace(/^#+\s*/, "");
+    if (!line) continue;
+    const item = /^[*-]\s+(.*)$/.exec(line);
+    const type = item ? "ul" : "p";
+    const last = result.at(-1);
+    if (type === "ul" && last?.type === "ul") last.items.push(item![1]);
+    else result.push({ type, items: [item ? item[1] : line] });
+  }
+  return result;
+}
+
+const formatter = new Intl.DateTimeFormat("de-DE", { dateStyle: "long", timeZone: "Europe/Berlin" });
+const shown = releases.filter((release) => !release.prerelease).slice(0, 30);
+---
+
+<Site title="Neuigkeiten" description="Neue Versionen von Tutti und den Apps.">
+  <p class="eyebrow">Neuigkeiten</p>
+  <h1>Neue Versionen</h1>
+  <p class="lead">Was sich in Tutti und den Apps geändert hat. Jede Version steht auch als Release auf GitHub.</p>
+
+  {
+    shown.length === 0 ? (
+      <p class="notice">
+        Hier erscheinen die Releases, sobald sie auf GitHub veröffentlicht sind. Bis dahin hilft ein Blick in den{" "}
+        <a href={site.repository}>Quellcode</a>.
+      </p>
+    ) : (
+      shown.map((release) => (
+        <article class="release">
+          <h2>
+            {release.label} {release.name}
+          </h2>
+          <p class="muted">
+            {release.date ? formatter.format(new Date(release.date)) : ""} ·{" "}
+            <a href={release.url}>Release auf GitHub</a>
+          </p>
+          {blocks(release.body).map((block) =>
+            block.type === "ul" ? (
+              <ul>
+                {block.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{block.items[0]}</p>
+            ),
+          )}
+        </article>
+      ))
+    )
+  }
+</Site>

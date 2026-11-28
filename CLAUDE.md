@@ -1,39 +1,130 @@
 # CLAUDE.md
 
-Allgemeine Regeln (Git Flow, Merge-Art, Sprache, Commits, PRs, Issues, Inline-Doku, Docker-Images, Compose-Dateien)
-stehen im Repo `engineering-handbook` und werden hier nicht wiederholt. Diese Datei beschreibt nur dieses Repo.
+Allgemeine Regeln (Git Flow, Merge-Art, Sprache, Commits, PRs, Issues, Inline-Doku) stehen im Repo
+`engineering-handbook` und werden hier nicht wiederholt. Diese Datei beschreibt nur dieses Repo.
 
 ## Überblick
 
-Website des Projekts Tutti (Repo `Tutti`, Apps in `tutti-ios` und `tutti-android`). Sie hat zwei Aufgaben:
+Website des Projekts Tutti (Repo `Tutti`, Apps in `tutti-ios` und `tutti-android`) mit
+[Astro](https://astro.build) und [Starlight](https://starlight.astro.build), veröffentlicht auf GitHub Pages.
+Ein Build enthält zwei Teile:
 
-- das Projekt vorstellen
-- die Seiten dauerhaft bereithalten, die App-Stores und Gesetz verlangen: Datenschutzerklärung der Apps
-  (Tutti #259), Impressum, Spenden (Tutti #258), Zugang zur Demo-Instanz (Tutti #256, homelab #305)
-
-Noch kein Code. Technik und Betrieb werden mit dem ersten Inhalt festgelegt.
+- **Projektseiten** unter `src/pages/`: Startseite, Funktionen, Apps, Selbst hosten, Neuigkeiten, Support,
+  Impressum, Datenschutz (Website und Apps, auch Englisch). Eigenes Layout `src/layouts/Site.astro`.
+- **Dokumentation** unter `/docs/` mit Starlight: Anleitungen, die hier geschrieben werden
+  (`src/content/docs/docs/`), und die Referenz, die beim Build aus den Repos kommt (`sources.yaml`).
 
 Aufbau, Phasen und offene Entscheidungen stehen in [docs/projektplan.md](docs/projektplan.md), der Gesamtplan für
 Server, Apps, Website und Demo in Tutti unter `docs/veroeffentlichung.md`.
 
 ## Befehle
 
-Noch kein Code, keine Tests und kein Lint. Die Befehle kommen mit dem ersten Code hierher.
+Node 22, npm. Alles läuft im Container, ohne Docker.
+
+| Zweck | Befehl |
+|---|---|
+| Abhängigkeiten | `npm ci` |
+| Referenz aus den Repos holen (GitHub, neuestes Release) | `npm run sync` |
+| Referenz aus einem lokalen Checkout | `npm run sync -- --local server=../Tutti` |
+| Referenz als Platzhalter (ohne Netz) | `npm run sync -- --offline` |
+| Entwicklungsserver | `npm run dev` |
+| Build nach `dist/` | `npm run build` |
+| Unit-Tests der Skripte | `npm test` |
+| ein einzelner Test | `node --test --test-name-pattern "<name>" test/<datei>.test.mjs` |
+| Tests des gebauten Stands (nach dem Build) | `npm run test:site` |
+| Freigabe der Rechtstexte prüfen | `npm run check:release` |
+| alles wie in der CI | `sh scripts/verify.sh` |
+
+- Kein Linter und kein Formatierer. Stil wie in den vorhandenen Dateien (zwei Leerzeichen, doppelte
+  Anführungszeichen, Semikolon).
+- `scripts/verify.sh` baut unter dem Unterpfad `/tutti-website/`, damit ein Link ohne Basis im Link-Test auffällt.
+  `VERIFY_BASE_PATH=/` baut im Wurzelpfad. Mit `SYNC_LOCAL="server=<pfad>"` kommen echte Inhalte statt der Platzhalter.
+- `npm run test:site` muss dieselben `BASE_PATH` und `SITE_URL` sehen wie der Build davor.
+- Fixtures der Tests: `test/fixtures/repo/` ist ein kleines Repo mit README und `docs/`, gegen das die Tests der
+  Übernahme laufen. Sie schreiben in eigene temporäre Ordner, nie in den Checkout.
+- `npm run check:release` schlägt fehl, solange die Rechtstexte Entwürfe sind. Das ist gewollt.
+- Ansehen im Browser: `npm run build`, dann `npx astro preview --port 4321`, Screenshots mit Playwright (hell und
+  dunkel über `localStorage["starlight-theme"]`, Handy 390 px).
+
+Agent des Repos: `tutti-website-content-editor` ändert Inhalte (Daten, Anleitungen, `sources.yaml`), ohne Layouts
+umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen an ihn.
 
 ## Architektur
 
-- Die Adressen der Datenschutzerklärung und der Demo stehen in den Store-Einträgen der Apps. Sie ändern sich nie,
-  auch nicht bei einem Umbau der Website. Eine verschobene Seite bekommt eine Weiterleitung.
-- Rechtstexte (Datenschutz, Impressum) nennen den Verantwortlichen. Diese Angaben trägt nur der Mensch ein, Entwürfe
-  behalten Platzhalter (Entwurf der Datenschutzerklärung in einem Kommentar in Tutti #256).
-- Die Website lädt nichts von fremden Servern (keine CDN-Schriften, kein Tracking, keine eingebetteten Dienste).
-  So bleibt die Datenschutzerklärung der Website kurz und stimmt mit der Aussage „kein Tracking“ der Apps überein.
-- Screenshots und Beispiele nutzen nur erfundene Vereine (Stadtkapelle Beispielstadt, Brassband Musterhausen).
+### Inhalte aus Daten
+
+- Texte und Listen der Projektseiten stehen in `src/data/*.yaml` (Kommentare Englisch, Inhalt Deutsch): `site.yaml`
+  (Name, Links, Kontakt, Navigation, Fußzeile), `features.yaml`, `apps.yaml`, `screenshots.yaml`, `faq.yaml`,
+  `legal.yaml`. `src/lib/site-data.ts` liest sie mit zod-Schemas, ein Tippfehler bricht den Build ab.
+- Listen bleiben in der Reihenfolge der Datei. Content Collections sortieren alphabetisch, deshalb liest
+  `site-data.ts` die YAML-Dateien selbst.
+- Icons sind Namen aus dem Icon-Satz von Starlight (`Icon` aus `@astrojs/starlight/components`).
+
+### Referenz aus den Repos
+
+- `sources.yaml` legt fest, welche Seiten und Dateien aus welchem Repo kommen. Jeder Text liegt nur an einer Stelle:
+  Was sich mit dem Code ändert (Konfiguration, Anmeldung, Rollen, API), bleibt im Repo und wird übernommen.
+  Anleitungen für Vereine entstehen hier.
+- `scripts/sync-sources.mjs` holt die Dateien vom neuesten Release auf GitHub (`api.github.com`,
+  `raw.githubusercontent.com`), schneidet die genannten `## `-Abschnitte aus und schreibt:
+  - Seiten nach `src/content/docs/docs/referenz/<key>/<to>/index.md`
+  - Bilder und Dateien nach `public/generated/<key>/`
+  - Stand und Release-Notes nach `src/data/generated/{sources,releases}.json`
+
+  Alle drei sind von Git ausgeschlossen und werden bei jedem Lauf neu angelegt.
+- Links zwischen übernommenen Dateien zeigen auf die Seiten der Website, Anker bleiben (GitHub-Slugs), alle
+  anderen Links auf GitHub. Code-Blöcke und Inline-Code bleiben unverändert.
+- Ist eine Quelle nicht erreichbar, entstehen Platzhalterseiten (`pagefind: false`), der Build läuft weiter. Die
+  Sidebar baut `astro.config.mjs` aus `sources.yaml`, nicht aus den Dateien, deshalb bleibt sie gleich.
+- Ein neues Repo (z. B. die Apps, sobald sie auf GitHub sind) bekommt einen Eintrag in `sources.yaml`, sonst nichts.
+- Abschnittsnamen in `sources.yaml` müssen exakt den Überschriften im Repo entsprechen. Wird dort eine Überschrift
+  umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`).
+
+### Unterpfad und Links
+
+- `SITE_URL` und `BASE_PATH` (`scripts/lib/site.mjs`) bestimmen die Adresse. Mit eigener Domain ist die Basis `/`,
+  ohne sie `/tutti-website/`. Der Pages-Workflow übergibt beides aus `actions/configure-pages`.
+- Astro 7 nutzt den Markdown-Prozessor Sätteri. `markdown.rehypePlugins` wirkt dort nicht. Das Plugin
+  `src/plugins/base-links.mjs` setzt die Basis vor Links mit `/` in Markdown und ist über
+  `satteri({ hastPlugins })` eingebunden.
+- Komponenten in MDX (z. B. `LinkCard`) erreicht das Plugin nicht. Dort relative Links (`href="verein/"`).
+- In `.astro`-Dateien laufen interne Links über `href()` aus `src/lib/site-data.ts` bzw. `withBase()`.
+
+### Erscheinungsbild
+
+- Logo, App-Icon und Farben kommen aus dem Repo `Tutti` (`assets/icon/`, Farb-Tokens aus `theme.py`). Sie stehen
+  als `--tutti-*` in `src/styles/tokens.css`. `starlight.css` ordnet ihnen die Variablen von Starlight zu, `site.css`
+  gestaltet die Projektseiten.
+- Hell und dunkel teilen sich den Schalter von Starlight (`localStorage["starlight-theme"]`, Attribut
+  `data-theme`). Ohne Auswahl gilt die Einstellung des Systems.
+- Keine Schriften von fremden Servern, es gilt die Systemschrift.
+
+### Feste Adressen und Rechtstexte
+
+- Die Adressen von Datenschutz (`/datenschutz/app/`, `/en/privacy/app/`) und Support (`/support/`, `/en/support/`)
+  stehen in den Store-Einträgen der Apps. Sie ändern sich nie. Eine verschobene Seite bekommt eine Weiterleitung.
+  `test/site/build.test.mjs` prüft sie.
+- Rechtstexte nennen den Verantwortlichen aus `src/data/legal.yaml`. Diese Angaben trägt nur der Mensch ein. Bis
+  dahin bleiben Platzhalter in `<…>`, die Seiten zeigen den Hinweis „Entwurf“.
+- `approved: true` setzt nur der Mensch, nachdem er die Texte gelesen hat. Vorher bricht `scripts/check-release.mjs`
+  das Deployment ab.
+- Die Website lädt nichts von fremden Servern (keine CDN-Schriften, kein Tracking, keine eingebetteten Dienste,
+  keine Cookies). Der Site-Test prüft das. So bleibt die Datenschutzerklärung kurz.
+- Screenshots und Beispiele zeigen nur erfundene Vereine (Stadtkapelle Beispielstadt, Brassband Musterhausen).
+- Store-Badges erst, wenn es einen Store-Link gibt (`apps.yaml`). Bis dahin Text-Knöpfe.
+- `/setup/` und `.well-known` (App Links) warten auf die Entscheidung in Tutti #290.
 
 ## CI und Release
 
-Noch keine Workflows.
+- `.forgejo/workflows/test.yml`: `scripts/verify.sh` für jeden PR und jeden Push auf `develop` (Image
+  `node:22-bookworm`, Quellcode als Archiv über die API).
+- `.forgejo/workflows/release.yml`: Tag und Forgejo-Release `YYYY.MM.N` bei jedem Push auf `main`.
+- `.github/workflows/pages.yml`: läuft nur auf GitHub (Push-Mirror). Er läuft bei einem Push auf `main`, bei
+  `repository_dispatch` vom Typ `source-released` und von Hand, nicht zeitgesteuert (Entscheidung 28.11.2026: nur
+  bei Änderungen an der Website oder einem Release einer Quelle). Ablauf: Freigabe der Rechtstexte prüfen, Übernahme
+  mit `--strict`, Build, Site-Test, Deployment. Beim Start von Hand lassen sich Platzhalter erlauben.
+- Forgejo führt `.github/workflows/` nicht aus, solange `.forgejo/workflows/` existiert.
 
 ## Abweichungen von den Konventionen
 
-Keine.
+- Kein SPDX-Header in den Dateien, weil die Lizenz der Website noch nicht festgelegt ist.

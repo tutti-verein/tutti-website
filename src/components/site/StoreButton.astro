@@ -1,0 +1,37 @@
+---
+/**
+ * Link to an app in its store. Until the app is published (empty url in src/data/apps.yaml) it
+ * says "bald verfügbar" and links nowhere: Apple and Google allow their badges only with a link
+ * to the published app. The official badges replace the text buttons at the store launch.
+ *
+ * @prop app Entry of src/data/apps.yaml.
+ * @prop lang Language of the label.
+ */
+interface Props {
+  app: { name: string; store: "apple" | "google"; url: string };
+  lang?: "de" | "en";
+}
+
+const { app, lang = "de" } = Astro.props;
+const store = app.store === "apple" ? "App Store" : "Google Play";
+const label =
+  lang === "en"
+    ? app.url
+      ? `Get it on ${store}`
+      : `Coming soon to ${store}`
+    : app.url
+      ? app.store === "apple"
+        ? "Laden im App Store"
+        : "Jetzt bei Google Play"
+      : `Bald ${app.store === "apple" ? "im App Store" : "bei Google Play"}`;
+---
+
+{
+  app.url ? (
+    <a class="store-button" href={app.url}>
+      {label}
+    </a>
+  ) : (
+    <span class="store-button store-button--soon">{label}</span>
+  )
+}

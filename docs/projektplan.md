@@ -1,6 +1,6 @@
 # Projektplan tutti-website
 
-Plan für die Website `tutti-verein.app`. Stand 27.11.2026, keine Freigabe. Der Gesamtplan für Server, Apps, Demo und
+Plan für die Website `tutti-verein.app`. Stand 28.11.2026, keine Freigabe. Der Gesamtplan für Server, Apps, Demo und
 Kosten steht im Repo `tutti` unter `docs/veroeffentlichung.md`. Hier steht nur, was die Website betrifft.
 
 Mit **(Mensch)** markierte Punkte erledigt nur der Mensch.
@@ -25,18 +25,26 @@ hier keine Analytics und keine Absturzdienste.
 
 ## Technik
 
-Wie die Websites von Wonderbrass und dem Musikverein Hart, damit Wartung und Agents gleich bleiben:
+Entscheidung vom 28.11.2026: Astro mit Starlight statt Jekyll. Der Grund ist die Dokumentation. Anleitungen und die
+Referenz aus den Repos sollen an einem Ort liegen, mit Suche, Sidebar und hell/dunkel. Starlight bringt das mit,
+Jekyll bräuchte dafür ein eigenes Theme. Wartung und Agents unterscheiden sich deshalb von den anderen Websites, die mit
+Jekyll gebaut sind.
 
-- **Jekyll** mit Bootstrap 5 (Sass über das Gem `bootstrap`), eigene Plugins in `_plugins/`.
-- **Inhalte aus Daten:** Funktionen, FAQ, Screenshots, Store-Links, Navigation und Kosten in `_data/*.yml`. Die
-  Vorlagen laufen nur darüber.
-- **Erscheinungsbild von Tutti:** Logo, App-Icon und Farben kommen aus dem Repo `tutti` (`assets/icon/`,
-  Farb-Tokens aus `theme.py`). Hell und dunkel über `prefers-color-scheme`. Die Schriften liegen im Repo.
-- **Build** in `.github/workflows/pages.yml` mit `bundle exec jekyll build`, Upload nach GitHub Pages. Ein eigener
-  Build ist nötig, weil der Standard-Build von Pages keine eigenen Plugins erlaubt. Es gibt keinen geplanten
-  Neubau, deshalb ist kein `heartbeat` nötig.
-- **Tests** in Forgejo (`.forgejo/workflows/test.yml`, `bundle exec rake`): Daten-Tests, Build, interne Links, Pflichtseiten
-  vorhanden, JSON der `.well-known`-Dateien gültig, keine externen Ressourcen im HTML.
+- **Astro 7 und Starlight** mit festen Versionen in `package.json`. Projektseiten in `src/pages/` mit eigenem
+  Layout, Dokumentation unter `/docs/` mit Starlight. Suche über Pagefind, im Build erzeugt, ohne fremden Dienst.
+- **Inhalte aus Daten:** Funktionen, FAQ, Screenshots, Store-Links, Navigation und Rechtsangaben in
+  `src/data/*.yaml`, geprüft mit zod-Schemas. Die Vorlagen laufen nur darüber.
+- **Referenz aus den Repos:** `sources.yaml` nennt Dateien und Abschnitte. `scripts/sync-sources.mjs` holt sie beim
+  Build vom neuesten Release auf GitHub und schreibt Links auf die Seiten der Website um. So liegt jeder Text nur an
+  einer Stelle. Die Release-Notes für `/neuigkeiten/` kommen auf demselben Weg.
+- **Erscheinungsbild von Tutti:** Logo, App-Icon und Farben aus dem Repo `tutti` (`assets/icon/`, Farb-Tokens aus
+  `theme.py`). Hell und dunkel mit einem Schalter für Projektseiten und Doku. Systemschrift, nichts von fremden
+  Servern.
+- **Build** in `.github/workflows/pages.yml`: Freigabe der Rechtstexte prüfen, Übernahme, Build, Test des Builds,
+  Upload nach GitHub Pages. Neubau bei Push auf `main` und per `repository_dispatch` nach einem Release einer Quelle, nicht
+  zeitgesteuert.
+- **Tests** in Forgejo (`.forgejo/workflows/test.yml`, `scripts/verify.sh`): Unit-Tests der Übernahme, Build unter
+  einem Unterpfad, Pflichtseiten vorhanden, interne Links gültig, keine externen Ressourcen im HTML.
 - **Release** wie bei den anderen Websites (`release.yml`, Tag `YYYY.MM.N`).
 - **Spiegel:** Forgejo-Push-Mirror nach `github.com/<org>/tutti-website`. Das Repo muss dort öffentlich sein, weil
   GitHub Pages im kostenlosen Plan nur öffentliche Repos ausliefert.
@@ -56,27 +64,28 @@ Wie die Websites von Wonderbrass und dem Musikverein Hart, damit Wartung und Age
 | `/datenschutz/` | Datenschutz der Website: GitHub Pages als Hoster (Server-Logs bei GitHub), keine Cookies, kein Tracking, E-Mail-Kontakt | Website |
 | `/datenschutz/app/` und `/en/privacy/app/` | Datenschutz der Apps, siehe unten | App Store, Google Play |
 | `/impressum/` | Angaben nach § 5 DDG, siehe unten | Website |
-| `/spenden/` | Warum Spenden, Kosten pro Jahr (aus `_data/kosten.yml`), Spendenwege, Hinweis „keine Spendenquittung, kein steuerlicher Abzug“ | – |
-| `/neuigkeiten/` | Kurze Release-Notes von Server und Apps (Daten, keine Blog-Plattform) | – |
+| `/spenden/` | Erst, wenn es einen Spendenweg gibt (Tutti #258, Entscheidung 27.11.2026): warum Spenden, Kosten pro Jahr, Spendenwege, Hinweis „keine Spendenquittung, kein steuerlicher Abzug“ | – |
+| `/neuigkeiten/` | Release-Notes von Server und Apps, beim Build von GitHub übernommen | – |
+| `/docs/` | Dokumentation: Anleitungen (Erste Schritte, Im Verein, Apps, Betrieb) und Referenz aus den Repos | – |
 | `/404.html` | Fehlerseite | – |
 
 Dateien ohne Seite:
 
 | Pfad | Inhalt |
 |---|---|
-| `/.well-known/apple-app-site-association` | `applinks` für `/setup/*`. Die Anmeldung läuft über `tutti://oauth` und braucht die Website nicht (Tutti #257). App-ID `<TeamID>.<BundleID>` aus `_data/apps.yml` |
+| `/.well-known/apple-app-site-association` | `applinks` für `/setup/*`. Die Anmeldung läuft über `tutti://oauth` und braucht die Website nicht (Tutti #257). App-ID `<TeamID>.<BundleID>` aus `src/data/apps.yaml` |
 | `/.well-known/assetlinks.json` | Paketname und SHA-256-Fingerabdruck des **App-Signaturschlüssels von Google Play** (nicht des Upload-Schlüssels) |
-| `/CNAME` | `tutti-verein.app` |
 | `/robots.txt`, `/sitemap.xml` | Standard, `/auth/` und `/setup/` ausgeschlossen |
 
 Hinweise zu `.well-known`:
 
-- Jekyll lässt Ordner mit Punkt weg, `_config.yml` braucht deshalb `include: [".well-known"]`.
+- Die Dateien liegen unter `public/.well-known/`, Astro kopiert sie unverändert. Die eigene Domain wird in den
+  Pages-Einstellungen eingetragen, eine Datei `CNAME` braucht der Build mit Actions nicht.
 - Die Apple-Datei hat keine Endung. GitHub Pages schickt dafür eventuell nicht `application/json`. Apple holt die
   Datei über sein CDN. Nach dem ersten Deploy mit
   `curl -sI https://app-site-association.cdn-apple.com/a/v1/tutti-verein.app` prüfen, ob sie dort ankommt. Wenn
-  nicht: Die Datei als `/.well-known/apple-app-site-association.json` ablegen und über ein Plugin zusätzlich ohne
-  Endung ausgeben, oder die Domain auf einen Dienst legen, der Header setzen kann.
+  nicht: Die Datei als `/.well-known/apple-app-site-association.json` ablegen und über einen Endpunkt in `src/pages/` zusätzlich
+  ohne Endung ausgeben, oder die Domain auf einen Dienst legen, der Header setzen kann.
 - Keine Weiterleitung auf diesen Pfaden, sonst verwerfen Apple und Google die Dateien.
 
 ## Rechtstexte
@@ -104,12 +113,13 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
   ist ein Impressum die sichere Wahl.
 - Es braucht eine ladungsfähige Anschrift. **Offen (Mensch):** Privatanschrift oder eine c/o-Adresse bzw. ein
   Impressum-Dienst (kostet einige Euro im Monat). Ein Postfach reicht nicht.
-- Die Daten stehen in `_data/impressum.yml` wie bei den anderen Websites.
+- Die Daten stehen in `src/data/legal.yaml`. Solange `approved` nicht `true` ist oder ein Platzhalter `<…>` übrig ist,
+  bricht das Deployment ab (`scripts/check-release.mjs`).
 
 ### Store-Badges
 
 - Offizielle Badges von Apple („Laden im App Store“) und Google („Jetzt bei Google Play“) in deutscher Fassung, als
-  SVG bzw. PNG im Repo. Die Richtlinien beider Anbieter gelten: Größe, Abstand, nicht verändern.
+  SVG bzw. PNG im Repo (`src/assets/`). Die Richtlinien beider Anbieter gelten: Größe, Abstand, nicht verändern.
 - Bis die Apps im Store sind, steht dort „Bald im App Store“ ohne Badge. Store-Badges ohne Link sind nicht erlaubt.
 
 ## Phasen
@@ -117,42 +127,73 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
 ### Grundgerüst
 
 - [x] Standardstruktur.
-- [ ] `CLAUDE.md` um Technik, Befehle und CI ergänzen. Den Verweis auf homelab #305 ersetzen, weil die Demo auf
-      einen eigenen VPS kommt (Gesamtplan).
-- [ ] Jekyll, Bootstrap, Layouts, Navigation, Hell/Dunkel, Schriften im Repo, Logo und Farben aus `tutti`.
-- [ ] Tests (`Rakefile`, `test/`) und `.forgejo/workflows/test.yml`, `release.yml`.
-- [ ] `.github/workflows/pages.yml`, `CNAME`.
-- [ ] Subagent `tutti-website-content-editor` nach dem Vorbild der anderen Websites (Inhalte nur über `_data/`).
+- [x] `CLAUDE.md` um Technik, Befehle und CI ergänzen.
+- [x] Astro und Starlight, Layout der Projektseiten, Navigation, hell/dunkel, Logo und Farben aus `tutti`.
+- [x] Übernahme aus den Repos (`sources.yaml`, `scripts/sync-sources.mjs`) mit Tests.
+- [x] Tests (`test/`, `scripts/verify.sh`) und `.forgejo/workflows/test.yml`, `release.yml`.
+- [x] `.github/workflows/pages.yml`.
+- [x] Subagent `tutti-website-content-editor` (Inhalte nur über Daten, Anleitungen und `sources.yaml`).
 
 ### Pflichtseiten für die Stores
 
-- [ ] `/datenschutz/`, `/datenschutz/app/`, `/en/privacy/app/`, `/impressum/`, `/support/`, `/en/support/`.
-- [ ] `/setup/` und die beiden `.well-known`-Dateien (mit Platzhaltern, bis Team-ID und
-      Fingerabdruck feststehen).
+- [x] `/datenschutz/`, `/datenschutz/app/`, `/en/privacy/app/`, `/impressum/`, `/support/`, `/en/support/` als
+      Entwürfe mit Platzhaltern.
+- [ ] Rechtstexte prüfen, Angaben eintragen und freigeben **(Mensch)**.
+- [ ] `/setup/` und die beiden `.well-known`-Dateien, nach der Entscheidung in Tutti #290 (mit Platzhaltern, bis
+      Team-ID und Fingerabdruck feststehen).
 - [ ] Prüfung der Apple-Datei über das CDN, siehe oben.
 
 ### Vorstellung
 
-- [ ] Startseite, Funktionen, Selbst hosten, App.
-- [ ] Screenshots: Web aus `tutti/docs/screenshots/` (nur erfundene Gruppen), Apps aus den Store-Screenshots.
-- [ ] Spendenseite mit Kosten und Spendenwegen.
-- [ ] Neuigkeiten.
+- [x] Startseite, Funktionen, Selbst hosten, App.
+- [x] Screenshots der Weboberfläche aus `tutti/docs/screenshots/` (nur erfundene Gruppen), beim Build übernommen.
+- [ ] Screenshots der Apps aus den Store-Screenshots, sobald die Apps auf GitHub sind (Eintrag in `sources.yaml`).
+- [x] Neuigkeiten aus den Releases.
+- [ ] Spendenseite, erst wenn es einen Spendenweg gibt.
+
+### Dokumentation
+
+- [x] Gerüst der Anleitungen: Erste Schritte, Im Verein, Apps, Betrieb.
+- [x] Referenz des Servers aus dem README und `docs/api/` von Tutti.
+- [ ] Anleitungen ausbauen: Noten und Stimmen, Setlists, Inventar, Apps einrichten, Update und Sicherung.
+- [ ] Referenz der Apps, sobald `tutti-ios` und `tutti-android` auf GitHub sind.
 
 ### Store-Start
 
 - [ ] Badges mit echten Store-Links, sobald die Apps freigegeben sind.
-- [ ] Echte Team-ID, Bundle-ID, Paketname und Fingerabdruck in `_data/apps.yml`.
+- [ ] Echte Team-ID, Bundle-ID, Paketname und Fingerabdruck in `src/data/apps.yaml`.
 
 ## Aufgaben für den Menschen
 
-- [ ] Domain `tutti-verein.app` kaufen (Vorschlag im Gesamtplan) und automatische Verlängerung einschalten.
-- [ ] DNS für GitHub Pages: Apex als A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-      `185.199.111.153` und AAAA-Einträge `2606:50c0:8000::153` bis `2606:50c0:8003::153`, `www` als CNAME auf
-      `<org>.github.io`. Werte vorher in der GitHub-Doku „Managing a custom domain“ gegenprüfen.
-- [ ] Domain in der GitHub-Organisation verifizieren (TXT-Eintrag), damit niemand anderes sie für Pages nutzen kann.
-- [ ] Repo `tutti-website` in der GitHub-Organisation anlegen (öffentlich, leer), Push-Mirror in Forgejo einrichten
+- [x] Repo `tutti-website` in der GitHub-Organisation anlegen (öffentlich, leer), Push-Mirror in Forgejo einrichten
       (Token mit Schreibrecht nur auf dieses Repo).
-- [ ] Auf GitHub: Settings → Pages → Source „GitHub Actions“, Custom Domain eintragen, „Enforce HTTPS“.
-- [ ] Impressum: Anschrift festlegen (siehe oben).
-- [ ] Spendendienst wählen, Konto anlegen, Link eintragen.
-- [ ] Rechtstexte vor der Veröffentlichung lesen und freigeben.
+- [x] Release-Workflow von `tutti` meldet Releases per `repository_dispatch` (Secret `WEBSITE_DISPATCH_TOKEN`,
+      Variable `WEBSITE_REPO`, 28.11.2026).
+- [x] Rechtstexte gelesen, Angaben in `src/data/legal.yaml` eingetragen und freigegeben (28.11.2026).
+- [ ] Auf GitHub: Settings → Pages → Source „GitHub Actions“.
+- [ ] Erstes Deployment von Hand mit „allow missing sources“, solange `tutti` auf GitHub noch kein Release hat.
+
+### Umstellung auf die eigene Domain
+
+Bis dahin läuft die Website unter `https://<org>.github.io/tutti-website/`, Kontakt über eine vorläufige Adresse
+(`src/data/site.yaml` und `src/data/legal.yaml`, Entscheidung 28.11.2026). Im Code ändert sich für die Domain nichts:
+Der Pages-Workflow liest Adresse und Pfad aus den Einstellungen von GitHub Pages.
+
+1. [ ] Domain `tutti-verein.app` kaufen, automatische Verlängerung einschalten.
+2. [ ] Domain in der GitHub-Organisation verifizieren (Organization settings → Pages → Add a domain, TXT-Eintrag
+       `_github-pages-challenge-<org>`). Erst danach die übrigen Einträge, sonst könnte ein anderes Konto die Domain
+       für seine Pages beanspruchen.
+3. [ ] DNS: Apex als A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und
+       AAAA-Einträge `2606:50c0:8000::153` bis `2606:50c0:8003::153`, `www` als CNAME auf `<org>.github.io`. Werte
+       vorher in der GitHub-Doku „Managing a custom domain“ gegenprüfen.
+4. [ ] Postfächer oder Weiterleitungen für die Kontaktadressen der Domain einrichten und mit einer Testmail prüfen.
+5. [ ] Repo `tutti-website` → Settings → Pages → Custom domain `tutti-verein.app` eintragen, warten bis die
+       DNS-Prüfung grün ist und das Zertifikat ausgestellt ist, dann „Enforce HTTPS“.
+6. [ ] Actions → `pages` → Run workflow. Der bisherige Stand ist für den Unterpfad `/tutti-website/` gebaut, unter
+       der Domain liegt die Seite im Wurzelpfad. Bis zu diesem Lauf zeigen interne Links ins Leere.
+7. [ ] Kontaktadressen in `site.yaml` und `legal.yaml` auf die Domain umstellen (PR, `updated` in
+       `legal.yaml` mit anheben), Release nach `main`.
+8. [ ] Prüfen: `https://tutti-verein.app/`, `/datenschutz/app/`, `/support/`, `/impressum/` laden, die alte
+       Pages-Adresse leitet auf die Domain weiter.
+9. [ ] Erst jetzt die Adressen von Datenschutz und Support in die Store-Einträge der Apps übernehmen. Sie ändern sich
+       danach nie mehr.
