@@ -58,6 +58,10 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   `legal.yaml`. `src/lib/site-data.ts` liest sie mit zod-Schemas, ein Tippfehler bricht den Build ab.
 - Listen bleiben in der Reihenfolge der Datei. Content Collections sortieren alphabetisch, deshalb liest
   `site-data.ts` die YAML-Dateien selbst.
+- `stage` in `site.yaml` ist die Entwicklungsstufe von Tutti (derzeit „Alpha“, gleicher Wert wie `RELEASE_STAGE` im
+  Repo `Tutti`). Startseite und „Selbst hosten“ zeigen sie, `label: ""` blendet beide Hinweise aus.
+- Release-Notes auf „Neuigkeiten“ setzt `scripts/lib/release-notes.mjs` um (Listen, Zitate, Fett, Code, URLs,
+  alles escapt). Ein Zitat erscheint als Hinweis, so etwa der Hinweis auf die Entwicklungsstufe aus `release.yaml`.
 - Icons sind Namen aus dem Icon-Satz von Starlight (`Icon` aus `@astrojs/starlight/components`).
 
 ### Referenz aus den Repos

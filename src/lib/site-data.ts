@@ -29,6 +29,7 @@ const siteSchema = z.object({
   license: z.string().url(),
   image: z.string(),
   demo: z.union([z.string().url(), z.literal("")]),
+  stage: z.object({ label: z.string(), text: z.string() }),
   contact: z.object({ support: z.string().email(), privacy: z.string().email() }),
   navigation: z.array(link),
   footer: z.array(z.object({ title: z.string(), links: z.array(link) })),

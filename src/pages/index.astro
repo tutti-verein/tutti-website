@@ -24,7 +24,16 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
   <section class="hero">
     <div class="hero__inner">
       <div>
-        <p class="hero__badge">Open Source · selbst gehostet · ohne Tracking</p>
+        <p class="hero__badges">
+          {
+            site.stage.label && (
+              <a class="hero__badge hero__badge--stage" href={href("/selbst-hosten/")} title={site.stage.text}>
+                {site.stage.label}
+              </a>
+            )
+          }
+          <span class="hero__badge">Open Source · selbst gehostet · ohne Tracking</span>
+        </p>
         <h1>{site.claim}</h1>
         <p class="lead">{site.description}</p>
         <div class="actions">

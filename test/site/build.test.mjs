@@ -12,6 +12,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { parse } from "yaml";
+
 import { basePath } from "../../scripts/lib/site.mjs";
 
 const DIST = fileURLToPath(new URL("../../dist/", import.meta.url));
@@ -98,6 +100,17 @@ test("dates of the legal pages are written for their readers", async () => {
     const html = await readFile(path.join(DIST, page), "utf8");
     assert.match(html, pattern, page);
     assert.doesNotMatch(html, /(Stand|Last updated): \d{4}-\d{2}-\d{2}/, page);
+  }
+});
+
+test("the release stage is shown on the start and self-hosting pages", async () => {
+  const site = parse(await readFile(fileURLToPath(new URL("../../src/data/site.yaml", import.meta.url)), "utf8"));
+  const label = site.stage?.label ?? "";
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const page of ["index.html", "selbst-hosten/index.html"]) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    if (label) assert.match(html, new RegExp(`class="[^"]*(hero__badge--stage|notice--stage)[^"]*"[^>]*>\\s*(<strong>)?${escaped}`), page);
+    else assert.doesNotMatch(html, /hero__badge--stage|notice--stage/, page);
   }
 });
 

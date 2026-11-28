@@ -15,6 +15,14 @@ import { href, site } from "../lib/site-data";
     Eine Installation gehört zu einem Verein. Sie läuft mit Docker Compose, die Daten liegen in Postgres und in einem
     Ordner auf dem Server.
   </p>
+  {
+    site.stage.label && (
+      <p class="notice notice--stage">
+        <strong>{site.stage.label}:</strong> {site.stage.text} Vor jedem Update sichern und die{" "}
+        <a href={href("/neuigkeiten/")}>Änderungen des Release</a> lesen.
+      </p>
+    )
+  }
 
   <h2>Was ihr braucht</h2>
   <ul class="checklist">
