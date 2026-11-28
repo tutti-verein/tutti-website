@@ -182,6 +182,25 @@ export function generatedFile(file: string): string | null {
 }
 
 /**
+ * Writes a date from the data files the way readers of the page expect it: "28.11.2026" in
+ * German, "28 November 2026" in English. A value that is no date (a placeholder of a draft)
+ * stays as it is.
+ *
+ * @param value Date as YYYY-MM-DD.
+ * @param lang Language of the page.
+ * @returns The date for the page.
+ */
+export function formatDate(value: string, lang: "de" | "en" = "de"): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const options: Intl.DateTimeFormatOptions =
+    lang === "de" ? { day: "2-digit", month: "2-digit", year: "numeric" } : { dateStyle: "long" };
+  // Read and written in UTC, so the day never moves with the time zone of the build
+  return new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { ...options, timeZone: "UTC" }).format(
+    new Date(`${value}T00:00:00Z`),
+  );
+}
+
+/**
  * Tells whether a value still holds a placeholder in angle brackets.
  *
  * @param value Text from legal.yaml.

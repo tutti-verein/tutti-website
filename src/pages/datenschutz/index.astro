@@ -6,13 +6,13 @@
 import DraftNotice from "../../components/site/DraftNotice.astro";
 import Owner from "../../components/site/Owner.astro";
 import Site from "../../layouts/Site.astro";
-import { href, legal } from "../../lib/site-data";
+import { formatDate, href, legal } from "../../lib/site-data";
 ---
 
 <Site title="Datenschutz" description="Datenschutzerklärung der Website des Projekts Tutti: keine Cookies, kein Tracking.">
   <h1>Datenschutzerklärung der Website</h1>
   <DraftNotice />
-  <p>Stand: {legal.updated}. Für die Apps gilt die <a href={href("/datenschutz/app/")}>Datenschutzerklärung der Apps</a>.</p>
+  <p>Stand: {formatDate(legal.updated)}. Für die Apps gilt die <a href={href("/datenschutz/app/")}>Datenschutzerklärung der Apps</a>.</p>
 
   <h2>Verantwortlicher</h2>
   <Owner />

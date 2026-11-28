@@ -88,6 +88,19 @@ test("the fixed addresses exist", () => {
   assert.ok(all.some((file) => file.startsWith("pagefind/")), "missing search index");
 });
 
+test("dates of the legal pages are written for their readers", async () => {
+  const pagesWithDate = {
+    "datenschutz/index.html": /Stand: (\d{2}\.\d{2}\.\d{4}|&lt;)/,
+    "datenschutz/app/index.html": /Stand: (\d{2}\.\d{2}\.\d{4}|&lt;)/,
+    "en/privacy/app/index.html": /Last updated: (\d{1,2} [A-Z][a-z]+ \d{4}|&lt;)/,
+  };
+  for (const [page, pattern] of Object.entries(pagesWithDate)) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    assert.match(html, pattern, page);
+    assert.doesNotMatch(html, /(Stand|Last updated): \d{4}-\d{2}-\d{2}/, page);
+  }
+});
+
 test("internal links and images lead to files of the build", async () => {
   const broken = [];
   for (const page of pages) {
