@@ -403,11 +403,17 @@ p {
   padding: 4rem 1rem 3rem;
 }
 
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
 .hero__badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--tutti-accent-border);
   border-radius: 999px;
@@ -415,6 +421,18 @@ p {
   color: var(--tutti-accent-text);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Release stage (site.yaml "stage"), amber like the draft notice; text in the body colour for contrast */
+.hero__badge--stage {
+  border-color: #d9a441;
+  background: color-mix(in srgb, #d9a441 15%, var(--tutti-bg));
+  color: var(--tutti-text);
+  text-decoration: none;
+}
+
+.hero__badge--stage:hover {
+  background: color-mix(in srgb, #d9a441 30%, var(--tutti-bg));
 }
 
 .hero__visual {
@@ -679,7 +697,8 @@ a.card:hover {
   background: var(--tutti-accent-subtle);
 }
 
-.notice--draft {
+.notice--draft,
+.notice--stage {
   border-color: #d9a441;
   background: color-mix(in srgb, #d9a441 15%, var(--tutti-bg));
 }
@@ -740,6 +759,15 @@ address {
 
 .release ul {
   margin: 0.75rem 0 0;
+}
+
+/* Quoted lines of the notes, e.g. the note on the release stage */
+.release blockquote {
+  margin: 0.75rem 0;
+}
+
+.release blockquote p {
+  margin: 0;
 }
 
 /* Footer */

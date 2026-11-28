@@ -16,6 +16,14 @@ license: https://github.com/tutti-verein/tutti/blob/HEAD/LICENSE
 image: ghcr.io/tutti-verein/tutti
 # Public demo instance; empty until it runs
 demo: ""
+# Release stage of Tutti, shown on the start page and the self-hosting page. Same value as
+# RELEASE_STAGE in the repository tutti; label: "" hides both notices once Tutti is stable. The
+# badge on the start page links to the self-hosting page, which shows the text.
+stage:
+  label: Alpha
+  text: >-
+    Tutti ist noch in Entwicklung, einige Funktionen fehlen noch. Oberfläche, API und Datenformat
+    können sich zwischen zwei Releases ändern.
 
 contact:
   support: verein@makeitsystems.de

@@ -7,14 +7,14 @@
 import DraftNotice from "../../components/site/DraftNotice.astro";
 import Owner from "../../components/site/Owner.astro";
 import Site from "../../layouts/Site.astro";
-import { href, legal, site } from "../../lib/site-data";
+import { formatDate, href, legal, site } from "../../lib/site-data";
 ---
 
 <Site title="Datenschutz der Apps" description="Datenschutzerklärung der Apps von Tutti für iOS, iPadOS, macOS und Android.">
   <h1>Datenschutzerklärung der Apps</h1>
   <DraftNotice />
   <p>
-    Stand: {legal.updated}. Gilt für die Apps „Tutti“ für iOS, iPadOS, macOS und Android.
+    Stand: {formatDate(legal.updated)}. Gilt für die Apps „Tutti“ für iOS, iPadOS, macOS und Android.
     <a href={href("/en/privacy/app/")} hreflang="en">English version</a>.
   </p>
 

@@ -6,14 +6,14 @@
 import DraftNotice from "../../../components/site/DraftNotice.astro";
 import Owner from "../../../components/site/Owner.astro";
 import Site from "../../../layouts/Site.astro";
-import { href, legal, site } from "../../../lib/site-data";
+import { formatDate, href, legal, site } from "../../../lib/site-data";
 ---
 
 <Site title="Privacy policy of the apps" lang="en" description="Privacy policy of the Tutti apps for iOS, iPadOS, macOS and Android.">
   <h1>Privacy policy of the apps</h1>
   <DraftNotice lang="en" />
   <p>
-    Last updated: {legal.updated}. Applies to the apps “Tutti” for iOS, iPadOS, macOS and Android.
+    Last updated: {formatDate(legal.updated, "en")}. Applies to the apps “Tutti” for iOS, iPadOS, macOS and Android.
     <a href={href("/datenschutz/app/")} hreflang="de">Deutsche Fassung</a> (the German version is binding).
   </p>
 
