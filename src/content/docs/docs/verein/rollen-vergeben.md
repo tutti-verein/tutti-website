@@ -1,0 +1,29 @@
+---
+title: Rollen vergeben
+description: Standardrollen und eigene Rollen in einer Gruppe.
+sidebar:
+  order: 2
+---
+
+Rollen bündeln Berechtigungen. Jedes Mitglied kann mehrere Rollen haben, die Rechte addieren sich.
+
+## Standardrollen
+
+Jede Gruppe hat diese Rollen von Anfang an:
+
+- **Mitglied** sieht Noten, Setlists und die eigene Mappe.
+- **Vorstand** verwaltet die Gruppe und darf in jedem Modul alles.
+- **Notenwart** pflegt Noten, Importe, Ausleihen und Setlists.
+- **Inventarwart** pflegt das Inventar.
+
+Die genauen Rechte stehen unter [Rollen und Rechte](/docs/referenz/server/rollen-und-rechte/).
+
+## Eigene Rollen
+
+Unter *Verwaltung → Rollen* stellt ihr eigene Rollen aus einzelnen Berechtigungen zusammen, etwa eine Rolle, die nur
+Noten ausleihen darf. Jede Änderung an Rollen landet in einem Protokoll.
+
+## Besitzer
+
+Wer Rollen verwalten darf, ist Besitzer der Gruppe. Jede Gruppe behält mindestens einen Besitzer, Tutti verhindert,
+dass der letzte seine Rechte verliert.

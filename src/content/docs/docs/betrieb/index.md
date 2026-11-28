@@ -1,0 +1,26 @@
+---
+title: Betrieb
+description: Tutti auf dem eigenen Server installieren, aktualisieren und sichern.
+sidebar:
+  order: 0
+  label: Überblick
+---
+
+Tutti läuft als Docker-Image zusammen mit Postgres. Eine Installation gehört zu einem Verein und hat genau einen
+Anmeldeanbieter.
+
+## Der Weg zur eigenen Installation
+
+1. **Stack anlegen** nach [Betrieb mit Docker](/docs/referenz/server/betrieb-mit-docker/).
+2. **Konfigurieren** nach [Konfiguration](/docs/referenz/server/konfiguration/). Secrets gehören nie in die `.env`.
+3. **Anmeldung anbinden** nach [Anmeldung einrichten](/docs/referenz/server/anmeldung/), für die Apps zusätzlich
+   [API anmelden](/docs/referenz/server/api/anmelden/).
+4. **Gruppen anlegen** als App-Admin und den Vorstand aufnehmen, siehe
+   [Mitglieder aufnehmen](/docs/verein/mitglieder-aufnehmen/).
+
+## Laufender Betrieb
+
+- Neue Versionen stehen unter [Neuigkeiten](/neuigkeiten/). Vor einem Update die Änderungen lesen.
+- Wie gesichert und wiederhergestellt wird, steht in [Betrieb mit Docker](/docs/referenz/server/betrieb-mit-docker/).
+- Kennzahlen für Prometheus und das Format der Logs stehen unter
+  [Metriken und Logs](/docs/referenz/server/metriken-und-logs/).

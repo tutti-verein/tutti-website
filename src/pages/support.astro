@@ -1,0 +1,38 @@
+---
+/**
+ * Support page, the "Support URL" of the store entries: questions, how to report bugs, contact.
+ * The address stays the same. English version: src/pages/en/support.astro.
+ */
+import Faq from "../components/site/Faq.astro";
+import Site from "../layouts/Site.astro";
+import { href, site } from "../lib/site-data";
+---
+
+<Site title="Support" description="Hilfe zu Tutti und den Apps: häufige Fragen, Fehler melden, Kontakt.">
+  <p class="eyebrow">Support</p>
+  <h1>Hilfe zu Tutti</h1>
+  <p class="lead">
+    Tutti ist ein Projekt, das in der Freizeit entsteht. Fragen zu eurem Verein beantwortet zuerst der Betreiber eurer
+    Installation, also meist euer Vorstand.
+  </p>
+  <p><a href={href("/en/support/")} hreflang="en">English version</a></p>
+
+  <h2>Häufige Fragen</h2>
+  <Faq />
+
+  <h2>Fehler melden</h2>
+  <p>
+    Fehler und Wünsche nehmen wir in den <a href={site.issues}>Issues auf GitHub</a> entgegen. Bitte nennt, was ihr
+    getan habt, was passiert ist und welche Version ihr nutzt (in Tutti unten in der Seitenleiste). Sicherheitslücken bitte nicht öffentlich, sondern wie in der <a href={site.security}>Sicherheitsrichtlinie</a>
+    beschrieben.
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Per E-Mail an <a href={`mailto:${site.contact.support}`}>{site.contact.support}</a>. Wir antworten meist innerhalb
+    einer Woche, eine schnellere Antwort können wir nicht versprechen.
+  </p>
+
+  <h2>Dokumentation</h2>
+  <p>Anleitungen für Mitglieder, Vorstand und Betreiber stehen in der <a href={href("/docs/")}>Dokumentation</a>.</p>
+</Site>

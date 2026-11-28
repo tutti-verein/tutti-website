@@ -1,0 +1,99 @@
+# Content the website takes from other repositories (scripts/sync-sources.mjs).
+#
+# Every page and file lives in exactly one place: texts that change with the code stay in their
+# repository and are copied here on every build, from the latest release on GitHub. Generated
+# pages land under src/content/docs/docs/referenz/<key>/, files under public/generated/<key>/,
+# both ignored by Git. The order of the pages is the order of the sidebar.
+#
+# Per source:
+#   key       folder name and part of the address (/docs/referenz/<key>/...)
+#   label     group in the sidebar
+#   repo      <owner>/<name> on GitHub
+#   ref       "latest-release" or a fixed tag or branch
+#   releases  true: the release notes appear under /neuigkeiten/
+#   pages     to: address below the source, title: name in the sidebar (stays the same when the
+#             source is unreachable), from: file in the repository, sections: only these "## "
+#             headings of the file (one page may combine several), group: subgroup in the sidebar
+#   files     extra files to copy (screenshots for the start page, downloads); images that a
+#             page shows are copied without an entry here
+
+sources:
+  - key: server
+    label: Server
+    repo: tutti-verein/tutti
+    ref: latest-release
+    releases: true
+    pages:
+      - to: betrieb-mit-docker
+        title: Betrieb mit Docker
+        from: README.md
+        sections: [Betrieb mit Docker]
+      - to: konfiguration
+        title: Konfiguration
+        from: README.md
+        sections: [Konfiguration]
+      - to: anmeldung
+        title: Anmeldung einrichten
+        from: README.md
+        sections: [Anmeldung einrichten]
+      - to: rollen-und-rechte
+        title: Rollen und Rechte
+        from: README.md
+        sections: [Rollen und Rechte]
+      - to: profilbilder
+        title: Profilbilder und Bild-Fallback
+        from: README.md
+        sections: [Profilbilder von Gravatar, Datenschutz beim Bild-Fallback]
+      - to: metriken-und-logs
+        title: Metriken und Logs
+        from: README.md
+        sections: [Metriken und Logs]
+      - to: entwicklung
+        title: Entwicklung
+        from: README.md
+        sections: [Entwicklung]
+      - to: api
+        title: Überblick
+        group: API
+        from: docs/api/README.md
+      - to: api/anmelden
+        title: Anmelden
+        group: API
+        from: README.md
+        sections: [API anmelden]
+      - to: api/ablaeufe
+        title: Abläufe
+        group: API
+        from: docs/api/ablaeufe.md
+      - to: api/endpunkte
+        title: Endpunkte
+        group: API
+        from: docs/api/endpunkte.md
+      - to: api/modelle
+        title: Modelle
+        group: API
+        from: docs/api/modelle.md
+    files:
+      - docs/api/openapi-v1.json
+      - docs/screenshots/noten-desktop-hell.png
+      - docs/screenshots/noten-desktop-dunkel.png
+      - docs/screenshots/setlist-desktop-hell.png
+      - docs/screenshots/setlist-desktop-dunkel.png
+      - docs/screenshots/verwaltung-desktop-hell.png
+      - docs/screenshots/verwaltung-desktop-dunkel.png
+      - docs/screenshots/noten-handy-hell.png
+      - docs/screenshots/noten-handy-dunkel.png
+      - docs/screenshots/setlist-handy-hell.png
+      - docs/screenshots/setlist-handy-dunkel.png
+      - docs/screenshots/druckansicht-desktop-hell.png
+
+  # The apps follow once their repositories are public on GitHub, for example:
+  # - key: ios
+  #   label: iOS-App
+  #   repo: tutti-verein/tutti-ios
+  #   ref: latest-release
+  #   releases: true
+  #   pages:
+  #     - to: uebersicht
+  #       title: Überblick
+  #       from: README.md

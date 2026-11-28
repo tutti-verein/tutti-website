@@ -1,0 +1,39 @@
+---
+/**
+ * One screenshot of the web interface, light and dark. Both images are in the page, CSS shows the
+ * one that matches the color mode. A missing file (sync without sources) leaves the whole figure
+ * out, so the page still builds.
+ *
+ * @prop shot Entry of src/data/screenshots.yaml.
+ * @prop caption Show the caption below the image.
+ * @prop eager Load at once instead of lazily (images in the first screen).
+ */
+import { generatedFile } from "../../lib/site-data";
+
+interface Props {
+  shot: { title: string; caption: string; light: string; dark?: string; device: "desktop" | "phone" };
+  caption?: boolean;
+  eager?: boolean;
+}
+
+const { shot, caption = true, eager = false } = Astro.props;
+const light = generatedFile(shot.light);
+const dark = shot.dark ? generatedFile(shot.dark) : null;
+const loading = eager ? "eager" : "lazy";
+---
+
+{
+  light && (
+    <figure class:list={["shot", `shot--${shot.device}`]}>
+      <div class="shot__frame">
+        <img class:list={{ "shot__light": Boolean(dark) }} src={light} alt={shot.caption} loading={loading} decoding="async" />
+        {dark && <img class="shot__dark" src={dark} alt={shot.caption} loading={loading} decoding="async" />}
+      </div>
+      {caption && (
+        <figcaption>
+          <strong>{shot.title}.</strong> {shot.caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}

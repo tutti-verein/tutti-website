@@ -1,0 +1,81 @@
+---
+/**
+ * Privacy policy of the native apps (Tutti #259). Its address is in the store entries and never
+ * changes. English version: src/pages/en/privacy/app.astro, both say the same. Draft text after
+ * the outline in docs/projektplan.md, no legal advice.
+ */
+import DraftNotice from "../../components/site/DraftNotice.astro";
+import Owner from "../../components/site/Owner.astro";
+import Site from "../../layouts/Site.astro";
+import { href, legal, site } from "../../lib/site-data";
+---
+
+<Site title="Datenschutz der Apps" description="Datenschutzerklärung der Apps von Tutti für iOS, iPadOS, macOS und Android.">
+  <h1>Datenschutzerklärung der Apps</h1>
+  <DraftNotice />
+  <p>
+    Stand: {legal.updated}. Gilt für die Apps „Tutti“ für iOS, iPadOS, macOS und Android.
+    <a href={href("/en/privacy/app/")} hreflang="en">English version</a>.
+  </p>
+
+  <h2>1. Verantwortlicher für die App</h2>
+  <Owner />
+  <p>Datenschutzanfragen: <a href={`mailto:${site.contact.privacy}`}>{site.contact.privacy}</a></p>
+
+  <h2>2. Die App spricht nur mit eurem Server</h2>
+  <p>
+    Tutti ist eine selbst gehostete Software. Die App sendet Daten ausschließlich an den Tutti-Server, dessen Adresse du
+    selbst einträgst oder per QR-Code übernimmst. Für die Verarbeitung dort ist dessen Betreiber verantwortlich, in der
+    Regel dein Verein. Der Entwickler der App hat keinen Zugriff auf diese Daten. Einzige Ausnahme ist die Demo, die der
+    Entwickler selbst betreibt (Abschnitt 7).
+  </p>
+
+  <h2>3. Was auf deinem Gerät gespeichert wird</h2>
+  <ul>
+    <li>die Adresse des Servers</li>
+    <li>die Tokens der Anmeldung, im Schlüsselbund (iOS, iPadOS, macOS) bzw. im Android Keystore</li>
+    <li>Noten, Setlists und Mappen, die du für die Nutzung ohne Netz lädst</li>
+  </ul>
+  <p>Du löschst diese Daten, indem du dich in der App abmeldest oder die App entfernst.</p>
+
+  <h2>4. Anmeldung</h2>
+  <p>
+    Die Anmeldung läuft im Browser des Systems über den Anmeldedienst, den der Betreiber deines Servers eingerichtet hat
+    (zum Beispiel PocketID oder Microsoft Entra ID). Dort gelten dessen Datenschutzbestimmungen. Die App sieht dein
+    Passwort oder deinen Passkey nicht.
+  </p>
+
+  <h2>5. Kamera</h2>
+  <p>
+    Die App nutzt die Kamera nur, wenn du einen QR-Code scannst, etwa zum Einrichten des Servers. Das Bild wird auf dem Gerät ausgewertet, nicht gespeichert und nicht gesendet.
+  </p>
+
+  <h2>6. Kein Tracking, keine Werbung</h2>
+  <p>
+    Die App enthält keine Werbung, keine Analyse- oder Trackingdienste und gibt keine Daten an Dritte weiter.
+    Absturzberichte erhält der Entwickler nur, wenn du sie in den Einstellungen deines Geräts für Entwickler freigegeben
+    hast (Apple bzw. Google). Sie enthalten technische Angaben zum Absturz, etwa Gerätemodell, Systemversion und die
+    Stelle im Programm. Die App fügt ihnen keine Inhalte aus Tutti hinzu.
+  </p>
+
+  <h2>7. Demo</h2>
+  <p>
+    Zum Ausprobieren und für die Prüfung in den App-Stores betreibt der Entwickler eine Demo-Installation mit erfundenen
+    Benutzern und Daten. Wer sie in der App öffnet, nutzt diesen Server, verantwortlich ist dafür der Entwickler
+    (Abschnitt 1). Bitte trag dort keine echten Daten ein, die Demo wird regelmäßig zurückgesetzt. Der Server läuft bei
+    {legal.demo.host}. Seine Protokolle werden nach {legal.demo.logDays} Tagen gelöscht.
+  </p>
+
+  <h2>8. Deine Rechte</h2>
+  <p>
+    Du hast die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch
+    (Art. 15 bis 21 DSGVO). Für Daten auf eurem Server wende dich an dessen Betreiber. Du kannst dich bei einer
+    Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der für uns zuständigen: {legal.authority.name}.
+  </p>
+
+  <h2>9. Änderungen</h2>
+  <p>
+    Ändert sich, was die App mit Daten tut, passen wir diese Erklärung an und ändern das Datum oben. Die Adresse dieser
+    Seite bleibt gleich.
+  </p>
+</Site>

@@ -1,0 +1,19 @@
+---
+/**
+ * Error page for addresses that do not exist; GitHub Pages serves it for every 404, also below
+ * /docs/ (Starlight's own 404 is switched off in astro.config.mjs).
+ */
+import Site from "../layouts/Site.astro";
+import { href } from "../lib/site-data";
+---
+
+<Site title="Seite nicht gefunden">
+  <p class="eyebrow">404</p>
+  <h1>Diese Seite gibt es nicht</h1>
+  <p class="lead">Vielleicht hat sie sich verschoben. Von hier geht es weiter:</p>
+  <div class="actions">
+    <a class="button button--primary" href={href("/")}>Zur Startseite</a>
+    <a class="button button--secondary" href={href("/docs/")}>Zur Dokumentation</a>
+    <a class="button button--secondary" href={href("/support/")}>Support</a>
+  </div>
+</Site>

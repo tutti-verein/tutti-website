@@ -1,0 +1,71 @@
+---
+/**
+ * Header of the project pages: logo with name, main navigation from src/data/site.yaml and the
+ * switch for the color mode. On narrow screens the navigation folds into a menu (details element,
+ * works without JavaScript).
+ *
+ * @prop lang Language of the page; English pages keep the German navigation, but label the controls in English.
+ */
+import logo from "../../assets/brand/tutti-zeichen.svg";
+import { href, site } from "../../lib/site-data";
+import ThemeSwitch from "./ThemeSwitch.astro";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+const current = Astro.url.pathname;
+const isCurrent = (target: string) => current.startsWith(href(target)) && target !== "/";
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href={href("/")}>
+      <img src={logo.src} width="32" height="32" alt="" />
+      <span>{site.name}</span>
+    </a>
+    <nav class="site-nav" aria-label={lang === "en" ? "Main navigation" : "Hauptnavigation"}>
+      <ul>
+        {
+          site.navigation.map((item) => (
+            <li>
+              <a href={href(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="icon-link" href={site.repository} aria-label={lang === "en" ? "Source code on GitHub" : "Quellcode auf GitHub"}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+          ><path
+            fill="currentColor"
+            d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"
+          ></path></svg
+        >
+      </a>
+      <ThemeSwitch lang={lang} />
+      <details class="menu">
+        <summary aria-label={lang === "en" ? "Menu" : "Menü"}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+            ><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg
+          >
+        </summary>
+        <ul>
+          {
+            site.navigation.map((item) => (
+              <li>
+                <a href={href(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>

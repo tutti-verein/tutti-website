@@ -1,0 +1,27 @@
+---
+title: Dokumentation
+description: Anleitungen und Referenz für Tutti, die selbst gehostete Vereinsverwaltung für Musikvereine.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Hier steht alles, was ihr für Tutti braucht: wie ein Verein startet, wie Mitglieder, Notenwarte und Vorstand
+arbeiten, wie die Apps verbunden werden und wie man Tutti betreibt.
+
+<CardGrid>
+  <LinkCard title="Erste Schritte" description="Was Tutti ist und welche Begriffe überall vorkommen." href="erste-schritte/was-ist-tutti/" />
+  <LinkCard title="Im Verein" description="Mitglieder aufnehmen, Rollen vergeben, mit Noten und Inventar arbeiten." href="verein/" />
+  <LinkCard title="Apps" description="Die Apps für iPhone, iPad, Mac und Android mit dem Server verbinden." href="apps/" />
+  <LinkCard title="Betrieb" description="Tutti auf dem eigenen Server installieren, aktualisieren und sichern." href="betrieb/" />
+</CardGrid>
+
+## Anleitung und Referenz
+
+Die Dokumentation hat zwei Arten von Seiten:
+
+- **Anleitungen** (Erste Schritte, Im Verein, Apps, Betrieb) erklären Aufgaben Schritt für Schritt. Sie entstehen für
+  diese Website.
+- **Referenz** zeigt Konfiguration, Anmeldung, Rollen und die API so, wie sie im Repository von Tutti stehen. Diese
+  Seiten werden bei jedem Bau der Website aus dem neuesten Release übernommen und passen deshalb immer zur aktuellen
+  Version.

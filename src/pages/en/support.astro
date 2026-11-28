@@ -1,0 +1,35 @@
+---
+/**
+ * English support page for the reviewers of Apple and Google and for users abroad. Same content
+ * as src/pages/support.astro.
+ */
+import Faq from "../../components/site/Faq.astro";
+import Site from "../../layouts/Site.astro";
+import { href, site } from "../../lib/site-data";
+---
+
+<Site title="Support" lang="en" description="Help for Tutti and its apps: frequent questions, bug reports, contact.">
+  <p class="eyebrow">Support</p>
+  <h1>Help with Tutti</h1>
+  <p class="lead">
+    Tutti is a spare-time project. Questions about your club are best answered by the people who run your
+    installation, usually your club's board.
+  </p>
+  <p><a href={href("/support/")} hreflang="de">Deutsche Version</a></p>
+
+  <h2>Frequent questions</h2>
+  <Faq lang="en" />
+
+  <h2>Report a bug</h2>
+  <p>
+    Please report bugs and wishes as <a href={site.issues}>issues on GitHub</a>. Tell us what you did, what happened and
+    which version you use. Please report security issues confidentially as described in the
+    <a href={site.security}>security policy</a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    By e-mail to <a href={`mailto:${site.contact.support}`}>{site.contact.support}</a>. We usually answer within a week
+    but cannot promise a faster reply.
+  </p>
+</Site>

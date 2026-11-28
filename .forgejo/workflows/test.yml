@@ -1,0 +1,38 @@
+name: test
+
+# Runs scripts/verify.sh for every pull request and every push to develop: unit tests of the
+# sync, the Astro build below a base path and the tests of the built site (fixed addresses,
+# internal links, nothing loaded from other servers). The reference pages are placeholders here,
+# the check needs neither GitHub nor a release of Tutti.
+#
+# The source comes as an archive from the API, so the job needs no actions/checkout.
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+jobs:
+  test:
+    runs-on: docker
+    timeout-minutes: 15
+    container:
+      # Same Node line as .github/workflows/pages.yml; the full image brings curl and tar
+      image: node:22-bookworm
+    steps:
+      - name: Run the checks
+        env:
+          TOKEN: ${{ forgejo.token }}
+          SHA: ${{ forgejo.sha }}
+          SERVER: ${{ forgejo.server_url }}
+          REPO: ${{ forgejo.repository }}
+        run: |
+          set -eu
+          # The token goes to curl through stdin, so it never shows up in the process list
+          printf 'header = "Authorization: token %s"\n' "${TOKEN}" \
+            | curl --fail --silent --show-error --config - --output source.tar.gz \
+              "${SERVER}/api/v1/repos/${REPO}/archive/${SHA}.tar.gz"
+          mkdir checkout
+          tar -xzf source.tar.gz --strip-components=1 -C checkout
+          cd checkout
+          sh scripts/verify.sh

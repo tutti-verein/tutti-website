@@ -1,0 +1,50 @@
+---
+/**
+ * Overview for operators: what a club needs and where the detailed steps are. The details stay
+ * in the repository tutti and appear on the website as reference pages (sources.yaml), so this
+ * page only links to them and repeats nothing that changes with a release.
+ */
+import Site from "../layouts/Site.astro";
+import { href, site } from "../lib/site-data";
+---
+
+<Site title="Selbst hosten" description="Was ein Verein braucht, um Tutti selbst zu betreiben: Server mit Docker, Domain mit HTTPS und einen Anmeldeanbieter.">
+  <p class="eyebrow">Selbst hosten</p>
+  <h1>Tutti auf dem eigenen Server</h1>
+  <p class="lead">
+    Eine Installation gehört zu einem Verein. Sie läuft mit Docker Compose, die Daten liegen in Postgres und in einem
+    Ordner auf dem Server.
+  </p>
+
+  <h2>Was ihr braucht</h2>
+  <ul class="checklist">
+    <li>Einen Server oder VPS mit Docker, amd64 oder arm64</li>
+    <li>Eine Domain mit HTTPS, etwa über einen Reverse-Proxy</li>
+    <li>
+      Einen Anmeldeanbieter mit OpenID Connect: PocketID, Authentik, Authelia, Microsoft Entra ID oder einen anderen
+    </li>
+    <li>Jemanden, der Updates einspielt und Sicherungen prüft</li>
+  </ul>
+
+  <h2>Schritte</h2>
+  <ol>
+    <li>
+      Den Stack nach <a href={href("/docs/referenz/server/betrieb-mit-docker/")}>Betrieb mit Docker</a> anlegen. Das
+      Image heißt <code>{site.image}</code>.
+    </li>
+    <li>
+      Die Werte nach <a href={href("/docs/referenz/server/konfiguration/")}>Konfiguration</a> eintragen, Secrets
+      gehören nicht in die <code>.env</code>.
+    </li>
+    <li>Die Anmeldung nach <a href={href("/docs/referenz/server/anmeldung/")}>Anmeldung einrichten</a> anbinden.</li>
+    <li>
+      Als App-Admin anmelden, Gruppen anlegen und den Vorstand aufnehmen, siehe
+      <a href={href("/docs/referenz/server/rollen-und-rechte/")}>Rollen und Rechte</a>.
+    </li>
+  </ol>
+
+  <p class="notice">
+    Die Seiten unter „Referenz“ kommen direkt aus dem Repository von Tutti und zeigen immer den Stand des neuesten
+    Release. Anleitungen für typische Aufgaben stehen unter <a href={href("/docs/betrieb/")}>Betrieb</a>.
+  </p>
+</Site>

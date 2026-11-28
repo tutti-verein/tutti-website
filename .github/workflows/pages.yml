@@ -1,0 +1,107 @@
+name: pages
+
+# Builds the website and publishes it on GitHub Pages. Runs on GitHub only: the repository is a
+# push mirror of Forgejo, main there is the released state (.forgejo/workflows/release.yml).
+#
+# Before the build the legal pages must be approved (scripts/check-release.mjs), then the
+# reference pages and release notes are copied from the latest releases on GitHub
+# (sources.yaml). A source that cannot be read stops the deploy, so the site online keeps its
+# pages instead of getting placeholders; a manual run may allow placeholders on purpose.
+#
+# There is no scheduled rebuild: the site changes only with a push to main or a new release of a
+# source, and every source announces its releases with a dispatch.
+
+on:
+  push:
+    branches: [main]
+  # Sent by a release workflow of a source repository (event type "source-released"), so the
+  # reference pages follow a new release at once
+  repository_dispatch:
+    types: [source-released]
+  workflow_dispatch:
+    inputs:
+      allow_missing_sources:
+        description: Publish placeholder pages for sources that cannot be read
+        type: boolean
+        default: false
+
+# Only read access for the build, which runs npm packages; the deploy job gets more below
+permissions:
+  contents: read
+
+# One deploy at a time; a running deploy is finished, queued ones are replaced by the newest
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          # The token is not needed after the checkout, so it is not left in .git/config
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          # Same Node line as .forgejo/workflows/test.yml
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check that the legal pages are approved
+        run: npm run check:release
+
+      - name: Copy pages from the source repositories
+        env:
+          # Raises the rate limit of the GitHub API, reads only public repositories
+          GITHUB_TOKEN: ${{ github.token }}
+          # --strict unless a manual run allows placeholders; inputs is empty for all other events.
+          # The order matters: an empty string is falsy, so "a && '' || b" would always give b.
+          STRICT: ${{ !inputs.allow_missing_sources && '--strict' || '' }}
+        run: npm run sync -- $STRICT
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        env:
+          # Own domain: origin of the domain and "/"; without: github.io and "/<repository>"
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
+      - name: Test the built site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run test:site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Write the Pages site; deploy-pages proves its origin with an OIDC token
+    permissions:
+      pages: write
+      id-token: write
+    # The environment of GitHub Pages; its protection rules decide which branches may deploy
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

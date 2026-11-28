@@ -1,0 +1,192 @@
+/**
+ * Reads the data files of the project pages (src/data/*.yaml) and the state written by
+ * scripts/sync-sources.mjs (src/data/generated/). Lists keep the order of their file, which is
+ * the order on the pages.
+ *
+ * Every reader checks its file with a schema, so a typo stops the build with a clear message.
+ * The generated files may be missing (build without sync), then the readers return empty lists.
+ */
+
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import { z } from "astro/zod";
+import { parse } from "yaml";
+
+import { withBase } from "../../scripts/lib/site.mjs";
+
+const ROOT = process.cwd();
+const link = z.object({ label: z.string(), href: z.string() });
+
+const siteSchema = z.object({
+  name: z.string(),
+  tagline: z.string(),
+  claim: z.string(),
+  description: z.string(),
+  repository: z.string().url(),
+  issues: z.string().url(),
+  security: z.string().url(),
+  license: z.string().url(),
+  image: z.string(),
+  demo: z.union([z.string().url(), z.literal("")]),
+  contact: z.object({ support: z.string().email(), privacy: z.string().email() }),
+  navigation: z.array(link),
+  footer: z.array(z.object({ title: z.string(), links: z.array(link) })),
+});
+
+const legalSchema = z.object({
+  approved: z.boolean(),
+  updated: z.string(),
+  owner: z.object({
+    name: z.string(),
+    street: z.string(),
+    postcode: z.string(),
+    city: z.string(),
+    country: z.string(),
+    email: z.string(),
+  }),
+  demo: z.object({ host: z.string(), logDays: z.string() }),
+  authority: z.object({ name: z.string(), url: z.string() }),
+});
+
+/** Path on the website or full URL; empty means "not available yet". */
+const target = z.string().regex(/^(\/|https:\/\/|mailto:|$)/, "starts with /, https:// or mailto:");
+
+const featureSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  icon: z.string(),
+  summary: z.string(),
+  points: z.array(z.string()).default([]),
+  docs: target.optional(),
+  highlight: z.boolean().default(false),
+});
+
+const appSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  platforms: z.string(),
+  store: z.enum(["apple", "google"]),
+  url: target.default(""),
+  summary: z.string(),
+});
+
+const faqSchema = z.object({
+  id: z.string(),
+  question: z.string(),
+  answer: z.string(),
+  lang: z.enum(["de", "en"]).default("de"),
+});
+
+const screenshotSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  caption: z.string(),
+  light: z.string(),
+  dark: z.string().optional(),
+  device: z.enum(["desktop", "phone"]),
+  hero: z.boolean().default(false),
+});
+
+const releaseSchema = z.object({
+  key: z.string(),
+  label: z.string(),
+  repo: z.string(),
+  tag: z.string(),
+  name: z.string(),
+  date: z.string().nullable(),
+  url: z.string(),
+  body: z.string(),
+  prerelease: z.boolean().default(false),
+});
+
+const sourceSchema = z.object({
+  key: z.string(),
+  label: z.string(),
+  repo: z.string(),
+  ref: z.string().nullable(),
+  status: z.enum(["ok", "missing"]),
+  files: z.array(z.string()),
+});
+
+/**
+ * Reads and checks a YAML file below src/data/.
+ *
+ * @param name File name.
+ * @param schema Schema of the content.
+ * @returns The checked content.
+ * @throws When the file is missing or does not match the schema.
+ */
+function readYaml<T extends z.ZodTypeAny>(name: string, schema: T): z.infer<T> {
+  const file = path.join(ROOT, "src/data", name);
+  const result = schema.safeParse(parse(readFileSync(file, "utf8")));
+  if (!result.success) throw new Error(`src/data/${name}: ${result.error.message}`);
+  return result.data;
+}
+
+/**
+ * Reads a JSON file written by scripts/sync-sources.mjs.
+ *
+ * @param name File name below src/data/generated/.
+ * @param schema Schema of one entry.
+ * @returns The entries, empty when the file does not exist.
+ */
+function readGenerated<T extends z.ZodTypeAny>(name: string, schema: T): z.infer<T>[] {
+  const file = path.join(ROOT, "src/data/generated", name);
+  if (!existsSync(file)) return [];
+  return z.array(schema).parse(JSON.parse(readFileSync(file, "utf8")));
+}
+
+/** Settings of the project pages. */
+export const site = readYaml("site.yaml", siteSchema);
+
+/** Data of the legal pages. */
+export const legal = readYaml("legal.yaml", legalSchema);
+
+/** Functions of Tutti (src/data/features.yaml). */
+export const features = readYaml("features.yaml", z.array(featureSchema));
+
+/** The native apps (src/data/apps.yaml). */
+export const apps = readYaml("apps.yaml", z.array(appSchema));
+
+/** Questions of the support pages (src/data/faq.yaml). */
+export const faq = readYaml("faq.yaml", z.array(faqSchema));
+
+/** Screenshots of the web interface (src/data/screenshots.yaml). */
+export const screenshots = readYaml("screenshots.yaml", z.array(screenshotSchema));
+
+/** Release notes of all sources with "releases: true", newest first. */
+export const releases = readGenerated("releases.json", releaseSchema);
+
+/** State of every source of the last sync. */
+export const sources = readGenerated("sources.json", sourceSchema);
+
+/**
+ * Prefixes a path of the website with the base path; full URLs and mail links stay as they are.
+ *
+ * @param target Path from the root of the website or URL.
+ * @returns Usable link.
+ */
+export function href(target: string): string {
+  return target.startsWith("/") ? withBase(target) : target;
+}
+
+/**
+ * Address of a file copied by the sync, or null when it is missing.
+ *
+ * @param file Path below public/generated/, e.g. "server/docs/screenshots/noten-desktop-hell.png".
+ * @returns Path on the website or null.
+ */
+export function generatedFile(file: string): string | null {
+  return existsSync(path.join(ROOT, "public/generated", file)) ? withBase(`generated/${file}`) : null;
+}
+
+/**
+ * Tells whether a value still holds a placeholder in angle brackets.
+ *
+ * @param value Text from legal.yaml.
+ * @returns True for values like "<Ort>".
+ */
+export function isPlaceholder(value: string): boolean {
+  return /<[^>]*>/.test(value);
+}

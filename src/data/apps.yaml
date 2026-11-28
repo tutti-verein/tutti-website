@@ -1,0 +1,16 @@
+# The native apps. url stays empty until the app is in the store: the page then says
+# "bald verfügbar" and shows no badge, because Apple and Google allow their badges only with a link.
+
+- id: ios
+  name: Tutti für iPhone, iPad und Mac
+  platforms: iOS, iPadOS, macOS
+  store: apple
+  url: ""
+  summary: Noten und Setlists offline dabei, Meine Mappe auf dem iPad, QR-Codes mit der Kamera scannen.
+
+- id: android
+  name: Tutti für Android
+  platforms: Android-Smartphones und -Tablets
+  store: google
+  url: ""
+  summary: Noten und Setlists offline dabei, Meine Mappe auf dem Tablet, QR-Codes mit der Kamera scannen.

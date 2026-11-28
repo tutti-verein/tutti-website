@@ -1,0 +1,26 @@
+---
+/**
+ * Questions and answers of one language from src/data/faq.yaml, as folding entries.
+ *
+ * @prop lang Language of the entries to show.
+ */
+import { faq } from "../../lib/site-data";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+const entries = faq.filter((entry) => entry.lang === lang);
+---
+
+<div class="faq">
+  {
+    entries.map((entry) => (
+      <details>
+        <summary>{entry.question}</summary>
+        <p>{entry.answer}</p>
+      </details>
+    ))
+  }
+</div>
