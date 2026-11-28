@@ -57,7 +57,7 @@ Jekyll gebaut sind.
 |---|---|---|
 | `/` | Hero mit Logo, ein Satz zum Zweck, Store-Badges, Screenshots (Web und Apps), Funktionen (Noten, Setlists, „Meine Mappe“, Import, Inventar, QR-Codes), „Selbst hosten“, „Demo ausprobieren“ (falls freigegeben) | – |
 | `/funktionen/` | Module im Einzelnen mit Screenshots | – |
-| `/selbst-hosten/` | Was man braucht (Server, Docker, Anmeldeanbieter), Kurzanleitung, Link zum README auf GitHub, Image `ghcr.io/<org>/tutti` | – |
+| `/selbst-hosten/` | Was man braucht (Server, Docker, Anmeldeanbieter), Kurzanleitung, Links auf die Referenz aus `docs/` von Tutti, Image `ghcr.io/<org>/tutti` | – |
 | `/app/` | Was die Apps können, Einrichtung per Adresse oder QR-Code, Mindestversionen, Store-Badges | – |
 | `/setup/` | Ziel des Knopfs „In der App einrichten“ (Tutti #290). Liest `#server=…` aus dem Fragment, zeigt Adresse und Store-Links. Ist die App installiert, öffnet iOS bzw. Android sie direkt | Apps |
 | `/support/` | FAQ, Fehler melden (GitHub-Issues, Formulare), E-Mail `support@tutti-verein.app`, Antwortzeit ehrlich nennen | App Store („Support URL“) |
@@ -154,7 +154,8 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
 ### Dokumentation
 
 - [x] Gerüst der Anleitungen: Erste Schritte, Im Verein, Apps, Betrieb.
-- [x] Referenz des Servers aus dem README und `docs/api/` von Tutti.
+- [x] Referenz des Servers aus `docs/` von Tutti (bis 28.11.2026 aus Abschnitten des README, das jetzt nur noch das
+  Projekt beschreibt und hierher verlinkt).
 - [ ] Anleitungen ausbauen: Noten und Stimmen, Setlists, Inventar, Apps einrichten, Update und Sicherung.
 - [ ] Referenz der Apps, sobald `tutti-ios` und `tutti-android` auf GitHub sind.
 

@@ -26,32 +26,28 @@ sources:
     pages:
       - to: betrieb-mit-docker
         title: Betrieb mit Docker
-        from: README.md
-        sections: [Betrieb mit Docker]
+        from: docs/betrieb.md
       - to: konfiguration
         title: Konfiguration
-        from: README.md
-        sections: [Konfiguration]
+        from: docs/konfiguration.md
       - to: anmeldung
         title: Anmeldung einrichten
-        from: README.md
-        sections: [Anmeldung einrichten]
+        from: docs/anmeldung.md
       - to: rollen-und-rechte
         title: Rollen und Rechte
-        from: README.md
-        sections: [Rollen und Rechte]
+        from: docs/rollen-und-rechte.md
+      - to: funktionen
+        title: Alle Funktionen
+        from: docs/funktionen.md
       - to: profilbilder
         title: Profilbilder und Bild-Fallback
-        from: README.md
-        sections: [Profilbilder von Gravatar, Datenschutz beim Bild-Fallback]
+        from: docs/profilbilder.md
       - to: metriken-und-logs
         title: Metriken und Logs
-        from: README.md
-        sections: [Metriken und Logs]
+        from: docs/metriken-und-logs.md
       - to: entwicklung
         title: Entwicklung
-        from: README.md
-        sections: [Entwicklung]
+        from: docs/entwicklung.md
       - to: api
         title: Überblick
         group: API
@@ -59,8 +55,7 @@ sources:
       - to: api/anmelden
         title: Anmelden
         group: API
-        from: README.md
-        sections: [API anmelden]
+        from: docs/api-anmelden.md
       - to: api/ablaeufe
         title: Abläufe
         group: API
