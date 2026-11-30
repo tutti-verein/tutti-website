@@ -52,7 +52,7 @@ In MDX-Dateien (`.mdx`) erreichen Komponenten wie `LinkCard` die Basis nicht. Do
 
 Es muss mit `verify: ok` enden. Ohne Netz entstehen Platzhalter für die Referenz. Prüft der Aufrufer eine neue
 Referenzseite, nennt er einen Checkout. Dann zum Beispiel mit
-`SYNC_LOCAL="server=/workspace/Tutti" sh scripts/verify.sh`. Steht der Checkout nicht auf dem Stand des Releases,
+`SYNC_LOCAL="server=/workspace/tutti" sh scripts/verify.sh`. Steht der Checkout nicht auf dem Stand des Releases,
 kann eine neue Überschrift fehlen (`section "## …" not found`). Das meldest du, statt `sources.yaml` anzupassen.
 
 Bei einem Fehler nennst du die Zeile aus der Ausgabe. Typische Fälle:
