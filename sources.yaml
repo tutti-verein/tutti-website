@@ -27,6 +27,9 @@ sources:
       - to: betrieb-mit-docker
         title: Betrieb mit Docker
         from: docs/betrieb.md
+      - to: sicherung-und-updates
+        title: Sicherung und Updates
+        from: docs/sicherung-und-updates.md
       - to: konfiguration
         title: Konfiguration
         from: docs/konfiguration.md
