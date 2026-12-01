@@ -25,9 +25,10 @@ stage:
     Tutti ist noch in Entwicklung, einige Funktionen fehlen noch. Oberfläche, API und Datenformat
     können sich zwischen zwei Releases ändern.
 
+# One public address for everything; the domain has a catch-all
 contact:
-  support: verein@makeitsystems.de
-  privacy: verein@makeitsystems.de
+  support: info@tutti-verein.app
+  privacy: info@tutti-verein.app
 
 # Main navigation of the project pages, in this order
 navigation:

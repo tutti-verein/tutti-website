@@ -60,7 +60,7 @@ Jekyll gebaut sind.
 | `/selbst-hosten/` | Was man braucht (Server, Docker, Anmeldeanbieter), Kurzanleitung, Links auf die Referenz aus `docs/` von Tutti, Image `ghcr.io/<org>/tutti` | – |
 | `/app/` | Was die Apps können, Einrichtung per Adresse oder QR-Code, Mindestversionen, Store-Badges | – |
 | `/setup/` | Ziel des Knopfs „In der App einrichten“ (Tutti #290). Liest `#server=…` aus dem Fragment, zeigt Adresse und Store-Links. Ist die App installiert, öffnet iOS bzw. Android sie direkt | Apps |
-| `/support/` | FAQ, Fehler melden (GitHub-Issues, Formulare), E-Mail `support@tutti-verein.app`, Antwortzeit ehrlich nennen | App Store („Support URL“) |
+| `/support/` | FAQ, Fehler melden (GitHub-Issues, Formulare), E-Mail `info@tutti-verein.app`, Antwortzeit ehrlich nennen | App Store („Support URL“) |
 | `/datenschutz/` | Datenschutz der Website: GitHub Pages als Hoster (Server-Logs bei GitHub), keine Cookies, kein Tracking, E-Mail-Kontakt | Website |
 | `/datenschutz/app/` und `/en/privacy/app/` | Datenschutz der Apps, siehe unten | App Store, Google Play |
 | `/impressum/` | Angaben nach § 5 DDG, siehe unten | Website |
@@ -96,7 +96,7 @@ Keine Rechtsberatung. Die Texte werden vor der Veröffentlichung vom Menschen ge
 
 Gliederung, angelehnt an den Entwurf in Tutti #256:
 
-1. Verantwortlicher für die App: der Entwickler (Name, Kontakt `datenschutz@tutti-verein.app`).
+1. Verantwortlicher für die App: der Entwickler (Name, Kontakt `info@tutti-verein.app`).
 2. Die App sendet Daten nur an den Tutti-Server, den der Nutzer selbst eingibt. Verantwortlich für die Verarbeitung
    dort ist dessen Betreiber, in der Regel der Verein. Der Entwickler hat keinen Zugriff darauf.
 3. Gespeichert auf dem Gerät: Serveradresse, Tokens der Anmeldung (Schlüsselbund bzw. Android Keystore),
@@ -171,30 +171,31 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
 - [x] Release-Workflow von `tutti` meldet Releases per `repository_dispatch` (Secret `WEBSITE_DISPATCH_TOKEN`,
       Variable `WEBSITE_REPO`, 28.11.2026).
 - [x] Rechtstexte gelesen, Angaben in `src/data/legal.yaml` eingetragen und freigegeben (28.11.2026).
-- [ ] Auf GitHub: Settings → Pages → Source „GitHub Actions“.
-- [ ] Erstes Deployment von Hand mit „allow missing sources“, solange `tutti` auf GitHub noch kein Release hat.
+- [x] Auf GitHub: Settings → Pages → Source „GitHub Actions“.
+- [x] Erstes Deployment von Hand mit „allow missing sources“, solange `tutti` auf GitHub noch kein Release hat.
 
 ### Umstellung auf die eigene Domain
 
-Bis dahin läuft die Website unter `https://<org>.github.io/tutti-website/`, Kontakt über eine vorläufige Adresse
-(`src/data/site.yaml` und `src/data/legal.yaml`, Entscheidung 28.11.2026). Im Code ändert sich für die Domain nichts:
+Seit dem 01.12.2026 läuft die Website unter `https://tutti-verein.app/`, die alte Adresse
+`https://<org>.github.io/tutti-website/` leitet dorthin weiter. Öffentliche Kontaktadresse für alles ist
+`info@tutti-verein.app`, die Domain hat eine Catch-all-Weiterleitung (Entscheidung 01.12.2026). Im Code ändert sich für die Domain nichts:
 Der Pages-Workflow liest Adresse und Pfad aus den Einstellungen von GitHub Pages.
 
-1. [ ] Domain `tutti-verein.app` kaufen, automatische Verlängerung einschalten.
-2. [ ] Domain in der GitHub-Organisation verifizieren (Organization settings → Pages → Add a domain, TXT-Eintrag
+1. [x] Domain `tutti-verein.app` kaufen, automatische Verlängerung einschalten.
+2. [x] Domain in der GitHub-Organisation verifizieren (Organization settings → Pages → Add a domain, TXT-Eintrag
        `_github-pages-challenge-<org>`). Erst danach die übrigen Einträge, sonst könnte ein anderes Konto die Domain
        für seine Pages beanspruchen.
-3. [ ] DNS: Apex als A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und
+3. [x] DNS: Apex als A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und
        AAAA-Einträge `2606:50c0:8000::153` bis `2606:50c0:8003::153`, `www` als CNAME auf `<org>.github.io`. Werte
        vorher in der GitHub-Doku „Managing a custom domain“ gegenprüfen.
-4. [ ] Postfächer oder Weiterleitungen für die Kontaktadressen der Domain einrichten und mit einer Testmail prüfen.
-5. [ ] Repo `tutti-website` → Settings → Pages → Custom domain `tutti-verein.app` eintragen, warten bis die
+4. [x] Postfächer oder Weiterleitungen für die Kontaktadressen der Domain einrichten (Catch-all, 01.12.2026).
+5. [x] Repo `tutti-website` → Settings → Pages → Custom domain `tutti-verein.app` eintragen, warten bis die
        DNS-Prüfung grün ist und das Zertifikat ausgestellt ist, dann „Enforce HTTPS“.
-6. [ ] Actions → `pages` → Run workflow. Der bisherige Stand ist für den Unterpfad `/tutti-website/` gebaut, unter
+6. [x] Actions → `pages` → Run workflow. Der bisherige Stand ist für den Unterpfad `/tutti-website/` gebaut, unter
        der Domain liegt die Seite im Wurzelpfad. Bis zu diesem Lauf zeigen interne Links ins Leere.
 7. [ ] Kontaktadressen in `site.yaml` und `legal.yaml` auf die Domain umstellen (PR, `updated` in
        `legal.yaml` mit anheben), Release nach `main`.
-8. [ ] Prüfen: `https://tutti-verein.app/`, `/datenschutz/app/`, `/support/`, `/impressum/` laden, die alte
+8. [x] Prüfen: `https://tutti-verein.app/`, `/datenschutz/app/`, `/support/`, `/impressum/` laden, die alte
        Pages-Adresse leitet auf die Domain weiter.
 9. [ ] Erst jetzt die Adressen von Datenschutz und Support in die Store-Einträge der Apps übernehmen. Sie ändern sich
        danach nie mehr.
