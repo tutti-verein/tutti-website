@@ -8,7 +8,7 @@
 # built below a base path, so that a link without it fails the link test.
 #
 # Usage: sh scripts/verify.sh
-#   SYNC_LOCAL="server=../Tutti"  take the reference pages from a local checkout
+#   SYNC_LOCAL="server=../tutti"  take the reference pages from a local checkout
 #   VERIFY_BASE_PATH=/            build at the root instead of /tutti-website/
 set -eu
 

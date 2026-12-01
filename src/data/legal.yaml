@@ -5,7 +5,7 @@
 
 approved: true
 # Date of the current version of the privacy policies, YYYY-MM-DD
-updated: "2026-11-28"
+updated: "2026-12-01"
 
 # Responsible person after § 5 DDG and Art. 4 Nr. 7 DSGVO
 owner:
@@ -14,7 +14,7 @@ owner:
   postcode: "72768"
   city: "Reutlingen"
   country: Deutschland
-  email: verein@makeitsystems.de
+  email: info@tutti-verein.app
 
 # The demo installation the developer runs for trying Tutti and for the app review
 # host: company and seat of the provider the demo server runs at
