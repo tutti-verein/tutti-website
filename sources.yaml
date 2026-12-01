@@ -33,6 +33,12 @@ sources:
       - to: konfiguration
         title: Konfiguration
         from: docs/konfiguration.md
+      - to: komponenten
+        title: Optionale Komponenten
+        from: docs/komponenten.md
+      - to: mcp
+        title: KI-Assistenten (MCP)
+        from: docs/mcp.md
       - to: anmeldung
         title: Anmeldung einrichten
         from: docs/anmeldung.md
