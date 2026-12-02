@@ -24,6 +24,9 @@ sources:
     ref: latest-release
     releases: true
     pages:
+      - to: schnellstart
+        title: Schnellstart
+        from: docs/schnellstart.md
       - to: betrieb-mit-docker
         title: Betrieb mit Docker
         from: docs/betrieb.md
