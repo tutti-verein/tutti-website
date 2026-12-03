@@ -17,6 +17,9 @@ Setlists und eure Mappe auch ohne Netz.
 
 Ohne Kamera lässt sich die Adresse des Servers auch eintippen.
 
+Wie ihr einen KI-Assistenten wie Claude mit Tutti verbindet, steht unter
+[KI-Assistent verbinden](/docs/apps/ki-assistent/).
+
 ## Für Betreiber
 
 Die Apps nutzen die JSON-API von Tutti. Sie ist nur eingeschaltet, wenn `OIDC_API_AUDIENCE` gesetzt ist. Ohne diese

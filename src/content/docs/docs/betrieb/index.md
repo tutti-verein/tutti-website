@@ -11,6 +11,9 @@ Anmeldeanbieter.
 
 ## Der Weg zur eigenen Installation
 
+Laufen Reverse-Proxy und Anmeldeanbieter schon, startet der [Schnellstart](/docs/referenz/server/schnellstart/) App und
+Postgres per Compose in wenigen Schritten. Die folgenden Schritte sind der ausführlichere Weg.
+
 1. **Stack anlegen** nach [Betrieb mit Docker](/docs/referenz/server/betrieb-mit-docker/).
 2. **Konfigurieren** nach [Konfiguration](/docs/referenz/server/konfiguration/). Secrets gehören nie in die `.env`.
 3. **Anmeldung anbinden** nach [Anmeldung einrichten](/docs/referenz/server/anmeldung/), für die Apps zusätzlich
