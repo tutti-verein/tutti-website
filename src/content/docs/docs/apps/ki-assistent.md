@@ -22,6 +22,13 @@ funktioniert nur, wenn der Betreiber seine Rücksprungadresse beim Anmeldedienst
 In den Beispielen unten steht `https://tutti.example.org/mcp` für die Serveradresse deines Vereins, etwa der
 Stadtkapelle Beispielstadt.
 
+## Über ein Gateway
+
+Manche Vereine binden Tutti über ein MCP-Gateway an, etwa LiteLLM. Die Profilseite sagt das dann ausdrücklich und
+zeigt keine Client-ID, nur die Adresse von Tutti im Gateway. Trag diese Adresse im Assistenten ein. Die Anmeldung
+läuft über das Gateway, die Client-ID kennt es selbst. Wie du dich dort anmeldest, etwa ob du einen eigenen Schlüssel
+brauchst, sagt dir der Betreiber.
+
 ## Claude im Browser und als Desktop-App
 
 Geprüft am 02.12.2026 mit PocketID und Microsoft Entra ID.
@@ -66,4 +73,4 @@ Die Menüs heißen je nach Assistent anders, Details stehen in dessen Hilfe.
 ## Für Betreiber
 
 Die Einrichtung des MCP-Servers steht unter [KI-Assistenten (MCP)](/docs/referenz/server/mcp/). Dort stehen auch
-`MCP_OIDC_CLIENT_ID` und `MCP_ASSISTANTS`, die den Abschnitt auf der Profilseite steuern.
+`MCP_OIDC_CLIENT_ID`, `MCP_GATEWAY_URL` und `MCP_ASSISTANTS`, die den Abschnitt auf der Profilseite steuern.
