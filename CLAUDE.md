@@ -94,6 +94,18 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
 - Komponenten in MDX (z. B. `LinkCard`) erreicht das Plugin nicht. Dort relative Links (`href="verein/"`).
 - In `.astro`-Dateien laufen interne Links über `href()` aus `src/lib/site-data.ts` bzw. `withBase()`.
 
+### Für Suchmaschinen und Sprachmodelle
+
+- `src/integrations/llms.mjs` schreibt nach dem Build aus dem fertigen HTML jede Seite als Markdown
+  (`/funktionen/` → `/funktionen.md`, Startseite `/index.md`), dazu `llms.txt` und `llms-full.txt`. Die Umwandlung
+  steht in `scripts/lib/llms.mjs`. Neue Seiten kommen ohne weiteren Schritt dazu. Im Entwicklungsserver fehlen die Dateien.
+- Den Link `rel="alternate" type="text/markdown"` setzen `src/layouts/Site.astro` (Prop `markdown`, aus für die
+  Fehlerseite) und `src/route-data.ts` für die Dokumentation. Beide nutzen `markdownHref()`.
+- JSON-LD baut `src/lib/structured-data.ts` aus den Daten (Startseite, Support), `robots.txt` kommt aus
+  `src/pages/robots.txt.ts`. Übernommene Seiten bekommen ihre Beschreibung aus dem ersten Absatz (`summary()`).
+- Der Site-Test verlangt je Seite Titel, Beschreibung, genau ein `h1`, Alt-Texte und keinen Link, der an einem Wort
+  klebt. Astro verschluckt einen Zeilenumbruch zwischen Wort und Link, Text und Link stehen deshalb in einer Zeile.
+
 ### Erscheinungsbild
 
 - Logo, App-Icon und Farben kommen aus dem Repo `Tutti` (`assets/icon/`, Farb-Tokens aus `theme.py`). Sie stehen

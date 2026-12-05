@@ -6,9 +6,15 @@
 import Faq from "../../components/site/Faq.astro";
 import Site from "../../layouts/Site.astro";
 import { href, site } from "../../lib/site-data";
+import { faqPage } from "../../lib/structured-data";
 ---
 
-<Site title="Support" lang="en" description="Help for Tutti and its apps: frequent questions, bug reports, contact.">
+<Site
+  title="Support"
+  lang="en"
+  description="Help for Tutti and its apps: frequent questions, bug reports, contact."
+  structuredData={[faqPage("en")]}
+>
   <p class="eyebrow">Support</p>
   <h1>Help with Tutti</h1>
   <p class="lead">
@@ -23,8 +29,7 @@ import { href, site } from "../../lib/site-data";
   <h2>Report a bug</h2>
   <p>
     Please report bugs and wishes as <a href={site.issues}>issues on GitHub</a>. Tell us what you did, what happened and
-    which version you use. Please report security issues confidentially as described in the
-    <a href={site.security}>security policy</a>.
+    which version you use. Please report security issues confidentially as described in the <a href={site.security}>security policy</a>.
   </p>
 
   <h2>Contact</h2>

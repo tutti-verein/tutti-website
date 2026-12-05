@@ -15,6 +15,7 @@ import {
   DATA_DIR,
   DOCS_DIR,
   FILES_DIR,
+  pageDescription,
   convertPage,
   linkTargets,
   loadSources,
@@ -83,6 +84,7 @@ test("a local checkout becomes pages with links to the website", async () => {
 
   const installation = await page(root, "installation");
   assert.match(installation, /^title: "Installation"$/m);
+  assert.match(installation, /^description: "Siehe Konfiguration und die Anleitung\. Die Lizenz bleibt auf GitHub, das Schema wird kopiert\."$/m);
   assert.match(installation, /^source:\n {2}repo: "example\/beispiel"\n {2}file: "README\.md"\n {2}ref: "lokal"\n {2}url: "https:\/\/github\.com\/example\/beispiel\/blob\/HEAD\/README\.md"$/m);
   assert.doesNotMatch(installation, /banner/);
   assert.ok(installation.includes("[Konfiguration](/docs/referenz/beispiel/konfiguration/)"), "anchor of a one-section page is the page");
@@ -119,6 +121,7 @@ test("offline every page becomes a placeholder outside the search", async () => 
     const text = await page(root, to);
     assert.match(text, /pagefind: false/);
     assert.match(text, /Noch nicht übernommen/);
+    assert.match(text, /^description: ".+: Referenz aus example\/beispiel, beim letzten Bau nicht erreichbar\."$/m);
   }
   const state = JSON.parse(await readFile(path.join(root, DATA_DIR, "sources.json"), "utf8"));
   assert.equal(state[0].status, "missing");
@@ -195,4 +198,12 @@ test("anchors follow the numbering of the page, not of the whole file", () => {
   assert.ok(body.includes("[das erste](/docs/referenz/q/eins/#beispiel)"));
   assert.ok(body.includes("[das zweite](/docs/referenz/q/zwei/#beispiel)"));
   assert.ok(body.includes("[100%](https://github.com/example/q/blob/v1/100%.md)"), "a broken escape stays as written");
+});
+
+test("a page without a usable first paragraph gets a description naming its source", () => {
+  const page = { title: "Konfiguration" };
+  const source = { repo: "example/beispiel" };
+  assert.equal(pageDescription("| A | B |\n|---|---|", page, source), "Konfiguration: Referenz aus example/beispiel.");
+  assert.equal(pageDescription("Kurz.", page, source), "Konfiguration: Referenz aus example/beispiel.");
+  assert.equal(pageDescription("Ein Absatz, der lang genug ist.", page, source), "Ein Absatz, der lang genug ist.");
 });

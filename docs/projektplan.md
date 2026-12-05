@@ -75,7 +75,8 @@ Dateien ohne Seite:
 |---|---|
 | `/.well-known/apple-app-site-association` | `applinks` für `/setup/*`. Die Anmeldung läuft über `tutti://oauth` und braucht die Website nicht (Tutti #257). App-ID `<TeamID>.<BundleID>` aus `src/data/apps.yaml` |
 | `/.well-known/assetlinks.json` | Paketname und SHA-256-Fingerabdruck des **App-Signaturschlüssels von Google Play** (nicht des Upload-Schlüssels) |
-| `/robots.txt`, `/sitemap.xml` | Standard, `/auth/` und `/setup/` ausgeschlossen |
+| `/robots.txt`, `/sitemap-index.xml` | Alle Crawler zugelassen, auch KI-Crawler (Entscheidung 05.12.2026, #20). Ob `/setup/` ausgeschlossen wird, entscheidet sich mit der Seite |
+| `/llms.txt`, `/llms-full.txt`, `<seite>.md` | Fassungen für Sprachmodelle, beim Build aus den fertigen Seiten (#20) |
 
 Hinweise zu `.well-known`:
 
@@ -158,6 +159,9 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
   Projekt beschreibt und hierher verlinkt).
 - [ ] Anleitungen ausbauen: Noten und Stimmen, Setlists, Inventar, Apps einrichten, Update und Sicherung.
 - [ ] Referenz der Apps, sobald `tutti-ios` und `tutti-android` auf GitHub sind.
+- [x] Für Sprachmodelle lesbar (#20): `llms.txt`, `llms-full.txt`, jede Seite als Markdown, JSON-LD, `robots.txt`.
+- [ ] Nach dem ersten Deploy mit `curl -I` prüfen, mit welchem `Content-Type` GitHub Pages `.md` und `.txt`
+      ausliefert (erwartet `text/markdown` bzw. `text/plain`).
 
 ### Store-Start
 

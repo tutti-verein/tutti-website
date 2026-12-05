@@ -220,3 +220,58 @@ export function rewriteTargets(markdown, rewrite) {
     })
     .join("\n");
 }
+
+/**
+ * Takes the first paragraph of a text as a short description for search engines and llms.txt:
+ * headings, code blocks, admonitions, tables, lists, images and HTML are skipped, links keep
+ * their text, emphasis and inline code lose their marks. Longer text is cut at a word boundary.
+ *
+ * @param {string} markdown Text of a page without front matter.
+ * @param {number} [max=160] Longest description in characters, an ellipsis included.
+ * @returns {string} The description, empty when the text has no paragraph.
+ */
+export function summary(markdown, max = 160) {
+  const lines = markdown.split("\n");
+  const code = codeLines(lines);
+  const paragraph = [];
+  let admonition = false;
+  for (const [index, line] of lines.entries()) {
+    const text = line.trim();
+    if (code[index]) {
+      if (paragraph.length) break;
+      continue;
+    }
+    if (/^:::/.test(text)) {
+      admonition = !admonition && !/^:::\s*$/.test(text);
+      if (paragraph.length) break;
+      continue;
+    }
+    if (admonition) continue;
+    if (!text) {
+      if (paragraph.length) break;
+      continue;
+    }
+    // Only plain prose makes a description; other blocks end a paragraph that has started
+    if (/^(#{1,6}\s|[|>]|[-*+]\s|\d+[.)]\s|!\[|<)/.test(text)) {
+      if (paragraph.length) break;
+      continue;
+    }
+    // A paragraph that is only bold text is a heading in disguise ("**Noten und Setlists**")
+    if (!paragraph.length && /^(\*\*|__)[^*_]+\1:?$/.test(text)) continue;
+    paragraph.push(text);
+  }
+  // Inline code is kept as it is (names like METRICS_ENABLED), emphasis only around whole words
+  const spans = [];
+  const plain = paragraph
+    .join(" ")
+    .replace(/`([^`]+)`/g, (match, inner) => `\u0000${spans.push(inner) - 1}\u0000`)
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/(^|[^\p{L}\p{N}])(\*\*|__|\*|_)(\S(?:.*?\S)?)\2(?![\p{L}\p{N}])/gu, "$1$3")
+    .replace(/\u0000(\d+)\u0000/g, (match, index) => spans[Number(index)])
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= max) return plain;
+  const cut = plain.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length).replace(/[\s,;:.–-]+$/, "")}…`;
+}

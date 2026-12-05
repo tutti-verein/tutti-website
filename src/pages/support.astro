@@ -6,9 +6,14 @@
 import Faq from "../components/site/Faq.astro";
 import Site from "../layouts/Site.astro";
 import { href, site } from "../lib/site-data";
+import { faqPage } from "../lib/structured-data";
 ---
 
-<Site title="Support" description="Hilfe zu Tutti und den Apps: häufige Fragen, Fehler melden, Kontakt.">
+<Site
+  title="Support"
+  description="Hilfe zu Tutti und den Apps: häufige Fragen, Fehler melden, Kontakt."
+  structuredData={[faqPage("de")]}
+>
   <p class="eyebrow">Support</p>
   <h1>Hilfe zu Tutti</h1>
   <p class="lead">
@@ -23,8 +28,7 @@ import { href, site } from "../lib/site-data";
   <h2>Fehler melden</h2>
   <p>
     Fehler und Wünsche nehmen wir in den <a href={site.issues}>Issues auf GitHub</a> entgegen. Bitte nennt, was ihr
-    getan habt, was passiert ist und welche Version ihr nutzt (in Tutti unten in der Seitenleiste). Sicherheitslücken bitte nicht öffentlich, sondern wie in der <a href={site.security}>Sicherheitsrichtlinie</a>
-    beschrieben.
+    getan habt, was passiert ist und welche Version ihr nutzt (in Tutti unten in der Seitenleiste). Sicherheitslücken bitte nicht öffentlich, sondern wie in der <a href={site.security}>Sicherheitsrichtlinie</a> beschrieben.
   </p>
 
   <h2>Kontakt</h2>

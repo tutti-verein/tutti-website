@@ -5,6 +5,10 @@
  * their own layout, and the documentation below /docs/ with Starlight. The sidebar of the
  * documentation lists the hand-written guides by folder and the reference pages copied from
  * the repositories in the order of sources.yaml (scripts/sync-sources.mjs).
+ *
+ * For language models every page also exists as Markdown, listed in /llms.txt and joined in
+ * /llms-full.txt (src/integrations/llms.mjs, after the build). Starlight's sitemap covers both
+ * parts, src/pages/robots.txt.ts points crawlers to it.
  */
 
 import { readFileSync } from "node:fs";
@@ -15,6 +19,7 @@ import { defineConfig } from "astro/config";
 import { parse } from "yaml";
 
 import { basePath, siteUrl } from "./scripts/lib/site.mjs";
+import llms from "./src/integrations/llms.mjs";
 import baseLinks from "./src/plugins/base-links.mjs";
 
 /**
@@ -63,6 +68,8 @@ export default defineConfig({
       locales: { root: { label: "Deutsch", lang: "de" } },
       social: [{ icon: "github", label: "Quellcode auf GitHub", href: "https://github.com/tutti-verein/tutti" }],
       customCss: ["./src/styles/tokens.css", "./src/styles/starlight.css"],
+      // Links every page to its Markdown copy written by the llms integration below
+      routeMiddleware: "./src/route-data.ts",
       // The project pages bring their own 404 page in the same look as the start page
       disable404Route: true,
       components: {
@@ -79,5 +86,7 @@ export default defineConfig({
         { label: "Referenz", items: referenceSidebar() },
       ],
     }),
+    // Markdown copies, llms.txt and llms-full.txt from the finished pages
+    llms(),
   ],
 });

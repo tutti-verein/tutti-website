@@ -20,6 +20,12 @@
     "@astrojs/starlight": "0.43.1",
     "astro": "7.4.13",
     "github-slugger": "2.0.0",
+    "hast-util-select": "6.0.5",
+    "rehype-parse": "9.0.1",
+    "rehype-remark": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-stringify": "11.0.0",
+    "unified": "11.0.5",
     "yaml": "2.9.1"
   }
 }
