@@ -10,6 +10,7 @@ import Screenshot from "../components/site/Screenshot.astro";
 import StoreButton from "../components/site/StoreButton.astro";
 import Site from "../layouts/Site.astro";
 import { apps, features, generatedFile, href, screenshots, site } from "../lib/site-data";
+import { organization, softwareApplication } from "../lib/structured-data";
 
 const highlights = features.filter((feature) => feature.highlight);
 // Only screenshots whose files exist after the sync; the hero takes the ones marked "hero"
@@ -20,7 +21,7 @@ const phones = shots.filter((shot) => shot.device === "phone").slice(0, 2);
 const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desktop").slice(0, 2);
 ---
 
-<Site wide>
+<Site wide structuredData={[organization(Astro.site!), softwareApplication(Astro.site!)]}>
   <section class="hero">
     <div class="hero__inner">
       <div>

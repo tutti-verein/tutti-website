@@ -14,6 +14,7 @@ import {
   resolvePath,
   rewriteTargets,
   splitTarget,
+  summary,
   takeTitle,
 } from "../scripts/lib/markdown.mjs";
 
@@ -106,4 +107,35 @@ test("a linked image keeps both the image and the link", () => {
 test("every candidate of a srcset is rewritten", () => {
   const output = rewriteTargets('<img srcset="a.png 1x, b.png 2x" src="a.png">', (target) => `X/${target}`);
   assert.equal(output, '<img srcset="X/a.png 1x, X/b.png 2x" src="X/a.png">');
+});
+
+test("the summary is the first paragraph of prose, without marks", () => {
+  const text = [
+    "# Titel",
+    "",
+    ":::note[Hinweis]",
+    "Nicht in der Beschreibung.",
+    ":::",
+    "",
+    "```sh",
+    "echo nein",
+    "```",
+    "",
+    "- keine Liste",
+    "",
+    "Tutti liest **fett**, `Code` und [Links](https://example.org)",
+    "über zwei Zeilen.",
+    "",
+    "Zweiter Absatz.",
+  ].join("\n");
+  assert.equal(summary(text), "Tutti liest fett, Code und Links über zwei Zeilen.");
+  assert.equal(summary("| nur | Tabelle |\n|---|---|"), "");
+  assert.equal(summary("**Nur fett**\n\nMit `METRICS_ENABLED=true` und snake_case_namen, **nicht** ins _Netz_."), "Mit METRICS_ENABLED=true und snake_case_namen, nicht ins Netz.");
+});
+
+test("a long summary is cut at a word with an ellipsis", () => {
+  const long = "Wort ".repeat(60).trim();
+  const result = summary(long, 30);
+  assert.ok(result.length <= 30, result);
+  assert.match(result, /^(Wort )+Wort…$/);
 });

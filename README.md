@@ -18,6 +18,22 @@ GitHub Pages. Die Website setzt keine Cookies, hat kein Tracking und lädt nicht
 
 Die Adressen von Datenschutz und Support stehen in den Store-Einträgen der Apps und ändern sich nicht.
 
+### Für Suchmaschinen und Sprachmodelle
+
+Alles entsteht beim Build, auch für die übernommene Referenz. Von Hand ist nichts zu pflegen.
+
+| Adresse | Inhalt |
+|---|---|
+| `/robots.txt` | erlaubt allen Crawlern alles, auch KI-Crawlern wie GPTBot, ClaudeBot, PerplexityBot und Google-Extended, und nennt die Sitemap |
+| `/sitemap-index.xml` | alle Seiten (Starlight) |
+| `/llms.txt` | Übersicht nach [llmstxt.org](https://llmstxt.org): jede Seite mit Titel, Beschreibung und Link auf ihre Markdown-Fassung |
+| `/llms-full.txt` | alle Seiten in einem Markdown-Dokument |
+| `<seite>.md` | jede Seite als Markdown, `/funktionen/` als `/funktionen.md`, die Startseite als `/index.md`. Jede Seite verlinkt ihre Fassung mit `<link rel="alternate" type="text/markdown">` |
+
+Die Startseite beschreibt Tutti und das Projekt als JSON-LD (`SoftwareApplication`, `Organization`), die
+Support-Seiten ihre häufigen Fragen (`FAQPage`). Übernommene Seiten bekommen als Beschreibung den ersten Absatz
+ihres Textes.
+
 ### Anleitung und Referenz
 
 - **Anleitungen** entstehen hier unter `src/content/docs/docs/` und erklären Aufgaben Schritt für Schritt.

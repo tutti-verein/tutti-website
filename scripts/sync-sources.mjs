@@ -31,6 +31,7 @@ import {
   resolvePath,
   rewriteTargets,
   splitTarget,
+  summary,
   takeTitle,
 } from "./lib/markdown.mjs";
 import { withBase } from "./lib/site.mjs";
@@ -136,11 +137,15 @@ function yamlValue(value) {
  * Builds the content of one copied page: front matter with the origin and the text. The origin
  * appears quietly at the end of the page (src/components/docs/EditLink.astro).
  *
- * @param {{title: string, body: string, origin?: object, placeholder?: boolean}} page Parts.
+ * The description comes from the first paragraph of the text (summary() in scripts/lib/markdown.mjs),
+ * so search engines and llms.txt get one without a field in the source.
+ *
+ * @param {{title: string, body: string, description?: string, origin?: object, placeholder?: boolean}} page Parts.
  * @returns {string} Markdown file.
  */
-function pageFile({ title, body, origin, placeholder = false }) {
+function pageFile({ title, body, description = summary(body), origin, placeholder = false }) {
   const front = ["---", `title: ${yamlValue(title)}`, "editUrl: false"];
+  if (description) front.push(`description: ${yamlValue(description)}`);
   if (origin) {
     front.push("source:");
     for (const [key, value] of Object.entries(origin)) front.push(`  ${key}: ${yamlValue(value)}`);
@@ -148,6 +153,21 @@ function pageFile({ title, body, origin, placeholder = false }) {
   if (placeholder) front.push("pagefind: false");
   front.push("---", "");
   return `${front.join("\n")}\n${body.trim()}\n`;
+}
+
+/**
+ * Description of a copied page: its first paragraph, or a sentence naming page and repository
+ * when the text starts with lists or tables or its first paragraph is too short to say anything
+ * (the site test asks for at least 20 characters).
+ *
+ * @param {string} body Text of the page.
+ * @param {{title: string}} page Entry of sources.yaml.
+ * @param {{repo: string}} source Source of the page.
+ * @returns {string} The description.
+ */
+export function pageDescription(body, page, source) {
+  const text = summary(body);
+  return text.length >= 20 ? text : `${page.title}: Referenz aus ${source.repo}.`;
 }
 
 /**
@@ -275,7 +295,8 @@ async function copySource(source, reader, root, local) {
       ref: reader.ref,
       url: `https://github.com/${source.repo}/blob/${linkRef}/${page.from}`,
     };
-    pages.push([page, pageFile({ title: page.title, body, origin })]);
+    const description = pageDescription(body, page, source);
+    pages.push([page, pageFile({ title: page.title, body, description, origin })]);
   }
   const files = [...new Set([...(source.files ?? []), ...images])];
   const blobs = await Promise.all(files.map(async (file) => [file, await reader.readBytes(file)]));
@@ -309,7 +330,8 @@ async function writePlaceholders(source, root) {
       `Beim letzten Bau war die Quelle nicht erreichbar.\n:::`;
     const target = path.join(root, DOCS_DIR, source.key, page.to, "index.md");
     await mkdir(path.dirname(target), { recursive: true });
-    await writeFile(target, pageFile({ title: page.title, body, placeholder: true }));
+    const description = `${page.title}: Referenz aus ${source.repo}, beim letzten Bau nicht erreichbar.`;
+    await writeFile(target, pageFile({ title: page.title, body, description, placeholder: true }));
   }
 }
 

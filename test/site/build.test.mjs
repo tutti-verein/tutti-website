@@ -1,8 +1,10 @@
 /**
  * Tests the built site in dist/ (run after "npm run build"): the pages that app stores and the
  * law need exist at their fixed addresses, every internal link and image leads to a file of the
- * build, and no page loads anything from another server. BASE_PATH must be the same as for the
- * build; scripts/verify.sh builds below a base path so that a link without it shows up here.
+ * build, no page loads anything from another server, and the site is readable for search engines
+ * and language models (descriptions, headings, robots.txt, llms.txt, Markdown copies, JSON-LD).
+ * BASE_PATH must be the same as for the build; scripts/verify.sh builds below a base path so that
+ * a link without it shows up here.
  */
 
 import assert from "node:assert/strict";
@@ -14,7 +16,8 @@ import { fileURLToPath } from "node:url";
 
 import { parse } from "yaml";
 
-import { basePath } from "../../scripts/lib/site.mjs";
+import { markdownHref } from "../../scripts/lib/llms.mjs";
+import { basePath, siteUrl } from "../../scripts/lib/site.mjs";
 
 const DIST = fileURLToPath(new URL("../../dist/", import.meta.url));
 const BASE = basePath();
@@ -182,5 +185,99 @@ test("stylesheets load nothing from another server", async () => {
     const css = await readFile(path.join(DIST, file), "utf8");
     assert.doesNotMatch(css, /@import\s+(url\()?["']?(https?:)?\/\//i, file);
     assert.doesNotMatch(css, /url\(\s*["']?(https?:)?\/\//i, file);
+  }
+});
+
+/**
+ * Route of a built page without base: "app/index.html" → "app/".
+ *
+ * @param {string} page Path of the HTML file in dist/.
+ * @returns {string} Route of the page.
+ */
+function routeOf(page) {
+  const dir = path.dirname(page);
+  return dir === "." ? "" : `${dir}/`;
+}
+
+// Pages with content, by the same rule as pageToMarkdown(): no redirects, nothing marked noindex
+const contentPages = [];
+for (const page of pages.filter((name) => name.endsWith("index.html"))) {
+  const html = await readFile(path.join(DIST, page), "utf8");
+  if (!/<meta\s+http-equiv=["']refresh["']|<meta\s+name=["']robots["'][^>]*noindex/i.test(html)) contentPages.push(page);
+}
+
+test("every page has a title, a description, one main heading and alt texts", async () => {
+  const problems = [];
+  for (const page of contentPages) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    if (!/<html[^>]*\slang="[a-z]{2}"/.test(html)) problems.push(`${page}: no lang`);
+    if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`${page}: no title`);
+    if (!/<meta name="description" content="[^"]{20,}"/.test(html)) problems.push(`${page}: no description`);
+    const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
+    if (h1 !== 1) problems.push(`${page}: ${h1} h1`);
+    for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\salt=/.test(img)) problems.push(`${page}: ${img}`);
+    // Astro drops a line break between a word and a link, the words then run together
+    for (const match of html.matchAll(/[\p{L}]<a\s|<\/a>[\p{L}(]/gu)) problems.push(`${page}: ${html.slice(match.index - 30, match.index + 30)}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("robots.txt allows every crawler and names the sitemap", async () => {
+  const robots = await readFile(path.join(DIST, "robots.txt"), "utf8");
+  assert.match(robots, /^User-agent: \*\nAllow: \/$/m);
+  assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/m);
+  assert.ok(robots.includes(`Sitemap: ${siteUrl()}${BASE}sitemap-index.xml`));
+  assert.ok(all.includes("sitemap-index.xml"));
+});
+
+test("every page links its Markdown copy, and the copy exists", async () => {
+  const problems = [];
+  for (const page of contentPages) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    const expected = markdownHref(`${BASE}${routeOf(page)}`, BASE);
+    if (!html.includes(`<link rel="alternate" type="text/markdown" href="${expected}"`)) problems.push(`${page}: no link to ${expected}`);
+    const file = path.join(DIST, expected.slice(BASE.length));
+    if (!existsSync(file)) problems.push(`${page}: ${expected} missing`);
+    else if (!(await readFile(file, "utf8")).startsWith("# ")) problems.push(`${expected}: no heading`);
+  }
+  assert.deepEqual(problems, []);
+  assert.ok(!(await readFile(path.join(DIST, "404.html"), "utf8")).includes('type="text/markdown"'), "the error page has no copy");
+});
+
+test("llms.txt links every Markdown copy, llms-full.txt holds them all", async () => {
+  const index = await readFile(path.join(DIST, "llms.txt"), "utf8");
+  const full = await readFile(path.join(DIST, "llms-full.txt"), "utf8");
+  assert.match(index, /^# .+\n\n> .+/);
+  const links = [...index.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((match) => match[1]);
+  assert.equal(links.length, contentPages.length);
+  for (const link of links) {
+    assert.ok(link.startsWith(`${siteUrl()}${BASE}`), link);
+    assert.ok(existsSync(path.join(DIST, link.slice(`${siteUrl()}${BASE}`.length))), link);
+  }
+  for (const page of ["", "support/", "docs/"]) assert.ok(full.includes(`Quelle: ${siteUrl()}${BASE}${page}\n`), page);
+});
+
+test("structured data describes the project and the questions", async () => {
+  /**
+   * Reads the JSON-LD objects of a page.
+   *
+   * @param {string} page Path of the HTML file in dist/.
+   * @returns {Promise<object[]>} The objects.
+   */
+  const jsonLd = async (page) => {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap((match) => JSON.parse(match[1]));
+  };
+  const start = await jsonLd("index.html");
+  assert.deepEqual(start.map((entry) => entry["@type"]).sort(), ["Organization", "SoftwareApplication"]);
+  const app = start.find((entry) => entry["@type"] === "SoftwareApplication");
+  assert.equal(app.author["@id"], start.find((entry) => entry["@type"] === "Organization")["@id"]);
+  assert.equal(app.offers.price, "0");
+  const faq = parse(await readFile(fileURLToPath(new URL("../../src/data/faq.yaml", import.meta.url)), "utf8"));
+  for (const [page, lang] of [["support/index.html", "de"], ["en/support/index.html", "en"]]) {
+    const [entry] = await jsonLd(page);
+    assert.equal(entry["@type"], "FAQPage", page);
+    const questions = faq.filter((item) => (item.lang ?? "de") === lang).map((item) => item.question);
+    assert.deepEqual(entry.mainEntity.map((item) => item.name), questions, page);
   }
 });
