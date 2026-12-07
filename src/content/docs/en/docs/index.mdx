@@ -1,0 +1,27 @@
+---
+title: Documentation
+description: Guides and reference for Tutti, the self-hosted club management software for music clubs.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Everything you need for Tutti is here: how a club gets started, how members, music librarians, and the board
+work with it, how the apps are connected, and how to run Tutti.
+
+<CardGrid>
+  <LinkCard title="Getting started" description="What Tutti is and which terms appear everywhere." href="erste-schritte/was-ist-tutti/" />
+  <LinkCard title="In the club" description="Add members, assign roles, work with sheet music and inventory." href="verein/" />
+  <LinkCard title="Apps" description="Connect the apps for iPhone, iPad, Mac, and Android to the server." href="apps/" />
+  <LinkCard title="Operations" description="Install, update, and back up Tutti on your own server." href="betrieb/" />
+</CardGrid>
+
+## Guides and reference
+
+The documentation has two kinds of pages:
+
+- **Guides** (Getting started, In the club, Apps, Operations) explain tasks step by step. They are written for
+  this website.
+- **Reference** shows configuration, sign-in, roles, and the API as they appear in the Tutti repository. These
+  pages are pulled from the latest release every time the website is built, so they always match the current
+  version.

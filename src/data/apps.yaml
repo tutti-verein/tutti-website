@@ -7,6 +7,9 @@
   store: apple
   url: ""
   summary: Noten und Setlists offline dabei, Meine Mappe auf dem iPad, QR-Codes mit der Kamera scannen.
+  en:
+    name: Tutti for iPhone, iPad and Mac
+    summary: Sheet music and setlists available offline, My folder on the iPad, scan QR codes with the camera.
 
 - id: android
   name: Tutti für Android
@@ -14,3 +17,7 @@
   store: google
   url: ""
   summary: Noten und Setlists offline dabei, Meine Mappe auf dem Tablet, QR-Codes mit der Kamera scannen.
+  en:
+    name: Tutti for Android
+    platforms: Android phones and tablets
+    summary: Sheet music and setlists available offline, My folder on the tablet, scan QR codes with the camera.

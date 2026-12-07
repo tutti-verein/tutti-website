@@ -13,10 +13,26 @@ import path from "node:path";
 import { z } from "astro/zod";
 import { parse } from "yaml";
 
+import { alternate, localized } from "../../scripts/lib/i18n.mjs";
 import { withBase } from "../../scripts/lib/site.mjs";
+
+export { alternate, localized };
+
+/** Language of a page: German at the root, English below /en/. */
+export type Lang = "de" | "en";
 
 const ROOT = process.cwd();
 const link = z.object({ label: z.string(), href: z.string() });
+
+/** English version of the texts in site.yaml; the stage label and all links to other servers stay shared. */
+const siteEnglishSchema = z.object({
+  tagline: z.string(),
+  claim: z.string(),
+  description: z.string(),
+  stage: z.object({ text: z.string() }),
+  navigation: z.array(link),
+  footer: z.array(z.object({ title: z.string(), links: z.array(link) })),
+});
 
 const siteSchema = z.object({
   name: z.string(),
@@ -33,6 +49,7 @@ const siteSchema = z.object({
   contact: z.object({ support: z.string().email(), privacy: z.string().email() }),
   navigation: z.array(link),
   footer: z.array(z.object({ title: z.string(), links: z.array(link) })),
+  en: siteEnglishSchema,
 });
 
 const legalSchema = z.object({
@@ -63,6 +80,11 @@ const featureSchema = z.object({
   points: z.array(z.string()).default([]),
   docs: target.optional(),
   highlight: z.boolean().default(false),
+  /** English texts; fields left out stay German (see localized()). */
+  en: z
+    .object({ title: z.string(), summary: z.string(), points: z.array(z.string()), docs: target })
+    .partial()
+    .optional(),
 });
 
 const appSchema = z.object({
@@ -72,6 +94,7 @@ const appSchema = z.object({
   store: z.enum(["apple", "google"]),
   url: target.default(""),
   summary: z.string(),
+  en: z.object({ name: z.string(), platforms: z.string(), summary: z.string() }).partial().optional(),
 });
 
 const faqSchema = z.object({
@@ -89,6 +112,7 @@ const screenshotSchema = z.object({
   dark: z.string().optional(),
   device: z.enum(["desktop", "phone"]),
   hero: z.boolean().default(false),
+  en: z.object({ title: z.string(), caption: z.string() }).partial().optional(),
 });
 
 const releaseSchema = z.object({
@@ -110,6 +134,8 @@ const sourceSchema = z.object({
   ref: z.string().nullable(),
   status: z.enum(["ok", "missing"]),
   files: z.array(z.string()),
+  /** Addresses ("to") of pages whose English file was not found at the last sync. */
+  english_missing: z.array(z.string()).default([]),
 });
 
 /**
@@ -142,6 +168,18 @@ function readGenerated<T extends z.ZodTypeAny>(name: string, schema: T): z.infer
 
 /** Settings of the project pages. */
 export const site = readYaml("site.yaml", siteSchema);
+
+/**
+ * Texts of the site settings in one language: tagline, claim, description, stage notice,
+ * navigation and footer. English comes from the `en` block of site.yaml.
+ *
+ * @param lang Language of the page.
+ * @returns The texts; the stage keeps its (shared) label.
+ */
+export function siteText(lang: Lang = "de") {
+  if (lang === "en") return { ...site.en, stage: { label: site.stage.label, text: site.en.stage.text } };
+  return { tagline: site.tagline, claim: site.claim, description: site.description, stage: site.stage, navigation: site.navigation, footer: site.footer };
+}
 
 /** Data of the legal pages. */
 export const legal = readYaml("legal.yaml", legalSchema);

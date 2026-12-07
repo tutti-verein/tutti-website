@@ -1,0 +1,189 @@
+---
+/**
+ * English start page: same structure and components as src/pages/index.astro. Texts of the
+ * project come from src/data/ (English blocks and siteText("en")), the rest is written here.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+import icon from "../../assets/brand/tutti-icon.svg";
+import Screenshot from "../../components/site/Screenshot.astro";
+import StoreButton from "../../components/site/StoreButton.astro";
+import Site from "../../layouts/Site.astro";
+import { apps, features, generatedFile, href, localized, screenshots, site, siteText } from "../../lib/site-data";
+import { organization, softwareApplication } from "../../lib/structured-data";
+
+const text = siteText("en");
+const highlights = features.filter((feature) => feature.highlight).map((feature) => localized(feature, "en"));
+// Only screenshots whose files exist after the sync; the hero takes the ones marked "hero"
+const shots = screenshots.map((shot) => localized(shot, "en")).filter((shot) => generatedFile(shot.light));
+const desktop = shots.find((shot) => shot.hero && shot.device === "desktop");
+const phone = shots.find((shot) => shot.hero && shot.device === "phone");
+const phones = shots.filter((shot) => shot.device === "phone").slice(0, 2);
+const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desktop").slice(0, 2);
+---
+
+<Site lang="en" wide structuredData={[organization(Astro.site!), softwareApplication(Astro.site!, "en")]}>
+  <section class="hero">
+    <div class="hero__inner">
+      <div>
+        <p class="hero__badges">
+          {
+            site.stage.label && (
+              <a class="hero__badge hero__badge--stage" href={href("/en/self-hosting/")} title={text.stage.text}>
+                {site.stage.label}
+              </a>
+            )
+          }
+          <span class="hero__badge">Open source · self-hosted · no tracking</span>
+        </p>
+        <h1>{text.claim}</h1>
+        <p class="lead">{text.description}</p>
+        <div class="actions">
+          {
+            site.demo && (
+              <a class="button button--primary" href={site.demo}>
+                Try the demo
+              </a>
+            )
+          }
+          <a class:list={["button", site.demo ? "button--secondary" : "button--primary"]} href={href("/en/self-hosting/")}>
+            Self-hosting
+          </a>
+          <a class="button button--secondary" href={href("/en/docs/")}>Read the documentation</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        {
+          desktop ? (
+            <>
+              <Screenshot shot={desktop} caption={false} eager />
+              {phone && <Screenshot shot={phone} caption={false} eager />}
+            </>
+          ) : (
+            <img class="hero__icon" src={icon.src} alt="Tutti logo" width="256" height="256" />
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Features</p>
+      <h2>Everything the music librarian and the board need</h2>
+      <p>From the first scan of the score archive to the folder for the concert, from the uniform store to stocktaking.</p>
+    </div>
+    <div class="cards cards--3">
+      {
+        highlights.map((feature) => (
+          <article class="card">
+            <span class="card__icon">
+              <Icon name={feature.icon} size="1.4rem" />
+            </span>
+            <h3>{feature.title}</h3>
+            <p>{feature.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="actions">
+      <a class="button button--secondary" href={href("/en/features/")}>All features</a>
+    </div>
+  </section>
+
+  {
+    gallery.length > 0 && (
+      <section class="section section--tinted">
+        <div class="section__inner">
+          <div class="section__head">
+            <p class="eyebrow">A look inside</p>
+            <h2>Light, dark, phone and desktop</h2>
+            <p>Tutti follows the color mode of your device. The screenshots show the demo data with invented clubs.</p>
+          </div>
+          <div class="gallery">
+            {gallery.map((shot) => (
+              <Screenshot shot={shot} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Getting started</p>
+      <h2>Three steps to your club</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Set up a server</h3>
+        <p>
+          Tutti runs with Docker on your own server or a small VPS, together with Postgres. The image is
+          <code>{site.image}</code>.
+        </p>
+      </li>
+      <li>
+        <h3>Connect sign-in</h3>
+        <p>Members sign in through your provider, such as PocketID, Authentik, Authelia or Microsoft Entra ID.</p>
+      </li>
+      <li>
+        <h3>Add members</h3>
+        <p>Whoever has signed in is added by the board and gets their roles. Then you are ready to go.</p>
+      </li>
+    </ol>
+    <div class="actions">
+      <a class="button button--primary" href={href("/en/self-hosting/")}>Self-hosting guide</a>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="section__inner split">
+      <div>
+        <p class="eyebrow">Apps</p>
+        <h2>Your sheet music in your pocket, even offline</h2>
+        <p class="lead">
+          The apps for iPhone, iPad, Mac and Android connect to your club's server. Set them up with the QR code on
+          your profile page.
+        </p>
+        <div class="actions">
+          {apps.map((app) => <StoreButton app={localized(app, "en")} lang="en" />)}
+        </div>
+        <p><a href={href("/en/app/")}>More about the apps</a></p>
+      </div>
+      <div>
+        {phones.length > 0 && (
+          <div class="gallery gallery--phones">
+            {phones.map((shot) => (
+              <Screenshot shot={shot} caption={false} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Self-hosted</p>
+        <h2>The data stays with the club</h2>
+        <p class="lead">
+          Tutti is open source under the AGPL. You run it yourself, nobody else sees your sheet music, members or
+          loans.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li>No ads, no tracking, no analytics services</li>
+        <li>Sign-in through your own provider, no passwords in Tutti</li>
+        <li>Several groups of a club in one installation, strictly separated</li>
+        <li>Export of the whole club as a ZIP, any time</li>
+        <li>Open JSON API, fully documented</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <a class="button button--secondary" href={site.repository}>Source code on GitHub</a>
+      <a class="button button--secondary" href={href("/en/docs/referenz/server/api/")}>API documentation</a>
+    </div>
+  </section>
+</Site>

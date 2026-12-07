@@ -11,6 +11,9 @@
   light: server/docs/screenshots/noten-desktop-hell.png
   dark: server/docs/screenshots/noten-desktop-dunkel.png
   device: desktop
+  en:
+    title: Sheet music
+    caption: The score overview of a group with the instrumentation status.
 
 - id: setlist
   title: Setlist
@@ -18,6 +21,9 @@
   light: server/docs/screenshots/setlist-desktop-hell.png
   dark: server/docs/screenshots/setlist-desktop-dunkel.png
   device: desktop
+  en:
+    title: Setlist
+    caption: A setlist with duration, notes and parts.
 
 - id: verwaltung
   title: Verwaltung
@@ -25,6 +31,9 @@
   light: server/docs/screenshots/verwaltung-desktop-hell.png
   dark: server/docs/screenshots/verwaltung-desktop-dunkel.png
   device: desktop
+  en:
+    title: Administration
+    caption: Members, roles and settings of the group.
 
 - id: noten-handy
   hero: true
@@ -33,6 +42,9 @@
   light: server/docs/screenshots/noten-handy-hell.png
   dark: server/docs/screenshots/noten-handy-dunkel.png
   device: phone
+  en:
+    title: On the phone
+    caption: Navigation sits at the bottom, everything stays within reach of one hand.
 
 - id: setlist-handy
   title: Setlist auf dem Handy
@@ -40,9 +52,15 @@
   light: server/docs/screenshots/setlist-handy-hell.png
   dark: server/docs/screenshots/setlist-handy-dunkel.png
   device: phone
+  en:
+    title: Setlist on the phone
+    caption: The next number in view during the performance.
 
 - id: druckansicht
   title: Druckansicht
   caption: Die A4-Druckansicht einer Setlist im Design der Gruppe, immer auf einer Seite.
   light: server/docs/screenshots/druckansicht-desktop-hell.png
   device: desktop
+  en:
+    title: Print view
+    caption: The A4 print view of a setlist in the design of the group, always on one page.

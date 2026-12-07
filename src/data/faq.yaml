@@ -34,6 +34,16 @@
   question: Where is the data of my club stored?
   answer: On the server where your club runs Tutti. The apps talk only to that server. The project has no access to the data.
 
+- id: en-login
+  lang: en
+  question: How do members sign in?
+  answer: Through a sign-in provider that the club runs or uses, such as PocketID, Authentik, Authelia or Microsoft Entra ID. Tutti stores no passwords.
+
+- id: en-member
+  lang: en
+  question: I signed in but cannot see anything. What now?
+  answer: Signing in alone does not make you a member. The board of your group adds you under Administration → Members, after that you see the sheet music.
+
 - id: en-app
   lang: en
   question: How do I connect the app to our server?

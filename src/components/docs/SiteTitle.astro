@@ -1,17 +1,19 @@
 ---
 /**
  * Site title of the documentation: Starlight's own title (logo and "Tutti", leads to the start
- * page of the website) and next to it "Dokumentation", which leads to the start of the docs.
+ * page of the website) and next to it "Dokumentation" ("Documentation" on English pages), which leads
+ * to the start of the docs in the language of the page.
  * Registered as override in astro.config.mjs (components.SiteTitle).
  */
 import Default from "@astrojs/starlight/components/SiteTitle.astro";
 
 import { withBase } from "../../../scripts/lib/site.mjs";
 
-const docsHref = withBase("docs/");
+const english = Astro.locals.starlightRoute.locale === "en";
+const docsHref = withBase(english ? "en/docs/" : "docs/");
 ---
 
 <div class="tutti-docs-title">
   <Default />
-  <a class="tutti-docs-label" href={docsHref}>Dokumentation</a>
+  <a class="tutti-docs-label" href={docsHref}>{english ? "Documentation" : "Dokumentation"}</a>
 </div>

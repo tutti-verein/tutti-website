@@ -27,6 +27,9 @@ import baseLinks from "./src/plugins/base-links.mjs";
  * "group" in a subgroup of their own. It reads the config, not the copied files, so the sidebar
  * looks the same when a source was unreachable.
  *
+ * Labels come in two languages: "title"/"group"/"label" in German, "title_en"/"group_en"/"label_en" in
+ * English (Starlight's "translations"; the English name defaults to the German one).
+ *
  * @returns {object[]} Sidebar items for Starlight.
  */
 function referenceSidebar() {
@@ -35,19 +38,23 @@ function referenceSidebar() {
     const items = [];
     const groups = new Map();
     for (const page of source.pages ?? []) {
-      const link = { label: page.title, slug: `docs/referenz/${source.key}/${page.to}` };
+      const link = {
+        label: page.title,
+        translations: { en: page.title_en ?? page.title },
+        slug: `docs/referenz/${source.key}/${page.to}`,
+      };
       if (!page.group) {
         items.push(link);
         continue;
       }
       if (!groups.has(page.group)) {
-        const group = { label: page.group, collapsed: true, items: [] };
+        const group = { label: page.group, translations: { en: page.group_en ?? page.group }, collapsed: true, items: [] };
         groups.set(page.group, group);
         items.push(group);
       }
       groups.get(page.group).items.push(link);
     }
-    return { label: source.label, collapsed: true, items };
+    return { label: source.label, translations: { en: source.label_en ?? source.label }, collapsed: true, items };
   });
 }
 
@@ -62,11 +69,14 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Tutti",
-      description: "Anleitungen und Referenz für Tutti, die selbst gehostete Vereinsverwaltung für Musikvereine.",
+      // One description for all languages; pages bring their own in the front matter
+      description:
+        "Anleitungen und Referenz für Tutti, die selbst gehostete Vereinsverwaltung für Musikvereine. Guides and reference for Tutti, the self-hosted club management for music associations.",
       logo: { src: "./src/assets/brand/tutti-zeichen.svg", alt: "Tutti" },
       favicon: "/favicon.svg",
-      locales: { root: { label: "Deutsch", lang: "de" } },
-      social: [{ icon: "github", label: "Quellcode auf GitHub", href: "https://github.com/tutti-verein/tutti" }],
+      // German at the root, English below /en/; a page missing in English shows the German one with a notice
+      locales: { root: { label: "Deutsch", lang: "de" }, en: { label: "English", lang: "en" } },
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/tutti-verein/tutti" }],
       customCss: ["./src/styles/tokens.css", "./src/styles/starlight.css"],
       // Links every page to its Markdown copy written by the llms integration below
       routeMiddleware: "./src/route-data.ts",
@@ -78,12 +88,16 @@ export default defineConfig({
         EditLink: "./src/components/docs/EditLink.astro",
       },
       sidebar: [
-        { label: "Überblick", slug: "docs" },
-        { label: "Erste Schritte", items: [{ autogenerate: { directory: "docs/erste-schritte" } }] },
-        { label: "Im Verein", items: [{ autogenerate: { directory: "docs/verein" } }] },
-        { label: "Apps", items: [{ autogenerate: { directory: "docs/apps" } }] },
-        { label: "Betrieb", items: [{ autogenerate: { directory: "docs/betrieb" } }] },
-        { label: "Referenz", items: referenceSidebar() },
+        { label: "Überblick", translations: { en: "Overview" }, slug: "docs" },
+        {
+          label: "Erste Schritte",
+          translations: { en: "Getting started" },
+          items: [{ autogenerate: { directory: "docs/erste-schritte" } }],
+        },
+        { label: "Im Verein", translations: { en: "In the club" }, items: [{ autogenerate: { directory: "docs/verein" } }] },
+        { label: "Apps", translations: { en: "Apps" }, items: [{ autogenerate: { directory: "docs/apps" } }] },
+        { label: "Betrieb", translations: { en: "Operation" }, items: [{ autogenerate: { directory: "docs/betrieb" } }] },
+        { label: "Referenz", translations: { en: "Reference" }, items: referenceSidebar() },
       ],
     }),
     // Markdown copies, llms.txt and llms-full.txt from the finished pages

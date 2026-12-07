@@ -1,0 +1,59 @@
+---
+/**
+ * English counterpart of src/pages/app.astro: the native apps, how to set them up and where to
+ * get them (src/data/apps.yaml, English block).
+ */
+import StoreButton from "../../components/site/StoreButton.astro";
+import Site from "../../layouts/Site.astro";
+import { apps, href, localized, site } from "../../lib/site-data";
+
+const items = apps.map((app) => localized(app, "en"));
+---
+
+<Site title="Apps" lang="en" description="The Tutti apps for iPhone, iPad, Mac and Android: sheet music and setlists offline, set up with a QR code.">
+  <p class="eyebrow">Apps</p>
+  <h1>Tutti on your phone and tablet</h1>
+  <p class="lead">
+    The apps connect to your club's Tutti server. Sheet music, setlists and your folder are available even without a
+    network, for example in the rehearsal room or on stage.
+  </p>
+
+  <div class="cards" style="margin-top: 2rem">
+    {
+      items.map((app) => (
+        <article class="card">
+          <h2>{app.name}</h2>
+          <p class="muted">{app.platforms}</p>
+          <p>{app.summary}</p>
+          <div class="actions">
+            <StoreButton app={app} lang="en" />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2>Setting up</h2>
+  <ol>
+    <li>Sign in to Tutti in your browser and open your profile page.</li>
+    <li>It shows a QR code. Scan it with the app, and the app takes over the address of the server.</li>
+    <li>Sign in in the app, as in the browser, through your club's sign-in provider.</li>
+  </ol>
+  <p>
+    Without a camera you can enter the address by hand. If the profile page shows no QR code, the operator has not
+    switched on the app for this server yet. How that works is described in the <a href={href("/en/docs/apps/")}>documentation</a>.
+  </p>
+  {
+    site.demo && (
+      <p>
+        Want to look around first? The <a href={site.demo}>public demo</a> works in the browser and in the apps, with invented users and data.
+      </p>
+    )
+  }
+
+  <h2>Privacy</h2>
+  <p>
+    The apps send data only to the server you enter. They contain no ads, no tracking and no analytics services.
+    Details are in the <a href={href("/en/privacy/app/")}>privacy policy of the apps</a>.
+  </p>
+</Site>

@@ -1,0 +1,35 @@
+---
+/**
+ * English translation of src/pages/impressum.astro (legal notice after § 5 DDG and § 18 Abs. 2
+ * MStV). The German version is legally binding. The data comes from src/data/legal.yaml.
+ */
+import DraftNotice from "../../components/site/DraftNotice.astro";
+import Owner from "../../components/site/Owner.astro";
+import Site from "../../layouts/Site.astro";
+import { href } from "../../lib/site-data";
+---
+
+<Site title="Legal notice" lang="en" description="Legal notice of the website of the Tutti project.">
+  <h1>Legal notice</h1>
+  <DraftNotice lang="en" />
+  <p>
+    This is a translation. <a href={href("/impressum/")} hreflang="de">The German version</a> is legally binding.
+  </p>
+
+  <h2>Information according to § 5 DDG</h2>
+  <Owner />
+
+  <h2>Responsible for the content according to § 18 (2) MStV</h2>
+  <Owner email={false} />
+
+  <h2>Note</h2>
+  <p>
+    Tutti is a private, non-commercial open-source project. The website and the apps present the software and help with
+    setting it up. The operator of a Tutti installation, usually the club concerned, is solely responsible for its
+    content.
+  </p>
+  <p>
+    Links to other websites show their state at the time of linking. Their operators are responsible for their content.
+  </p>
+  <p>How this website handles data is described in the <a href={href("/en/privacy/")}>privacy policy</a>.</p>
+</Site>

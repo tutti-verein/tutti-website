@@ -1,0 +1,66 @@
+---
+/**
+ * English counterpart of src/pages/selbst-hosten.astro: what a club needs to run Tutti and where
+ * the detailed steps are (reference pages from sources.yaml, English files).
+ */
+import Site from "../../layouts/Site.astro";
+import { href, site, siteText } from "../../lib/site-data";
+
+const text = siteText("en");
+---
+
+<Site title="Self-hosting" lang="en" description="What a club needs to run Tutti itself: a server with Docker, a domain with HTTPS and a sign-in provider.">
+  <p class="eyebrow">Self-hosting</p>
+  <h1>Tutti on your own server</h1>
+  <p class="lead">
+    One installation belongs to one club. It runs with Docker Compose, the data is stored in Postgres and in a folder
+    on the server.
+  </p>
+  {
+    site.stage.label && (
+      <p class="notice notice--stage">
+        <strong>{site.stage.label}:</strong> {text.stage.text} Back up before every update and read the{" "}
+        <a href={href("/en/news/")}>changes of the release</a>.
+      </p>
+    )
+  }
+
+  <h2>What you need</h2>
+  <ul class="checklist">
+    <li>A server or VPS with Docker, amd64 or arm64</li>
+    <li>A domain with HTTPS, for example through a reverse proxy</li>
+    <li>
+      A sign-in provider with OpenID Connect: PocketID, Authentik, Authelia, Microsoft Entra ID or another one
+    </li>
+    <li>Someone who applies updates and checks backups</li>
+  </ul>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>
+      Create the stack following the <a href={href("/en/docs/referenz/server/schnellstart/")}>quick start</a>, in more
+      detail under <a href={href("/en/docs/referenz/server/betrieb-mit-docker/")}>running with Docker</a>. The image is
+      <code>{site.image}</code>.
+    </li>
+    <li>
+      Enter the values as described under <a href={href("/en/docs/referenz/server/konfiguration/")}>configuration</a>. Secrets
+      do not belong in the <code>.env</code>.
+    </li>
+    <li>Connect sign-in as described under <a href={href("/en/docs/referenz/server/anmeldung/")}>setting up sign-in</a>.</li>
+    <li>
+      Sign in as app admin, create groups and add the board, see <a href={href("/en/docs/referenz/server/rollen-und-rechte/")}>roles and permissions</a>.
+    </li>
+  </ol>
+
+  <p class="notice">
+    The pages under “Reference” come straight from the Tutti repository and always show the state of the latest
+    release. Guides for typical tasks are under <a href={href("/en/docs/betrieb/")}>Operations</a>.
+  </p>
+  {
+    site.demo && (
+      <p>
+        To see Tutti before you install it, try the <a href={site.demo}>public demo</a>. It runs with invented clubs and data and is reset regularly.
+      </p>
+    )
+  }
+</Site>

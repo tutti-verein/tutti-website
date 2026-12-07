@@ -4,10 +4,12 @@
  * switch for the color mode. On narrow screens the navigation folds into a menu (details element,
  * works without JavaScript).
  *
- * @prop lang Language of the page; English pages keep the German navigation, but label the controls in English.
+ * @prop lang Language of the page; navigation and labels follow it. A link to the same page in the other
+ *   language appears when that page is built (src/lib/pages.ts).
  */
 import logo from "../../assets/brand/tutti-zeichen.svg";
-import { href, site } from "../../lib/site-data";
+import { counterpart, linkFor, routeOf } from "../../lib/pages";
+import { href, site, siteText } from "../../lib/site-data";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 interface Props {
@@ -16,19 +18,21 @@ interface Props {
 
 const { lang = "de" } = Astro.props;
 const current = Astro.url.pathname;
-const isCurrent = (target: string) => current.startsWith(href(target)) && target !== "/";
+const navigation = siteText(lang).navigation.map((item) => ({ ...item, href: linkFor(item.href, lang) }));
+const isCurrent = (target: string) => current.startsWith(href(target)) && target !== "/" && target !== "/en/";
+const other = counterpart(routeOf(current), lang);
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="brand" href={href("/")}>
+    <a class="brand" href={href(lang === "en" ? linkFor("/en/", lang) : "/")}>
       <img src={logo.src} width="32" height="32" alt="" />
       <span>{site.name}</span>
     </a>
     <nav class="site-nav" aria-label={lang === "en" ? "Main navigation" : "Hauptnavigation"}>
       <ul>
         {
-          site.navigation.map((item) => (
+          navigation.map((item) => (
             <li>
               <a href={href(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
                 {item.label}
@@ -47,6 +51,13 @@ const isCurrent = (target: string) => current.startsWith(href(target)) && target
           ></path></svg
         >
       </a>
+      {
+        other && (
+          <a class="lang-switch" href={href(other.route)} lang={other.lang} hreflang={other.lang}>
+            {other.lang === "en" ? "English" : "Deutsch"}
+          </a>
+        )
+      }
       <ThemeSwitch lang={lang} />
       <details class="menu">
         <summary aria-label={lang === "en" ? "Menu" : "Menü"}>
@@ -56,7 +67,7 @@ const isCurrent = (target: string) => current.startsWith(href(target)) && target
         </summary>
         <ul>
           {
-            site.navigation.map((item) => (
+            navigation.map((item) => (
               <li>
                 <a href={href(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
                   {item.label}

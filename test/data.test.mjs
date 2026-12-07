@@ -3,6 +3,8 @@
  * unique, every screenshot is a file that sources.yaml copies (a missing one would silently drop
  * out of the page), every link to the documentation names a guide or a reference page, and
  * the store buttons stay hidden until there is a link.
+ * Also checks the English side: titles in sources.yaml, English texts in site.yaml,
+ * features, apps and screenshots.
  */
 
 import assert from "node:assert/strict";
@@ -30,6 +32,7 @@ const features = await yaml("src/data/features.yaml");
 const screenshots = await yaml("src/data/screenshots.yaml");
 const faq = await yaml("src/data/faq.yaml");
 const apps = await yaml("src/data/apps.yaml");
+const site = await yaml("src/data/site.yaml");
 
 /**
  * Tells whether an address below /docs/ is a page of the documentation.
@@ -79,4 +82,29 @@ test("store links are https or empty", () => {
 test("FAQ exists in German and English", () => {
   assert.ok(faq.some((entry) => (entry.lang ?? "de") === "de"));
   assert.ok(faq.some((entry) => entry.lang === "en"));
+});
+
+test("every reference page has an English title, grouped pages an English group", () => {
+  for (const source of sources.filter((entry) => entry.english)) {
+    for (const page of source.pages) {
+      assert.ok(page.title_en, `${source.key}/${page.to}: title_en missing`);
+      if (page.group) assert.ok(page.group_en, `${source.key}/${page.to}: group_en missing`);
+    }
+  }
+});
+
+test("site.yaml has English texts for every page element", () => {
+  assert.ok(site.en.tagline && site.en.claim && site.en.description && site.en.stage.text);
+  assert.equal(site.en.navigation.length, site.navigation.length);
+  assert.equal(site.en.footer.length, site.footer.length);
+});
+
+test("every feature, app and screenshot has an English version", () => {
+  for (const feature of features) {
+    const en = feature.en ?? {};
+    assert.ok(en.title && en.summary, `${feature.id}: English title or summary missing`);
+    assert.equal(en.points?.length ?? 0, (feature.points ?? []).length, `${feature.id}: English points differ in number`);
+  }
+  for (const app of apps) assert.ok(app.en?.name && app.en?.summary, `${app.id}: English name or summary missing`);
+  for (const shot of screenshots) assert.ok(shot.en?.title && shot.en?.caption, `${shot.id}: English title or caption missing`);
 });

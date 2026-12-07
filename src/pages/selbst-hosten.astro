@@ -55,4 +55,11 @@ import { href, site } from "../lib/site-data";
     Die Seiten unter „Referenz“ kommen direkt aus dem Repository von Tutti und zeigen immer den Stand des neuesten
     Release. Anleitungen für typische Aufgaben stehen unter <a href={href("/docs/betrieb/")}>Betrieb</a>.
   </p>
+  {
+    site.demo && (
+      <p>
+        Tutti erst ansehen, bevor ihr es installiert? Probiert die <a href={site.demo}>öffentliche Demo</a> aus. Sie läuft mit erfundenen Vereinen und Daten und wird regelmäßig zurückgesetzt.
+      </p>
+    )
+  }
 </Site>

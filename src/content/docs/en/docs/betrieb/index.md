@@ -1,0 +1,31 @@
+---
+title: Operations
+description: Install, update, and back up Tutti on your own server.
+sidebar:
+  order: 0
+  label: Overview
+---
+
+Tutti runs as a Docker image together with Postgres. An installation belongs to one club and has exactly one
+sign-in provider.
+
+## The path to your own installation
+
+If your reverse proxy and sign-in provider are already running, the
+[quick start](/en/docs/referenz/server/schnellstart/) starts the app and Postgres with Compose in a few steps. The
+following steps are the more detailed route.
+
+1. **Create the stack** as described in [Running with Docker](/en/docs/referenz/server/betrieb-mit-docker/).
+2. **Configure** as described in [Configuration](/en/docs/referenz/server/konfiguration/). Secrets never belong in
+   the `.env`.
+3. **Connect sign-in** as described in [Setting up sign-in](/en/docs/referenz/server/anmeldung/), and for the apps
+   also [Sign in to the API](/en/docs/referenz/server/api/anmelden/).
+4. **Create groups** as app admin and add the board, see
+   [Add members](/en/docs/verein/mitglieder-aufnehmen/).
+
+## Day-to-day operations
+
+- New versions are listed under [News](/en/news/). Read the changes before updating.
+- How to back up and restore is described in [Running with Docker](/en/docs/referenz/server/betrieb-mit-docker/).
+- Metrics for Prometheus and the log format are described under
+  [Metrics and logs](/en/docs/referenz/server/metriken-und-logs/).

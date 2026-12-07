@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { parse } from "yaml";
 
+import { PAGE_PAIRS } from "../../scripts/lib/i18n.mjs";
 import { markdownHref } from "../../scripts/lib/llms.mjs";
 import { basePath, siteUrl } from "../../scripts/lib/site.mjs";
 
@@ -26,6 +27,7 @@ const BASE = basePath();
 const REQUIRED = [
   "",
   "docs/",
+  "en/docs/",
   "app/",
   "funktionen/",
   "selbst-hosten/",
@@ -36,6 +38,13 @@ const REQUIRED = [
   "datenschutz/app/",
   "en/privacy/app/",
   "neuigkeiten/",
+  "en/",
+  "en/features/",
+  "en/app/",
+  "en/self-hosting/",
+  "en/news/",
+  "en/legal-notice/",
+  "en/privacy/",
 ];
 
 /**
@@ -287,4 +296,45 @@ test("structured data describes the project and the questions", async () => {
     const questions = faq.filter((item) => (item.lang ?? "de") === lang).map((item) => item.question);
     assert.deepEqual(entry.mainEntity.map((item) => item.name), questions, page);
   }
+});
+
+test("pages with a counterpart link both versions with hreflang, and the targets exist", async () => {
+  const problems = [];
+  const withLinks = new Set();
+  for (const [german, english] of PAGE_PAIRS) {
+    const built = [german, english].filter((route) => served(route.slice(1)));
+    // The English project pages follow one after the other; a pair is checked once both exist
+    if (built.length < 2) continue;
+    for (const route of built) {
+      const html = await readFile(path.join(DIST, route.slice(1), "index.html"), "utf8");
+      const links = Object.fromEntries(
+        [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => [match[1], match[2]]),
+      );
+      withLinks.add(route);
+      for (const [lang, target] of [["de", german], ["en", english], ["x-default", german]]) {
+        const expected = `${siteUrl()}${BASE}${target.slice(1)}`;
+        if (links[lang] !== expected) problems.push(`${route}: hreflang ${lang} is ${links[lang]}, expected ${expected}`);
+      }
+      if (!html.includes(`hreflang="${route === german ? "en" : "de"}"`) || !/class="lang-switch"/.test(html)) problems.push(`${route}: no language switch`);
+    }
+  }
+  // Every page that names alternates points only to pages of the build
+  for (const page of pages) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    for (const match of html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) {
+      const target = new URL(match[1]).pathname;
+      if (!target.startsWith(BASE) || !served(target.slice(BASE.length))) problems.push(`${page}: hreflang target ${match[1]} is not in the build`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("English pages carry their language and the English navigation", async () => {
+  const problems = [];
+  for (const page of contentPages.filter((name) => name.startsWith("en/") && !name.startsWith("en/docs/"))) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    if (!/<html[^>]*\slang="en"/.test(html)) problems.push(`${page}: lang is not en`);
+    if (!html.includes('aria-label="Main navigation"')) problems.push(`${page}: no English navigation`);
+  }
+  assert.deepEqual(problems, []);
 });

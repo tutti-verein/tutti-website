@@ -1,0 +1,58 @@
+---
+/**
+ * English counterpart of src/pages/neuigkeiten.astro: release notes of the server and the apps,
+ * newest first, from src/data/generated/releases.json. The notes come from the GitHub releases
+ * and are written in German, the page says so. Nothing else here is written by hand.
+ */
+import Site from "../../layouts/Site.astro";
+import { releaseBlocks } from "../../../scripts/lib/release-notes.mjs";
+import { formatDate, releases, site } from "../../lib/site-data";
+
+const shown = releases.filter((release) => !release.prerelease).slice(0, 30);
+---
+
+<Site title="News" lang="en" description="New versions of Tutti and the apps.">
+  <p class="eyebrow">News</p>
+  <h1>New versions</h1>
+  <p class="lead">What has changed in Tutti and the apps. Every version is also a release on GitHub.</p>
+  <p class="notice">The release notes are written in German.</p>
+
+  {
+    shown.length === 0 ? (
+      <p class="notice">
+        The releases appear here as soon as they are published on GitHub. Until then, have a look at the{" "}
+        <a href={site.repository}>source code</a>.
+      </p>
+    ) : (
+      shown.map((release) => (
+        <article class="release">
+          <h2>
+            {release.label} {release.name}
+          </h2>
+          <p class="muted">
+            {release.date ? formatDate(release.date.slice(0, 10), "en") : ""} · <a href={release.url}>Release on GitHub</a>
+          </p>
+          <div lang="de">
+            {releaseBlocks(release.body).map((block) =>
+              block.type === "ul" ? (
+                <ul>
+                  {block.items.map((item) => (
+                    <li set:html={item} />
+                  ))}
+                </ul>
+              ) : block.type === "quote" ? (
+                <blockquote class="notice notice--stage">
+                  {block.items.map((item) => (
+                    <p set:html={item} />
+                  ))}
+                </blockquote>
+              ) : (
+                <p set:html={block.items[0]} />
+              ),
+            )}
+          </div>
+        </article>
+      ))
+    )
+  }
+</Site>

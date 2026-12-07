@@ -5,7 +5,7 @@
  */
 import StoreButton from "../components/site/StoreButton.astro";
 import Site from "../layouts/Site.astro";
-import { apps, href } from "../lib/site-data";
+import { apps, href, site } from "../lib/site-data";
 ---
 
 <Site title="Apps" description="Die Apps von Tutti für iPhone, iPad, Mac und Android: Noten und Setlists offline, Einrichtung per QR-Code.">
@@ -41,6 +41,14 @@ import { apps, href } from "../lib/site-data";
     Ohne Kamera geht auch die Adresse von Hand. Zeigt die Profilseite keinen QR-Code, hat der Betreiber die App für
     diesen Server noch nicht eingeschaltet. Wie das geht, steht in der <a href={href("/docs/apps/")}>Dokumentation</a>.
   </p>
+
+  {
+    site.demo && (
+      <p>
+        Erst einmal umsehen? Die <a href={site.demo}>öffentliche Demo</a> läuft im Browser und in den Apps, mit erfundenen Nutzern und Daten.
+      </p>
+    )
+  }
 
   <h2>Datenschutz</h2>
   <p>

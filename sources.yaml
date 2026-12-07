@@ -11,11 +11,15 @@
 #   repo      <owner>/<name> on GitHub
 #   ref       "latest-release" or a fixed tag or branch
 #   releases  true: the release notes appear under /neuigkeiten/
+#   english   true: every page also has an English file, docs/X becomes docs/en/X (page field "en_from"
+#             names another file, "sections_en" the headings in it when they differ). A missing English
+#             file gives a placeholder page and a warning, never a failed sync. Output: src/content/docs/en/...
 #   pages     to: address below the source, title: name in the sidebar (stays the same when the
 #             source is unreachable), from: file in the repository, sections: only these "## "
 #             headings of the file (one page may combine several), group: subgroup in the sidebar
 #   files     extra files to copy (screenshots for the start page, downloads); images that a
 #             page shows are copied without an entry here
+#   English names: label_en (source), title_en and group_en (page) for the sidebar and the page title
 
 sources:
   - key: server
@@ -23,62 +27,86 @@ sources:
     repo: tutti-verein/tutti
     ref: latest-release
     releases: true
+    # English files: docs/X is read as docs/en/X (en_from names another file)
+    english: true
     pages:
       - to: schnellstart
         title: Schnellstart
+        title_en: Quick start
         from: docs/schnellstart.md
       - to: betrieb-mit-docker
         title: Betrieb mit Docker
+        title_en: Running with Docker
         from: docs/betrieb.md
       - to: sicherung-und-updates
         title: Sicherung und Updates
+        title_en: Backup and updates
         from: docs/sicherung-und-updates.md
       - to: konfiguration
         title: Konfiguration
+        title_en: Configuration
         from: docs/konfiguration.md
       - to: komponenten
         title: Optionale Komponenten
+        title_en: Optional components
         from: docs/komponenten.md
       - to: mcp
         title: KI-Assistenten (MCP)
+        title_en: AI assistants (MCP)
         from: docs/mcp.md
       - to: anmeldung
         title: Anmeldung einrichten
+        title_en: Setting up sign-in
         from: docs/anmeldung.md
       - to: rollen-und-rechte
         title: Rollen und Rechte
+        title_en: Roles and permissions
         from: docs/rollen-und-rechte.md
       - to: funktionen
         title: Alle Funktionen
+        title_en: All features
         from: docs/funktionen.md
       - to: profilbilder
         title: Profilbilder und Bild-Fallback
+        title_en: Profile pictures and image fallback
         from: docs/profilbilder.md
       - to: metriken-und-logs
         title: Metriken und Logs
+        title_en: Metrics and logs
         from: docs/metriken-und-logs.md
       - to: entwicklung
         title: Entwicklung
+        title_en: Development
         from: docs/entwicklung.md
       - to: api
         title: Überblick
+        title_en: Overview
         group: API
+        group_en: API
         from: docs/api/README.md
       - to: api/anmelden
         title: Anmelden
+        title_en: Sign in
         group: API
+        group_en: API
         from: docs/api-anmelden.md
       - to: api/ablaeufe
         title: Abläufe
+        title_en: Flows
         group: API
+        group_en: API
         from: docs/api/ablaeufe.md
       - to: api/endpunkte
         title: Endpunkte
+        title_en: Endpoints
         group: API
+        group_en: API
         from: docs/api/endpunkte.md
       - to: api/modelle
         title: Modelle
+        title_en: Models
         group: API
+        group_en: API
         from: docs/api/modelle.md
     files:
       - docs/api/openapi-v1.json
