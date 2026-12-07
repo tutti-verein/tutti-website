@@ -338,3 +338,11 @@ test("English pages carry their language and the English navigation", async () =
   }
   assert.deepEqual(problems, []);
 });
+
+test("the footer of a page links only pages of its own language", async () => {
+  // The language switcher leads to the other language, the footer no longer does (#31)
+  const footerOf = async (page) =>
+    (await readFile(path.join(DIST, page), "utf8")).match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
+  assert.doesNotMatch(await footerOf("index.html"), /href="[^"]*\/en\//, "German footer links an English page");
+  assert.match(await footerOf("en/index.html"), /href="[^"]*\/en\/privacy\/app\/"/, "English footer lost the app privacy page");
+});

@@ -71,8 +71,6 @@ footer:
         href: /datenschutz/
       - label: Datenschutz der Apps
         href: /datenschutz/app/
-      - label: Privacy policy (apps)
-        href: /en/privacy/app/
 
 # English version of the texts above (tagline, claim, description, stage notice, navigation, footer).
 # The stage label, links to other servers and contact addresses are shared. Internal links point
