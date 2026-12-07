@@ -46,7 +46,9 @@ const legalSchema = z.object({
     country: z.string(),
     email: z.string(),
   }),
-  demo: z.object({ host: z.string(), logDays: z.string() }),
+  demo: z.object({
+    proxy: z.object({ name: z.string(), address: z.string(), privacy: z.string().url() }),
+  }),
   authority: z.object({ name: z.string(), url: z.string() }),
 });
 

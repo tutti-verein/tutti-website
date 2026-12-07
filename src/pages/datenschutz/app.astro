@@ -62,8 +62,21 @@ import { formatDate, href, legal, site } from "../../lib/site-data";
   <p>
     Zum Ausprobieren und für die Prüfung in den App-Stores betreibt der Entwickler eine Demo-Installation mit erfundenen
     Benutzern und Daten. Wer sie in der App öffnet, nutzt diesen Server, verantwortlich ist dafür der Entwickler
-    (Abschnitt 1). Bitte trag dort keine echten Daten ein, die Demo wird regelmäßig zurückgesetzt. Der Server läuft bei
-    {legal.demo.host}. Seine Protokolle werden nach {legal.demo.logDays} Tagen gelöscht.
+    (Abschnitt 1). Bitte trag dort keine echten Daten ein, die Demo wird regelmäßig zurückgesetzt.
+  </p>
+  <p>
+    Den Server der Demo betreibt der Entwickler selbst in Deutschland, ohne Hosting-Anbieter. Er speichert keine
+    IP-Adressen der Besucher. Die technischen Protokolle des Servers enthalten keine Adressen und werden regelmäßig
+    überschrieben.
+  </p>
+  <p>
+    Vor der Demo steht der Dienst von {legal.demo.proxy.name}, {legal.demo.proxy.address} („Cloudflare“), als
+    Auftragsverarbeiter (Art. 28 DSGVO). Cloudflare schützt den Server vor Angriffen und stellt die verschlüsselte
+    Verbindung her. Dafür verarbeitet Cloudflare die Anfragen an die Demo mit deiner IP-Adresse und technischen Angaben
+    wie Browser, Gerät und Zeitpunkt. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren Betrieb (Art. 6
+    Abs. 1 lit. f DSGVO). Cloudflare kann Daten in den USA verarbeiten. Das Unternehmen ist nach dem EU-US Data Privacy
+    Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO). Wie lange
+    Cloudflare Daten speichert, steht in der <a href={legal.demo.proxy.privacy}>Datenschutzerklärung von Cloudflare</a>.
   </p>
 
   <h2>8. Deine Rechte</h2>
