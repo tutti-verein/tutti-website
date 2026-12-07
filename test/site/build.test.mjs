@@ -106,6 +106,13 @@ test("dates of the legal pages are written for their readers", async () => {
   }
 });
 
+test("the address of the responsible person keeps a space between postcode and city", async () => {
+  const legal = parse(await readFile(fileURLToPath(new URL("../../src/data/legal.yaml", import.meta.url)), "utf8"));
+  const html = await readFile(path.join(DIST, "impressum/index.html"), "utf8");
+  // Astro joins two expressions on separate lines without a space (#25)
+  assert.ok(html.includes(`${legal.owner.postcode} ${legal.owner.city}`), "postcode and city run together");
+});
+
 test("the release stage is shown on the start and self-hosting pages", async () => {
   const site = parse(await readFile(fileURLToPath(new URL("../../src/data/site.yaml", import.meta.url)), "utf8"));
   const label = site.stage?.label ?? "";
