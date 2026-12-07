@@ -13,8 +13,7 @@ import { formatDate, href, legal, site } from "../../../lib/site-data";
   <h1>Privacy policy of the apps</h1>
   <DraftNotice lang="en" />
   <p>
-    Last updated: {formatDate(legal.updated, "en")}. Applies to the apps “Tutti” for iOS, iPadOS, macOS and Android.
-    <a href={href("/datenschutz/app/")} hreflang="de">Deutsche Fassung</a> (the German version is binding).
+    Last updated: {formatDate(legal.updated, "en")}. Applies to the apps “Tutti” for iOS, iPadOS, macOS and Android. This is a translation, <a href={href("/datenschutz/app/")} hreflang="de">the German version</a> is legally binding.
   </p>
 
   <h2>1. Controller for the app</h2>
@@ -60,8 +59,20 @@ import { formatDate, href, legal, site } from "../../../lib/site-data";
   <p>
     For trying Tutti and for the app review, the developer runs a demo installation with invented users and data. When
     you open it in the app, you use this server, and the developer is responsible for it (section 1). Please do not
-    enter real data there, the demo is reset regularly. The server runs at {legal.demo.host}. Its logs are deleted after
-    {legal.demo.logDays} days.
+    enter real data there, the demo is reset regularly.
+  </p>
+  <p>
+    The developer runs the server of the demo himself in Germany, without a hosting provider. He does not store the IP
+    addresses of visitors. The technical logs of the server contain no addresses and are overwritten regularly.
+  </p>
+  <p>
+    In front of the demo sits the service of {legal.demo.proxy.name}, {legal.demo.proxy.address} ("Cloudflare"), as a
+    processor (Art. 28 GDPR). Cloudflare protects the server against attacks and sets up the encrypted connection. For
+    this, Cloudflare processes the requests to the demo with your IP address and technical details such as browser,
+    device and time. The legal basis is the legitimate interest in secure operation (Art. 6(1)(f) GDPR). Cloudflare may
+    process data in the USA. The company is certified under the EU-US Data Privacy Framework, for which an adequacy
+    decision of the EU Commission exists (Art. 45 GDPR).
+    How long Cloudflare keeps data is stated in the <a href={legal.demo.proxy.privacy}>privacy policy of Cloudflare</a>.
   </p>
 
   <h2>8. Your rights</h2>

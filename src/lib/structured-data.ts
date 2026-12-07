@@ -6,7 +6,7 @@
  */
 
 import { withBase } from "../../scripts/lib/site.mjs";
-import { apps, faq, releases, site } from "./site-data";
+import { apps, faq, localized, releases, site, siteText, type Lang } from "./site-data";
 
 /** One JSON-LD object. */
 export type StructuredData = Record<string, unknown>;
@@ -47,26 +47,29 @@ export function organization(origin: URL): StructuredData {
  * sync found a release, its current version.
  *
  * @param origin Origin of the site (Astro.site).
+ * @param lang Language of the page that carries the data (texts and addresses follow it).
  * @returns SoftwareApplication that names the organization as author.
  */
-export function softwareApplication(origin: URL): StructuredData {
+export function softwareApplication(origin: URL, lang: Lang = "de"): StructuredData {
+  const text = siteText(lang);
+  const prefix = lang === "en" ? "/en" : "";
   const server = releases.find((release) => release.key === "server");
-  const systems = ["Linux (Docker)", ...apps.map((app) => app.platforms)];
+  const systems = ["Linux (Docker)", ...apps.map((app) => localized(app, lang).platforms)];
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: site.name,
-    alternateName: `${site.name}: ${site.tagline}`,
-    description: site.description.trim(),
-    url: absolute("/", origin),
+    alternateName: `${site.name}: ${text.tagline}`,
+    description: text.description.trim(),
+    url: absolute(`${prefix}/`, origin),
     applicationCategory: "BusinessApplication",
     operatingSystem: systems.join(", "),
-    inLanguage: "de",
+    inLanguage: lang,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     license: site.license,
-    installUrl: absolute("/selbst-hosten/", origin),
-    softwareHelp: absolute("/docs/", origin),
+    installUrl: absolute(lang === "en" ? "/en/self-hosting/" : "/selbst-hosten/", origin),
+    softwareHelp: absolute(`${prefix}/docs/`, origin),
     ...(server ? { softwareVersion: server.tag } : {}),
     author: { "@id": `${absolute("/", origin)}#organization` },
   };

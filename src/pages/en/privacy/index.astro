@@ -1,0 +1,74 @@
+---
+/**
+ * English translation of src/pages/datenschutz/index.astro: privacy policy of the website itself
+ * (GitHub Pages as host, no cookies, no tracking). The German version is legally binding. The
+ * apps have their own policy: src/pages/en/privacy/app.astro. Draft text, no legal advice.
+ */
+import DraftNotice from "../../../components/site/DraftNotice.astro";
+import Owner from "../../../components/site/Owner.astro";
+import Site from "../../../layouts/Site.astro";
+import { formatDate, href, legal } from "../../../lib/site-data";
+---
+
+<Site title="Privacy policy" lang="en" description="Privacy policy of the website of the Tutti project: no cookies, no tracking.">
+  <h1>Privacy policy of the website</h1>
+  <DraftNotice lang="en" />
+  <p>
+    Last updated: {formatDate(legal.updated, "en")}. The apps have their own <a href={href("/en/privacy/app/")}>privacy policy of the apps</a>. This is a translation, <a href={href("/datenschutz/")} hreflang="de">the German version</a> is legally binding.
+  </p>
+
+  <h2>Controller</h2>
+  <Owner />
+
+  <h2>In short</h2>
+  <ul>
+    <li>This website sets no cookies and uses no analytics or tracking services.</li>
+    <li>It loads no content from third-party servers, including no fonts and no embedded videos.</li>
+    <li>It has no forms. If you want to write to us, you do so by e-mail.</li>
+  </ul>
+
+  <h2>Hosting at GitHub Pages</h2>
+  <p>
+    The website is hosted at GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA
+    94107, USA. When you open a page, GitHub processes technically necessary data, in particular the IP address, the
+    time, the requested address and the details of the browser, in order to deliver the page and protect it against
+    abuse. We have no access to this data.
+  </p>
+  <p>
+    The legal basis is our legitimate interest in a secure and reliable provision of the website (Art. 6 (1) (f) GDPR).
+    Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework (Art. 45 GDPR).
+    Details are in the privacy statement of GitHub.
+  </p>
+
+  <h2>Setting stored in your browser</h2>
+  <p>
+    The website stores two display settings in your browser: the color mode (light, dark or as in the system) in local
+    storage (<code>localStorage</code>) and, in the documentation, which sections of the sidebar are expanded in session
+    storage (<code>sessionStorage</code>, deleted when you close the tab). Neither leaves your device and neither is
+    evaluated. They are necessary so that the pages appear the way you set them (§ 25 (2) no. 2 TDDDG). The website sets
+    no cookies. You can delete this data in the settings of your browser.
+  </p>
+
+  <h2>Contact by e-mail</h2>
+  <p>
+    If you write us an e-mail, we process your address and the content to reply (Art. 6 (1) (f) GDPR). We delete the
+    message when the request is dealt with and there is no retention obligation.
+  </p>
+
+  <h2>Links to GitHub</h2>
+  <p>
+    Links to the source code, issues and releases lead to GitHub. Only when you follow such a link do the terms and the
+    privacy statement of GitHub apply there.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing
+    (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). To
+    exercise them, write to the address above.
+  </p>
+  <p>
+    You can also lodge a complaint with a supervisory authority (Art. 77 GDPR), for example the one responsible for us:
+    {legal.authority.name}{legal.authority.url && <>, <span>{legal.authority.url}</span></>}.
+  </p>
+</Site>

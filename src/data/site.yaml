@@ -14,8 +14,8 @@ issues: https://github.com/tutti-verein/tutti/issues
 security: https://github.com/tutti-verein/tutti/blob/HEAD/SECURITY.md
 license: https://github.com/tutti-verein/tutti/blob/HEAD/LICENSE
 image: ghcr.io/tutti-verein/tutti
-# Public demo instance; empty until it runs
-demo: ""
+# Public demo instance (the start page links it); empty hides the button
+demo: "https://demo.tutti-verein.app/demo"
 # Release stage of Tutti, shown on the start page and the self-hosting page. Same value as
 # RELEASE_STAGE in the repository tutti; label: "" hides both notices once Tutti is stable. The
 # badge on the start page links to the self-hosting page, which shows the text.
@@ -73,3 +73,56 @@ footer:
         href: /datenschutz/app/
       - label: Privacy policy (apps)
         href: /en/privacy/app/
+
+# English version of the texts above (tagline, claim, description, stage notice, navigation, footer).
+# The stage label, links to other servers and contact addresses are shared. Internal links point
+# to the English pages; until a page exists the layout links the German one (src/lib/pages.ts).
+en:
+  tagline: Club management for music associations
+  claim: Scores, setlists and inventory for your club.
+  description: >-
+    Tutti is the self-hosted club management for music associations: score sets with PDF parts,
+    setlists with a print view, inventory with checkout by scan, and apps for iPhone, iPad and
+    Android. Open source, no tracking, the data stays with the club.
+  stage:
+    text: >-
+      Tutti is still in development and some features are missing. The interface, the API and the
+      data format can change between two releases.
+  navigation:
+    - label: Features
+      href: /en/features/
+    - label: Apps
+      href: /en/app/
+    - label: Self-hosting
+      href: /en/self-hosting/
+    - label: Documentation
+      href: /en/docs/
+    - label: News
+      href: /en/news/
+  footer:
+    - title: Project
+      links:
+        - label: Features
+          href: /en/features/
+        - label: Apps
+          href: /en/app/
+        - label: News
+          href: /en/news/
+        - label: Source code
+          href: https://github.com/tutti-verein/tutti
+    - title: Help
+      links:
+        - label: Documentation
+          href: /en/docs/
+        - label: Support
+          href: /en/support/
+        - label: Report a bug
+          href: https://github.com/tutti-verein/tutti/issues
+    - title: Legal
+      links:
+        - label: Legal notice
+          href: /en/legal-notice/
+        - label: Privacy
+          href: /en/privacy/
+        - label: Privacy policy (apps)
+          href: /en/privacy/app/

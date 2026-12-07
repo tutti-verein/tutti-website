@@ -1,11 +1,12 @@
 /**
  * Tests for scripts/sync-sources.mjs against the small repository in test/fixtures/repo: pages from
  * sections, links between copied pages, copied images and files, placeholder pages when a source
- * is unreachable and the checks of sources.yaml. Every test writes into its own temporary folder.
+ * is unreachable, English pages and their placeholders (file missing or not fitting sources.yaml)
+ * and the checks of sources.yaml. Every test writes into its own temporary folder.
  */
 
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -14,12 +15,14 @@ import { fileURLToPath } from "node:url";
 import {
   DATA_DIR,
   DOCS_DIR,
+  EN_DOCS_DIR,
   FILES_DIR,
   pageDescription,
   convertPage,
   linkTargets,
   loadSources,
   parseOptions,
+  readOptional,
   sync,
 } from "../scripts/sync-sources.mjs";
 
@@ -30,19 +33,26 @@ const SOURCES = `sources:
     repo: example/beispiel
     ref: latest-release
     releases: true
+    english: true
     pages:
       - to: installation
         title: Installation
+        title_en: Installation guide
         from: README.md
+        en_from: docs/en/readme.md
         sections: [Installation]
+        sections_en: [Installation]
       - to: konfiguration
         title: Konfiguration
+        title_en: Configuration
         from: README.md
+        en_from: docs/en/config.md
         sections: [Konfiguration]
       - to: weiteres/anleitung
         title: Anleitung
         from: docs/guide.md
         group: Weiteres
+        group_en: More
     files: [docs/data.json]
 `;
 const roots = [];
@@ -66,10 +76,11 @@ async function siteRoot(sources = SOURCES) {
  *
  * @param {string} root Website root.
  * @param {string} to Address below the source.
+ * @param {"de" | "en"} lang Language of the page.
  * @returns {Promise<string>} Content of index.md.
  */
-function page(root, to) {
-  return readFile(path.join(root, DOCS_DIR, "beispiel", to, "index.md"), "utf8");
+function page(root, to, lang = "de") {
+  return readFile(path.join(root, lang === "en" ? EN_DOCS_DIR : DOCS_DIR, "beispiel", to, "index.md"), "utf8");
 }
 
 after(async () => {
@@ -110,6 +121,97 @@ test("a local checkout becomes pages with links to the website", async () => {
   assert.deepEqual(JSON.parse(await readFile(path.join(root, DATA_DIR, "releases.json"), "utf8")), []);
 });
 
+test("English files become English pages, a missing one a placeholder without strict failure", async () => {
+  const root = await siteRoot();
+  const warnings = [];
+  const options = { ...parseOptions(["--strict"], {}), root, local: new Map([["beispiel", FIXTURE]]) };
+  const { missing } = await sync(options, { log() {}, warn: (line) => warnings.push(line) });
+  assert.deepEqual(missing, [], "a missing English file is no missing source");
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /^::warning::beispiel: 1 of 3 English pages not found.*konfiguration/);
+
+  const installation = await page(root, "installation", "en");
+  assert.match(installation, /^title: "Installation guide"$/m);
+  assert.match(installation, /^description: "See Configuration and the Guide\./m);
+  assert.match(installation, /file: "docs\/en\/readme\.md"/);
+  assert.ok(installation.includes("[Guide](/en/docs/referenz/beispiel/weiteres/anleitung/#second-part)"));
+  assert.ok(installation.includes("[Configuration](/en/docs/referenz/beispiel/konfiguration/)"), "no anchor on a page that is not translated yet");
+  assert.ok(installation.includes("[license](https://github.com/example/beispiel/blob/HEAD/LICENSE)"));
+  assert.ok(installation.includes("[schema](/generated/beispiel/docs/data.json)"));
+  assert.ok(installation.includes("![Logo](/generated/beispiel/docs/logo.png)"), "images are shared with the German pages");
+  assert.ok(installation.includes("`[no](link.md)`"));
+  assert.ok(!installation.includes("Internal"));
+
+  // docs/guide.md becomes docs/en/guide.md without en_from
+  const guide = await page(root, "weiteres/anleitung", "en");
+  assert.match(guide, /^title: "Anleitung"$/m, "no title_en: the German title");
+  assert.ok(guide.includes("[installation](/en/docs/referenz/beispiel/installation/)"));
+  assert.ok(guide.includes("[requirements](/en/docs/referenz/beispiel/installation/#requirements)"));
+  assert.ok(guide.includes('<img src="/generated/beispiel/docs/logo.png"'));
+
+  const placeholder = await page(root, "konfiguration", "en");
+  assert.match(placeholder, /^title: "Configuration"$/m);
+  assert.match(placeholder, /pagefind: false/);
+  assert.match(placeholder, /Not translated yet/);
+  assert.ok(placeholder.includes("[German version](/docs/referenz/beispiel/konfiguration/)"));
+
+  // The German pages link the German pages, as before
+  assert.ok((await page(root, "installation")).includes("](/docs/referenz/beispiel/konfiguration/)"));
+  const state = JSON.parse(await readFile(path.join(root, DATA_DIR, "sources.json"), "utf8"));
+  assert.deepEqual(state[0].english_missing, ["konfiguration"]);
+  assert.equal(state[0].pages[2].route_en, "/en/docs/referenz/beispiel/weiteres/anleitung/");
+});
+
+test("without english: true every page is an English placeholder", async () => {
+  const root = await siteRoot(SOURCES.replace("    english: true\n", ""));
+  const options = { ...parseOptions([], {}), root, local: new Map([["beispiel", FIXTURE]]) };
+  assert.deepEqual((await sync(options, quiet)).missing, []);
+  assert.match(await page(root, "installation", "en"), /Not translated yet/);
+});
+
+test("an English file without the expected heading only turns its English page into a placeholder", async () => {
+  const root = await siteRoot(SOURCES.replace("sections_en: [Installation]", "sections_en: [Setup]"));
+  const warnings = [];
+  const options = { ...parseOptions(["--strict"], {}), root, local: new Map([["beispiel", FIXTURE]]) };
+  const { missing } = await sync(options, { log() {}, warn: (line) => warnings.push(line) });
+  assert.deepEqual(missing, [], "the source is not missing");
+  assert.ok(warnings.some((line) => /^::warning::beispiel: English page installation not copied \(.*Setup.*\), placeholder written$/.test(line)), warnings.join("\n"));
+
+  const german = await page(root, "installation");
+  assert.match(german, /^title: "Installation"$/m);
+  assert.doesNotMatch(german, /Noch nicht übernommen/);
+  const english = await page(root, "installation", "en");
+  assert.match(english, /^title: "Installation guide"$/m);
+  assert.match(english, /Not translated yet/);
+  assert.match(await page(root, "weiteres/anleitung", "en"), /^title: "Anleitung"$/m);
+  assert.doesNotMatch(await page(root, "weiteres/anleitung", "en"), /Not translated yet/);
+
+  const state = JSON.parse(await readFile(path.join(root, DATA_DIR, "sources.json"), "utf8"));
+  assert.equal(state[0].status, "ok");
+  assert.deepEqual(state[0].english_missing, ["konfiguration", "installation"]);
+});
+
+test("a missing image of an English text only turns its English page into a placeholder", async () => {
+  const fixture = await mkdtemp(path.join(os.tmpdir(), "tutti-website-repo-"));
+  roots.push(fixture);
+  await cp(FIXTURE, fixture, { recursive: true });
+  const readme = path.join(fixture, "docs/en/readme.md");
+  await writeFile(readme, (await readFile(readme, "utf8")).replace("../logo.png", "../missing.png"));
+  const root = await siteRoot();
+  const options = { ...parseOptions(["--strict"], {}), root, local: new Map([["beispiel", fixture]]) };
+  assert.deepEqual((await sync(options, quiet)).missing, []);
+  assert.match(await page(root, "installation", "en"), /Not translated yet/);
+  assert.match(await page(root, "installation"), /!\[Logo\]\(\/generated\/beispiel\/docs\/logo\.png\)/);
+  await stat(path.join(root, FILES_DIR, "beispiel/docs/logo.png"));
+});
+
+test("readOptional treats only a missing file as missing", async () => {
+  const failing = (message) => ({ readText: async () => { throw new Error(message); } });
+  assert.equal(await readOptional(failing("https://raw.githubusercontent.com/x/y/v1/docs/en/a.md: HTTP 404"), "docs/en/a.md"), null);
+  await assert.rejects(readOptional(failing("https://raw.githubusercontent.com/x/y/v1/docs/en/a.md: HTTP 500"), "docs/en/a.md"), /HTTP 500/);
+  assert.equal(await readOptional({ readText: async () => "Text" }, "docs/en/a.md"), "Text");
+});
+
 test("offline every page becomes a placeholder outside the search", async () => {
   const root = await siteRoot();
   const warnings = [];
@@ -122,6 +224,9 @@ test("offline every page becomes a placeholder outside the search", async () => 
     assert.match(text, /pagefind: false/);
     assert.match(text, /Noch nicht übernommen/);
     assert.match(text, /^description: ".+: Referenz aus example\/beispiel, beim letzten Bau nicht erreichbar\."$/m);
+    const english = await page(root, to, "en");
+    assert.match(english, /pagefind: false/);
+    assert.match(english, /Not copied yet/);
   }
   const state = JSON.parse(await readFile(path.join(root, DATA_DIR, "sources.json"), "utf8"));
   assert.equal(state[0].status, "missing");
@@ -134,6 +239,7 @@ test("a broken source leaves no half copy behind", async () => {
   assert.deepEqual(missing, ["beispiel"]);
   assert.match(await page(root, "installation"), /Noch nicht übernommen/);
   await assert.rejects(stat(path.join(root, FILES_DIR, "beispiel")));
+  assert.match(await page(root, "installation", "en"), /Not copied yet/);
 });
 
 test("files outside the checkout are refused", async () => {
@@ -148,6 +254,9 @@ test("sources.yaml is checked", async () => {
     [SOURCES.replace("key: beispiel", "key: Bei Spiel"), /not a slug/],
     [SOURCES.replace("to: konfiguration", "to: installation"), /twice/],
     [SOURCES.replace("to: konfiguration", "to: ../konfiguration"), /not a path/],
+    [SOURCES.replace("sections_en: [Installation]", "sections_en: Installation"), /"sections_en" of "beispiel\/installation" is no list of texts/],
+    [SOURCES.replace("sections_en: [Installation]", "sections_en: [1]"), /"sections_en" .* is no list of texts/],
+    [SOURCES.replace("    label: Beispiel\n", "    label: Beispiel\n    label_en: [Example]\n"), /"label_en" of "beispiel" is no text/],
   ];
   for (const [content, error] of cases) {
     await assert.rejects(loadSources(await siteRoot(content)), error);

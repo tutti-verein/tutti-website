@@ -13,6 +13,14 @@
     - Kaufdaten und Beleg, Ausleihe mit Verlängern und Rückgabe
     - Protokoll aller Änderungen, nur für Notenwarte
   docs: /docs/verein/
+  en:
+    title: Sheet music
+    summary: Score sets with PDF parts, instrumentation and metadata. Members see the parts of their own instrument first.
+    points:
+      - Catalog of pieces per club with a search that forgives typos
+      - Instrumentation per score set with a calculated status, missing parts at a glance
+      - Purchase data and receipt, loans with extension and return
+      - Log of all changes, for music librarians only
 
 - id: setlists
   title: Setlists
@@ -24,6 +32,14 @@
     - GEMA-Musikfolge als CSV
     - Widerrufbarer Link ohne Anmeldung, ohne interne Angaben
     - Nach dem Auftritt bleibt der Stand eingefroren
+  en:
+    title: Setlists
+    summary: Setlists by drag and drop, with duration, an A4 print view and a public link.
+    points:
+      - Print view for musicians, organizers and the performing rights society, always on one page
+      - Performing rights society music report as CSV
+      - Revocable link without sign-in, without internal details
+      - After the performance the setlist stays frozen
 
 - id: mappe
   title: Meine Mappe
@@ -33,6 +49,12 @@
   points:
     - Fehlende Stimmen werden aufgelistet
     - Auch offline in den Apps
+  en:
+    title: My folder
+    summary: All parts for your own instruments in a setlist as one PDF with bookmarks, or as a ZIP.
+    points:
+      - Missing parts are listed
+      - Also offline in the apps
 
 - id: import
   title: Import
@@ -43,6 +65,13 @@
     - Textebene oder Texterkennung, auch für gedrehte Scans
     - Prüfmaske mit Seitenvorschau, gespeichert wird erst nach Bestätigung
     - Bestandslisten aus CSV oder Excel übernehmen
+  en:
+    title: Import
+    summary: Upload complete PDFs and scans, Tutti detects the parts and suggests title, composer and arranger.
+    points:
+      - Text layer or text recognition, also for rotated scans
+      - Review form with page preview, nothing is saved until you confirm
+      - Import inventory lists from CSV or Excel
 
 - id: inventar
   title: Inventar
@@ -54,6 +83,14 @@
     - Wartung und Prüfungen mit Fälligkeit
     - Inventur mit Soll und Ist
     - Freigabe des Bestands an andere Gruppen des Vereins
+  en:
+    title: Inventory
+    summary: Instruments, uniforms and equipment with issuing, maintenance, stocktaking and sizes.
+    points:
+      - Issue and return by scan, several items at once
+      - Maintenance and inspections with due dates
+      - Stocktaking with target and actual counts
+      - Share stock with other groups of the club
 
 - id: qr
   title: QR-Codes und Etiketten
@@ -62,6 +99,12 @@
   points:
     - Ein Scan führt nach der Anmeldung direkt zum Eintrag
     - Codes bleiben gültig, auch nach dem Umbenennen einer Gruppe
+  en:
+    title: QR codes and labels
+    summary: Permanent short links for score sets and items, labels for A4 sheets and label printers.
+    points:
+      - After sign-in, a scan leads straight to the entry
+      - Codes stay valid, even after a group is renamed
 
 - id: rollen
   title: Rollen und Gruppen
@@ -73,6 +116,13 @@
     - Gruppen bleiben streng getrennt
     - Anmeldung über den eigenen Anbieter (PocketID, Authentik, Authelia, Microsoft Entra ID)
   docs: /docs/referenz/server/rollen-und-rechte/
+  en:
+    title: Roles and groups
+    summary: Several groups of a club in one installation, roles such as board, music librarian and inventory manager.
+    points:
+      - Custom roles built from individual permissions
+      - Groups stay strictly separated
+      - Sign-in through your own provider (PocketID, Authentik, Authelia, Microsoft Entra ID)
 
 - id: selbst-hosten
   title: Selbst gehostet
@@ -83,3 +133,10 @@
     - Keine Cookies für Werbung, kein Tracking
     - Für amd64 und arm64
   docs: /docs/betrieb/
+  en:
+    title: Self-hosted
+    summary: Runs on your own server with Docker. The data stays with the club.
+    points:
+      - Open source under the AGPL
+      - No advertising cookies, no tracking
+      - For amd64 and arm64

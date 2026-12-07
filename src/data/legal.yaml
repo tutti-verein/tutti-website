@@ -5,7 +5,7 @@
 
 approved: true
 # Date of the current version of the privacy policies, YYYY-MM-DD
-updated: "2026-12-01"
+updated: "2026-12-07"
 
 # Responsible person after § 5 DDG and Art. 4 Nr. 7 DSGVO
 owner:
@@ -16,12 +16,16 @@ owner:
   country: Deutschland
   email: info@tutti-verein.app
 
-# The demo installation the developer runs for trying Tutti and for the app review
-# host: company and seat of the provider the demo server runs at
-# logDays: days after which the logs of the demo server are deleted
+# The demo installation the developer runs for trying Tutti and for the app review. The developer
+# operates its server himself, without a hosting provider, and keeps no addresses of visitors in
+# its logs (#26); only the proxy in front of it processes data on his behalf (Art. 28 GDPR).
+# proxy.name and proxy.address: company and seat of the proxy service
+# proxy.privacy: its privacy policy, which says how long it keeps data
 demo:
-  host: "IONOS SE"
-  logDays: "30"
+  proxy:
+    name: "Cloudflare, Inc."
+    address: "101 Townsend St., San Francisco, CA 94107, USA"
+    privacy: "https://www.cloudflare.com/privacypolicy/"
 
 # Supervisory authority for data protection of the state the owner lives in
 authority:

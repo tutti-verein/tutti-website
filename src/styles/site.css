@@ -821,3 +821,17 @@ address {
   color: var(--tutti-text);
   text-decoration: underline;
 }
+
+/* Language switch in the header: a text link to the same page in the other language */
+.lang-switch {
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--tutti-text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.lang-switch:hover {
+  background: var(--tutti-bg-2);
+  color: var(--tutti-text);
+}

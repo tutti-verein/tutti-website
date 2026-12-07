@@ -5,13 +5,15 @@
  *
  * @prop lang Language of the page.
  */
-import { href, site } from "../../lib/site-data";
+import { linkFor } from "../../lib/pages";
+import { href, site, siteText } from "../../lib/site-data";
 
 interface Props {
   lang?: "de" | "en";
 }
 
 const { lang = "de" } = Astro.props;
+const groups = siteText(lang).footer;
 ---
 
 <footer class="site-footer">
@@ -34,13 +36,13 @@ const { lang = "de" } = Astro.props;
       </p>
     </div>
     {
-      site.footer.map((group) => (
+      groups.map((group) => (
         <nav class="site-footer__group" aria-label={group.title}>
           <p class="site-footer__title">{group.title}</p>
           <ul>
             {group.links.map((item) => (
               <li>
-                <a href={href(item.href)}>{item.label}</a>
+                <a href={href(linkFor(item.href, lang))}>{item.label}</a>
               </li>
             ))}
           </ul>

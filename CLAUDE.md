@@ -84,6 +84,30 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
 - Abschnittsnamen in `sources.yaml` müssen exakt den Überschriften im Repo entsprechen. Wird dort eine Überschrift
   umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`).
 
+### Sprachen (Deutsch und Englisch)
+
+- Deutsch liegt an der Wurzel, Englisch unter `/en/`. Paare der Projektseiten stehen nur in
+  `scripts/lib/i18n.mjs` (`PAGE_PAIRS`, `alternate(pfad, sprache)`): `/funktionen/` ↔ `/en/features/`, `/app/` ↔
+  `/en/app/`, `/selbst-hosten/` ↔ `/en/self-hosting/`, `/neuigkeiten/` ↔ `/en/news/`, `/support/` ↔ `/en/support/`,
+  `/impressum/` ↔ `/en/legal-notice/`, `/datenschutz/` ↔ `/en/privacy/`, `/datenschutz/app/` ↔ `/en/privacy/app/`.
+  Die Dokumentation behält den Pfad (`/docs/x/` ↔ `/en/docs/x/`).
+- `Site.astro` setzt für jede Seite mit gebautem Gegenstück `hreflang` (`de`, `en`, `x-default` = Deutsch), der Header zeigt
+  den Sprachumschalter. Navigation und Fußzeile kommen aus `site.yaml` (deutsch) bzw. dessen Block `en:`
+  (`siteText(lang)`). Links auf englische Projektseiten, die es noch nicht gibt, führen auf die deutsche Seite
+  (`src/lib/pages.ts`), Umschalter und `hreflang` erscheinen erst, wenn beide Seiten gebaut werden.
+- `features.yaml`, `apps.yaml`, `screenshots.yaml`: je Eintrag optional `en:` mit den englischen Feldern, `localized(eintrag, lang)`
+  fällt je Feld auf Deutsch zurück und stellt `docs` auf `/en/docs/…` um. `faq.yaml` hat `lang` je Eintrag.
+  `test/data.test.mjs` verlangt eine englische Fassung je Eintrag.
+- Starlight hat die Sprachen `root` (de) und `en`. Englische Anleitungen liegen unter `src/content/docs/en/docs/`, fehlt eine
+  Seite, zeigt Starlight die deutsche mit Hinweis. Sidebar-Gruppen tragen `translations`.
+- Referenz englisch: Quellen mit `english: true` in `sources.yaml` liefern je Seite eine englische Datei (`docs/X` wird
+  `docs/en/X`, `en_from` nennt eine andere, `sections_en` die Überschriften). Titel stehen in `title_en`, Gruppen in `group_en`.
+  Ausgabe nach `src/content/docs/en/docs/referenz/<key>/<to>/` (von Git ausgeschlossen), Links zwischen englischen Seiten zeigen
+  auf `/en/docs/referenz/…`, Bilder und Dateien teilen sich `public/generated/`. Fehlt die englische Datei (noch kein Release
+  mit `docs/en/`), entsteht eine Seite „Not translated yet“ mit Link auf die deutsche und nur eine Warnung, `--strict` bleibt
+  grün (`english_missing` in `sources.json`). Dasselbe gilt, wenn die englische Datei da ist, aber nicht passt
+  (Überschrift aus `sections_en` fehlt, Bild fehlt): nur diese englische Seite wird Platzhalter, die deutschen bleiben.
+
 ### Unterpfad und Links
 
 - `SITE_URL` und `BASE_PATH` (`scripts/lib/site.mjs`) bestimmen die Adresse. Mit eigener Domain ist die Basis `/`,

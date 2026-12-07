@@ -17,8 +17,8 @@ const { owner } = legal;
 <address>
   {owner.name}<br />
   {owner.street}<br />
-  {owner.postcode}
-  {owner.city}<br />
+  {/* One expression: Astro drops the line break between two expressions instead of a space (#25) */}
+  {`${owner.postcode} ${owner.city}`}<br />
   {owner.country}
   {
     email && (

@@ -160,8 +160,8 @@ Gliederung, angelehnt an den Entwurf in Tutti #256:
 - [ ] Anleitungen ausbauen: Noten und Stimmen, Setlists, Inventar, Apps einrichten, Update und Sicherung.
 - [ ] Referenz der Apps, sobald `tutti-ios` und `tutti-android` auf GitHub sind.
 - [x] Für Sprachmodelle lesbar (#20): `llms.txt`, `llms-full.txt`, jede Seite als Markdown, JSON-LD, `robots.txt`.
-- [ ] Nach dem ersten Deploy mit `curl -I` prüfen, mit welchem `Content-Type` GitHub Pages `.md` und `.txt`
-      ausliefert (erwartet `text/markdown` bzw. `text/plain`).
+- [x] Nach dem ersten Deploy mit `curl -I` geprüft (05.12.2026): GitHub Pages liefert `.md` als
+      `text/markdown; charset=utf-8`, `llms.txt`, `llms-full.txt` und `robots.txt` als `text/plain; charset=utf-8`.
 
 ### Store-Start
 

@@ -7,6 +7,7 @@
 import { Icon } from "@astrojs/starlight/components";
 
 const { source } = Astro.locals.starlightRoute.entry.data;
+const english = Astro.locals.starlightRoute.locale === "en";
 ---
 
 {
@@ -14,7 +15,7 @@ const { source } = Astro.locals.starlightRoute.entry.data;
     <p class="tutti-source print:hidden">
       <Icon name="github" size="1em" />
       <span>
-        Quelle: <a href={source.url}>{source.repo}, {source.file}</a> · Stand {source.ref}
+        {english ? "Source" : "Quelle"}: <a href={source.url}>{source.repo}, {source.file}</a> · {english ? "Version" : "Stand"} {source.ref}
       </span>
     </p>
   )
