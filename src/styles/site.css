@@ -865,3 +865,33 @@ address {
   background: var(--tutti-bg-2);
   color: var(--tutti-text);
 }
+
+/* Module cards: planned modules are not links and carry a badge next to the title */
+
+.card--planned {
+  border-style: dashed;
+}
+
+.badge {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--tutti-accent-border);
+  border-radius: 999px;
+  background: var(--tutti-accent-subtle);
+  color: var(--tutti-accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* One section per module on /funktionen/: cards next to the screenshots of the module */
+
+.module__shots {
+  margin-top: 2rem;
+}
+
+.module__shots + .module__shots {
+  margin-top: 1.5rem;
+}

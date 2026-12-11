@@ -54,8 +54,16 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
 ### Inhalte aus Daten
 
 - Texte und Listen der Projektseiten stehen in `src/data/*.yaml` (Kommentare Englisch, Inhalt Deutsch): `site.yaml`
-  (Name, Links, Kontakt, Navigation, Fußzeile), `features.yaml`, `apps.yaml`, `screenshots.yaml`, `faq.yaml`,
+  (Name, Links, Kontakt, Navigation, Fußzeile), `modules.yaml`, `features.yaml`, `apps.yaml`, `screenshots.yaml`, `faq.yaml`,
   `legal.yaml`. `src/lib/site-data.ts` liest sie mit zod-Schemas, ein Tippfehler bricht den Build ab.
+- Tutti besteht aus Modulen. `modules.yaml` nennt sie in ihrer Reihenfolge (`available` oder `planned`, Symbol, Kurztext,
+  `docs` = Überblicksseite des Dokumentationsbereichs). Jede Funktion in `features.yaml` und jeder Screenshot in
+  `screenshots.yaml` trägt `module:` (Modul-Id oder `allgemein`), `site-data.ts` prüft das. Geplante Module haben nur
+  ihren Kurztext, keine Funktionen und keine Screenshots, ohne Termine. `/funktionen/` baut daraus je veröffentlichtem
+  Modul einen Abschnitt (`id` = Modul-Id, Komponente `FeatureModules.astro`), danach „Für alle Module“ und „In Planung“.
+  Die Startseite zeigt alle Module als Kacheln und verlinkt die veröffentlichten auf `/funktionen/#<id>`.
+- Die Apps haben bis zu ihrer Veröffentlichung (leere `url` in `apps.yaml`) keine Screenshots, weder auf der Startseite
+  noch auf `/app/`. Handy-Screenshots zeigen die Web-Oberfläche im Browser und sagen das in Titel oder Beschreibung.
 - Listen bleiben in der Reihenfolge der Datei. Content Collections sortieren alphabetisch, deshalb liest
   `site-data.ts` die YAML-Dateien selbst.
 - `stage` in `site.yaml` ist die Entwicklungsstufe von Tutti (derzeit „Alpha“, gleicher Wert wie `RELEASE_STAGE` im
@@ -71,7 +79,7 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   Anleitungen für Vereine entstehen hier.
 - `scripts/sync-sources.mjs` holt die Dateien vom neuesten Release auf GitHub (`api.github.com`,
   `raw.githubusercontent.com`), schneidet die genannten `## `-Abschnitte aus und schreibt:
-  - Seiten nach `src/content/docs/docs/referenz/<key>/<to>/index.md`
+  - Seiten nach `src/content/docs/docs/referenz/<key>/<to>/index.md` (die Adresse bleibt auch bei Seiten mit `area`)
   - Bilder und Dateien nach `public/generated/<key>/`
   - Stand und Release-Notes nach `src/data/generated/{sources,releases}.json`
 
@@ -80,9 +88,18 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   anderen Links auf GitHub. Code-Blöcke und Inline-Code bleiben unverändert.
 - Ist eine Quelle nicht erreichbar, entstehen Platzhalterseiten (`pagefind: false`), der Build läuft weiter. Die
   Sidebar baut `astro.config.mjs` aus `sources.yaml`, nicht aus den Dateien, deshalb bleibt sie gleich.
+- Je Modul gibt es einen eigenen Bereich in der Dokumentation: Anleitungen unter `src/content/docs/docs/<modul>/` (mit
+  `index.md` als Überblick, englisch unter `src/content/docs/en/docs/<modul>/`), in der Sidebar eine Gruppe je Modul
+  (`moduleSidebars()` in `astro.config.mjs`, aus `src/data/modules.yaml`, Status `available`). Eine Seite in `sources.yaml` mit `area: <modul>` steht in dieser Gruppe
+  statt in „Referenz“. So kommen die `## `-Abschnitte von `docs/funktionen.md` aus Tutti (Noten und Setlists + Import,
+  Inventar, Organisation) in ihre Modulbereiche, „Gruppen, Konten und Betrieb“ bleibt in der Referenz.
 - Ein neues Repo (z. B. die Apps, sobald sie auf GitHub sind) bekommt einen Eintrag in `sources.yaml`, sonst nichts.
 - Abschnittsnamen in `sources.yaml` müssen exakt den Überschriften im Repo entsprechen. Wird dort eine Überschrift
-  umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`).
+  umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`). Das trifft die ganze Quelle: Fehlt
+  ein deutscher Abschnitt oder eine Datei aus `files` (z. B. ein Screenshot, den das Release noch nicht hat), liest die
+  Übernahme die Quelle nicht und schreibt für alle Seiten Platzhalter. Ein fehlender englischer Abschnitt macht nur diese
+  englische Seite zum Platzhalter. Ein Release von Tutti muss deshalb vor der Website erscheinen, wenn `sources.yaml`
+  neue Abschnitte oder Dateien nennt.
 
 ### Sprachen (Deutsch und Englisch)
 
@@ -95,7 +112,7 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   den Sprachumschalter. Navigation und Fußzeile kommen aus `site.yaml` (deutsch) bzw. dessen Block `en:`
   (`siteText(lang)`). Links auf englische Projektseiten, die es noch nicht gibt, führen auf die deutsche Seite
   (`src/lib/pages.ts`), Umschalter und `hreflang` erscheinen erst, wenn beide Seiten gebaut werden.
-- `features.yaml`, `apps.yaml`, `screenshots.yaml`: je Eintrag optional `en:` mit den englischen Feldern, `localized(eintrag, lang)`
+- `modules.yaml`, `features.yaml`, `apps.yaml`, `screenshots.yaml`: je Eintrag optional `en:` mit den englischen Feldern, `localized(eintrag, lang)`
   fällt je Feld auf Deutsch zurück und stellt `docs` auf `/en/docs/…` um. `faq.yaml` hat `lang` je Eintrag.
   `test/data.test.mjs` verlangt eine englische Fassung je Eintrag.
 - Starlight hat die Sprachen `root` (de) und `en`. Englische Anleitungen liegen unter `src/content/docs/en/docs/`, fehlt eine

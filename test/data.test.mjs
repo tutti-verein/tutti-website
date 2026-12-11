@@ -3,8 +3,10 @@
  * unique, every screenshot is a file that sources.yaml copies (a missing one would silently drop
  * out of the page), every link to the documentation names a guide or a reference page, and
  * the store buttons stay hidden until there is a link.
+ * Also checks the modules: every feature and screenshot names a module (or "allgemein"), every available
+ * module has functions and a documentation area, every "area" of sources.yaml is a module.
  * Also checks the English side: titles in sources.yaml, English texts in site.yaml,
- * features, apps and screenshots.
+ * modules, features, apps and screenshots.
  */
 
 import assert from "node:assert/strict";
@@ -29,6 +31,7 @@ async function yaml(file) {
 
 const sources = (await yaml("sources.yaml")).sources;
 const features = await yaml("src/data/features.yaml");
+const modules = await yaml("src/data/modules.yaml");
 const screenshots = await yaml("src/data/screenshots.yaml");
 const faq = await yaml("src/data/faq.yaml");
 const apps = await yaml("src/data/apps.yaml");
@@ -52,7 +55,7 @@ function docsPage(route) {
 }
 
 test("ids are unique in every list", () => {
-  for (const [name, list] of Object.entries({ features, screenshots, faq, apps })) {
+  for (const [name, list] of Object.entries({ modules, features, screenshots, faq, apps })) {
     const ids = list.map((entry) => entry.id);
     assert.deepEqual(ids, [...new Set(ids)], `${name}: an id appears twice`);
   }
@@ -70,8 +73,40 @@ test("every screenshot is copied by sources.yaml", () => {
 });
 
 test("links to the documentation lead to a page", () => {
-  for (const feature of features) {
+  for (const feature of [...features, ...modules]) {
     if (feature.docs) assert.ok(docsPage(feature.docs), `${feature.id}: ${feature.docs} is no page`);
+  }
+});
+
+test("features and screenshots belong to a known module", () => {
+  const ids = new Set([...modules.map((module) => module.id), "allgemein"]);
+  for (const entry of [...features, ...screenshots]) assert.ok(ids.has(entry.module), `${entry.id}: unknown module "${entry.module}"`);
+  assert.ok(features.every((feature) => !("highlight" in feature)), "highlight is gone");
+});
+
+test("modules are available or planned, available ones have functions and a documentation area", () => {
+  assert.deepEqual(modules.map((module) => module.id), ["noten", "inventar", "organisation", "mitglieder", "ausschuss", "buchhaltung"]);
+  for (const module of modules) {
+    assert.match(module.status, /^(available|planned)$/, module.id);
+    const own = features.filter((feature) => feature.module === module.id);
+    if (module.status === "available") {
+      assert.ok(own.length > 0, `${module.id}: no functions`);
+      assert.equal(module.docs, `/docs/${module.id}/`, `${module.id}: docs`);
+      for (const lang of ["docs", "en/docs"]) {
+        assert.ok(existsSync(fileURLToPath(new URL(`src/content/docs/${lang}/${module.id}/index.md`, ROOT))), `${module.id}: guide index in ${lang}`);
+      }
+    } else {
+      assert.equal(own.length, 0, `${module.id}: planned modules have no functions`);
+    }
+  }
+});
+
+test("the pages with an area in sources.yaml name a module with an area guide", () => {
+  const ids = new Set(modules.filter((module) => module.status === "available").map((module) => module.id));
+  for (const source of sources) {
+    for (const page of source.pages ?? []) {
+      if (page.area) assert.ok(ids.has(page.area), `${source.key}/${page.to}: area "${page.area}" is no available module`);
+    }
   }
 });
 
@@ -99,7 +134,8 @@ test("site.yaml has English texts for every page element", () => {
   assert.equal(site.en.footer.length, site.footer.length);
 });
 
-test("every feature, app and screenshot has an English version", () => {
+test("every module, feature, app and screenshot has an English version", () => {
+  for (const module of modules) assert.ok(module.en?.title && module.en?.summary, `${module.id}: English title or summary missing`);
   for (const feature of features) {
     const en = feature.en ?? {};
     assert.ok(en.title && en.summary, `${feature.id}: English title or summary missing`);

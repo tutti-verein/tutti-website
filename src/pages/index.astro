@@ -1,7 +1,7 @@
 ---
 /**
  * Start page: what Tutti is in one sentence and in a short running text (for readers and AI
- * assistants), the main functions, screenshots, how a club gets started, the apps, why it is
+ * assistants), the modules at a glance, screenshots, how a club gets started, the apps, why it is
  * self-hosted and the frequent questions. Texts and lists come from src/data/.
  */
 import { Icon } from "@astrojs/starlight/components";
@@ -11,16 +11,22 @@ import Faq from "../components/site/Faq.astro";
 import Screenshot from "../components/site/Screenshot.astro";
 import StoreButton from "../components/site/StoreButton.astro";
 import Site from "../layouts/Site.astro";
-import { apps, features, generatedFile, href, screenshots, site } from "../lib/site-data";
+import { apps, generatedFile, href, modules, screenshots, site } from "../lib/site-data";
 import { organization, softwareApplication } from "../lib/structured-data";
 
-const highlights = features.filter((feature) => feature.highlight);
+const overview = modules;
 // Only screenshots whose files exist after the sync; the hero takes the ones marked "hero"
 const shots = screenshots.filter((shot) => generatedFile(shot.light));
 const desktop = shots.find((shot) => shot.hero && shot.device === "desktop");
 const phone = shots.find((shot) => shot.hero && shot.device === "phone");
-const phones = shots.filter((shot) => shot.device === "phone").slice(0, 2);
-const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desktop").slice(0, 2);
+// One desktop screenshot per available module, preferably not the one of the hero; modules without files drop out
+const gallery = modules
+  .filter((module) => module.status === "available")
+  .map((module) => {
+    const own = shots.filter((shot) => shot.module === module.id && shot.device === "desktop");
+    return own.find((shot) => shot !== desktop) ?? own[0];
+  })
+  .filter((shot) => shot !== undefined);
 ---
 
 <Site wide structuredData={[organization(Astro.site!), softwareApplication(Astro.site!)]}>
@@ -80,12 +86,13 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
         bleiben beim Verein, das Projekt hat keinen Zugriff darauf.
       </p>
       <p>
-        Tutti richtet sich an Musikvereine und ihre Gruppen: an den Notenwart, der das Notenarchiv pflegt, an den
-        Vorstand und an alle Mitglieder. Es verwaltet Notensätze mit PDF-Stimmen, stellt Setlists mit Druckansicht
-        zusammen und bietet jedem Mitglied unter „Meine Mappe“ alle Stimmen der eigenen Instrumente einer Setlist.
-        Gesamt-PDFs und Scans lassen sich importieren, das Inventar mit Instrumenten, Uniformen und Technik kennt
-        Ausgabe und Rückgabe per Scan, und QR-Codes und Etiketten führen direkt zum Eintrag. Rollen und Gruppen regeln,
-        wer was sehen und ändern darf.
+        Tutti richtet sich an Musikvereine und ihre Gruppen und besteht aus Modulen, die jede Gruppe ein- und
+        ausschaltet. Noten verwaltet Notensätze mit PDF-Stimmen, stellt Setlists mit Druckansicht zusammen, bietet jedem
+        Mitglied unter „Meine Mappe“ alle Stimmen der eigenen Instrumente einer Setlist und importiert Gesamt-PDFs und
+        Scans. Inventar kennt Instrumente, Uniformen und Technik mit Ausgabe und Rückgabe per Scan, QR-Codes und
+        Etiketten führen direkt zum Eintrag. Organisation plant Projekte und Veranstaltungen mit Aufgaben, Zeitplan,
+        Helfern und Schichten. Mitgliederverwaltung, Ausschuss und Buchhaltung sind in Planung. Rollen und Gruppen
+        regeln, wer was sehen und ändern darf.
       </p>
       <p>
         Genutzt wird Tutti als Web-App im Browser auf dem Server des Vereins. Apps für iPhone, iPad und Mac sowie für
@@ -97,21 +104,35 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
 
   <section class="section">
     <div class="section__head">
-      <p class="eyebrow">Funktionen</p>
-      <h2>Alles, was der Notenwart und der Vorstand brauchen</h2>
-      <p>Vom ersten Scan des Notenarchivs bis zur Mappe für das Konzert, vom Uniformlager bis zur Inventur.</p>
+      <p class="eyebrow">Module</p>
+      <h2>Eine Verwaltung für den ganzen Verein</h2>
+      <p>
+        Für Vorstand, Notenwart, Inventarwart, Organisationsteam und Mitglieder: Jede Gruppe schaltet die Module ein, die sie braucht.
+      </p>
     </div>
     <div class="cards cards--3">
       {
-        highlights.map((feature) => (
-          <article class="card">
-            <span class="card__icon">
-              <Icon name={feature.icon} size="1.4rem" />
-            </span>
-            <h3>{feature.title}</h3>
-            <p>{feature.summary}</p>
-          </article>
-        ))
+        overview.map((module) =>
+          module.status === "available" ? (
+            <a class="card" href={href(`/funktionen/#${module.id}`)}>
+              <span class="card__icon">
+                <Icon name={module.icon} size="1.4rem" />
+              </span>
+              <h3>{module.title}</h3>
+              <p>{module.summary}</p>
+            </a>
+          ) : (
+            <article class="card card--planned">
+              <span class="card__icon">
+                <Icon name={module.icon} size="1.4rem" />
+              </span>
+              <h3>
+                {module.title} <span class="badge">In Planung</span>
+              </h3>
+              <p>{module.summary}</p>
+            </article>
+          ),
+        )
       }
     </div>
     <div class="actions">
@@ -125,7 +146,7 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
         <div class="section__inner">
           <div class="section__head">
             <p class="eyebrow">Einblick</p>
-            <h2>Hell, dunkel, Handy und Desktop</h2>
+            <h2>Die Module im Browser</h2>
             <p>Tutti folgt dem Farbmodus des Geräts. Die Screenshots zeigen die Demo-Daten mit erfundenen Vereinen.</p>
           </div>
           <div class="gallery">
@@ -166,8 +187,8 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
   </section>
 
   <section class="section section--tinted">
-    <div class="section__inner split">
-      <div>
+    <div class="section__inner">
+      <div class="apps">
         <p class="eyebrow">Apps</p>
         <h2>Die Noten in der Tasche, auch ohne Netz</h2>
         <p class="lead">
@@ -178,15 +199,6 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
           {apps.map((app) => <StoreButton app={app} />)}
         </div>
         <p><a href={href("/app/")}>Mehr zu den Apps</a></p>
-      </div>
-      <div>
-        {phones.length > 0 && (
-          <div class="gallery gallery--phones">
-            {phones.map((shot) => (
-              <Screenshot shot={shot} caption={false} />
-            ))}
-          </div>
-        )}
       </div>
     </div>
   </section>

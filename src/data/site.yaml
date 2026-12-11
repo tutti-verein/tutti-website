@@ -3,11 +3,11 @@
 
 name: Tutti
 tagline: Vereinsverwaltung für Musikvereine
-claim: Noten, Setlists und Inventar für deinen Verein.
+claim: Noten, Inventar und Organisation für deinen Verein.
 description: >-
-  Tutti ist die selbst gehostete Vereinsverwaltung für Musikvereine: Notensätze mit PDF-Stimmen,
-  Setlists mit Druckansicht, Inventar mit Ausgabe per Scan und Apps für iPhone, iPad und Android.
-  Open Source, ohne Tracking, die Daten bleiben beim Verein.
+  Tutti ist die selbst gehostete Vereinsverwaltung für Musikvereine: Notensätze mit Setlists,
+  Inventar mit Ausgabe per Scan und die Organisation von Projekten und Veranstaltungen mit Helfern und
+  Schichten. Open Source, ohne Tracking, die Daten bleiben beim Verein.
 
 repository: https://github.com/tutti-verein/tutti
 issues: https://github.com/tutti-verein/tutti/issues
@@ -77,11 +77,11 @@ footer:
 # to the English pages; until a page exists the layout links the German one (src/lib/pages.ts).
 en:
   tagline: Club management for music associations
-  claim: Scores, setlists and inventory for your club.
+  claim: Sheet music, inventory and organization for your club.
   description: >-
-    Tutti is the self-hosted club management for music associations: score sets with PDF parts,
-    setlists with a print view, inventory with checkout by scan, and apps for iPhone, iPad and
-    Android. Open source, no tracking, the data stays with the club.
+    Tutti is the self-hosted club management for music associations: score sets with setlists,
+    inventory with checkout by scan, and the organization of projects and events with helpers and
+    shifts. Open source, no tracking, the data stays with the club.
   stage:
     text: >-
       Tutti is still in development and some features are missing. The interface, the API and the

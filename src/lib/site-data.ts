@@ -72,14 +72,26 @@ const legalSchema = z.object({
 /** Path on the website or full URL; empty means "not available yet". */
 const target = z.string().regex(/^(\/|https:\/\/|mailto:|$)/, "starts with /, https:// or mailto:");
 
-const featureSchema = z.object({
+const moduleSchema = z.object({
   id: z.string(),
   title: z.string(),
   icon: z.string(),
   summary: z.string(),
+  status: z.enum(["available", "planned"]),
+  docs: target.optional(),
+  /** English texts; fields left out stay German (see localized()). */
+  en: z.object({ title: z.string(), summary: z.string(), docs: target }).partial().optional(),
+});
+
+const featureSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  icon: z.string(),
+  /** Id of a module in modules.yaml, or "allgemein" for functions that belong to no single module. */
+  module: z.string(),
+  summary: z.string(),
   points: z.array(z.string()).default([]),
   docs: target.optional(),
-  highlight: z.boolean().default(false),
   /** English texts; fields left out stay German (see localized()). */
   en: z
     .object({ title: z.string(), summary: z.string(), points: z.array(z.string()), docs: target })
@@ -106,6 +118,8 @@ const faqSchema = z.object({
 
 const screenshotSchema = z.object({
   id: z.string(),
+  /** Id of a module in modules.yaml, or "allgemein". */
+  module: z.string(),
   title: z.string(),
   caption: z.string(),
   light: z.string(),
@@ -184,8 +198,19 @@ export function siteText(lang: Lang = "de") {
 /** Data of the legal pages. */
 export const legal = readYaml("legal.yaml", legalSchema);
 
-/** Functions of Tutti (src/data/features.yaml). */
-export const features = readYaml("features.yaml", z.array(featureSchema));
+/** Modules of Tutti in the order of src/data/modules.yaml. */
+export const modules = readYaml("modules.yaml", z.array(moduleSchema));
+
+/** Id of the pseudo module that collects functions belonging to no single module. */
+export const GENERAL_MODULE = "allgemein";
+
+/** Functions of Tutti (src/data/features.yaml); each names a known module or "allgemein". */
+export const features = readYaml("features.yaml", z.array(featureSchema)).map((feature) => {
+  if (feature.module !== GENERAL_MODULE && !modules.some((entry) => entry.id === feature.module)) {
+    throw new Error(`src/data/features.yaml: ${feature.id}: unknown module "${feature.module}"`);
+  }
+  return feature;
+});
 
 /** The native apps (src/data/apps.yaml). */
 export const apps = readYaml("apps.yaml", z.array(appSchema));
@@ -193,8 +218,13 @@ export const apps = readYaml("apps.yaml", z.array(appSchema));
 /** Questions of the support pages (src/data/faq.yaml). */
 export const faq = readYaml("faq.yaml", z.array(faqSchema));
 
-/** Screenshots of the web interface (src/data/screenshots.yaml). */
-export const screenshots = readYaml("screenshots.yaml", z.array(screenshotSchema));
+/** Screenshots of the web interface (src/data/screenshots.yaml); each names a known module or "allgemein". */
+export const screenshots = readYaml("screenshots.yaml", z.array(screenshotSchema)).map((shot) => {
+  if (shot.module !== GENERAL_MODULE && !modules.some((entry) => entry.id === shot.module)) {
+    throw new Error(`src/data/screenshots.yaml: ${shot.id}: unknown module "${shot.module}"`);
+  }
+  return shot;
+});
 
 /** Release notes of all sources with "releases: true", newest first. */
 export const releases = readGenerated("releases.json", releaseSchema);

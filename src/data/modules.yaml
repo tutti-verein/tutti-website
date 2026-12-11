@@ -1,0 +1,60 @@
+# Modules of Tutti in this order: they head the sections of /funktionen/ and the cards on the start page.
+# status: available (released, its functions are in features.yaml) or planned (summary only, no dates).
+# icon: name of a Starlight icon (see CLAUDE.md), docs: overview page of the module's documentation area.
+
+- id: noten
+  title: Noten
+  icon: open-book
+  status: available
+  summary: Notensätze mit PDF-Stimmen, Setlists, Meine Mappe und Import von Gesamt-PDFs.
+  docs: /docs/noten/
+  en:
+    title: Sheet music
+    summary: Score sets with PDF parts, setlists, My folder and import of complete PDFs.
+
+- id: inventar
+  title: Inventar
+  icon: puzzle
+  status: available
+  docs: /docs/inventar/
+  summary: Instrumente, Uniformen und Technik mit Ausgabe, Wartung, Inventur und Größen.
+  en:
+    title: Inventory
+    summary: Instruments, uniforms and equipment with issuing, maintenance, stocktaking and sizes.
+
+- id: organisation
+  title: Organisation
+  icon: bars
+  status: available
+  docs: /docs/organisation/
+  summary: Projekte und Veranstaltungen mit Aufgaben, Zeitplan, Helfern und Schichten.
+  en:
+    title: Organization
+    summary: Projects and events with tasks, schedule, helpers and shifts.
+
+- id: mitglieder
+  title: Mitgliederverwaltung
+  icon: star
+  status: planned
+  summary: Mitglieder mit Anschrift und Status (aktiv, passiv, extern), Ehrungen und Stammblatt als PDF, verknüpft mit den Benutzern und den anderen Modulen.
+  en:
+    title: Member management
+    summary: Members with address and status (active, passive, external), honors and a master sheet as PDF, linked to the users and the other modules.
+
+- id: ausschuss
+  title: Ausschuss
+  icon: notes
+  status: planned
+  summary: Sitzungen mit Protokollen, Aufgaben (ToDos) und Vorlagen.
+  en:
+    title: Committee
+    summary: Meetings with minutes, tasks (to-dos) and templates.
+
+- id: buchhaltung
+  title: Buchhaltung
+  icon: analytics
+  status: planned
+  summary: Belege und Buchungen, Verbindung zu Noten und Inventar, Budget je Kostenstelle und Export nach DATEV.
+  en:
+    title: Accounting
+    summary: Receipts and bookings, connection to sheet music and inventory, budget per cost center and export to DATEV.
