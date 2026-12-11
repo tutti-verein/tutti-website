@@ -1,22 +1,17 @@
 ---
 /**
- * English counterpart of src/pages/funktionen.astro: all functions with their details
- * (src/data/features.yaml, English block) and all screenshots.
+ * English counterpart of src/pages/funktionen.astro: what Tutti can do, by module, with the
+ * English texts of the data files (src/components/site/FeatureModules.astro).
  */
-import { Icon } from "@astrojs/starlight/components";
-
-import Screenshot from "../../components/site/Screenshot.astro";
+import FeatureModules from "../../components/site/FeatureModules.astro";
 import Site from "../../layouts/Site.astro";
-import { features, generatedFile, href, localized, screenshots } from "../../lib/site-data";
-
-const items = features.map((feature) => localized(feature, "en"));
-const shots = screenshots.map((shot) => localized(shot, "en")).filter((shot) => generatedFile(shot.light));
+import { href } from "../../lib/site-data";
 ---
 
 <Site
   title="Features"
   lang="en"
-  description="What Tutti can do: sheet music, setlists, My folder, import, inventory, QR codes, roles and groups."
+  description="What Tutti can do, by module: sheet music with setlists, inventory and the organization of projects and events. Member management, committee and accounting are planned."
   wide
 >
   <section class="section">
@@ -24,62 +19,11 @@ const shots = screenshots.map((shot) => localized(shot, "en")).filter((shot) => 
       <p class="eyebrow">Features</p>
       <h1>What Tutti can do</h1>
       <p>
-        Tutti is made of modules that each group switches on and off. Sheet music and setlists are the core, import and
-        inventory come in when you need them. Every feature in detail is described under{" "}
-        <a href={href("/en/docs/referenz/server/funktionen/")}>All features</a>.
+        Tutti is made of modules that each group switches on and off. Sheet music, inventory and organization are
+        released, member management, committee and accounting are planned. Every feature in detail is described in
+        the <a href={href("/en/docs/")}>documentation</a>, where each module has an area of its own.
       </p>
     </div>
-    <div class="cards">
-      {
-        items.map((feature) => (
-          <article class="card" id={feature.title.toLowerCase().replace(/[^a-z]+/g, "-")}>
-            <span class="card__icon">
-              <Icon name={feature.icon} size="1.4rem" />
-            </span>
-            <h2>{feature.title}</h2>
-            <p>{feature.summary}</p>
-            {feature.points.length > 0 && (
-              <ul>
-                {feature.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-            )}
-            {feature.docs && (
-              <a class="card__link" href={href(feature.docs)}>
-                More in the documentation
-              </a>
-            )}
-          </article>
-        ))
-      }
-    </div>
   </section>
-
-  {
-    shots.length > 0 && (
-      <section class="section section--tinted">
-        <div class="section__inner">
-          <div class="section__head">
-            <h2>Screenshots</h2>
-            <p>With the demo data from Tutti. The switch at the top changes between light and dark.</p>
-          </div>
-          <div class="gallery">
-            {shots
-              .filter((shot) => shot.device === "desktop")
-              .map((shot) => (
-                <Screenshot shot={shot} />
-              ))}
-          </div>
-          <div class="gallery gallery--phones" style="margin-top: 2rem">
-            {shots
-              .filter((shot) => shot.device === "phone")
-              .map((shot) => (
-                <Screenshot shot={shot} />
-              ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
+  <FeatureModules lang="en" />
 </Site>

@@ -1,25 +1,33 @@
 ---
 /**
- * English start page: same structure and components as src/pages/index.astro. Texts of the
+ * English start page: same structure and components as src/pages/index.astro (including the
+ * "What is Tutti?" text, the module overview and the frequent questions). Texts of the
  * project come from src/data/ (English blocks and siteText("en")), the rest is written here.
  */
 import { Icon } from "@astrojs/starlight/components";
 
 import icon from "../../assets/brand/tutti-icon.svg";
+import Faq from "../../components/site/Faq.astro";
 import Screenshot from "../../components/site/Screenshot.astro";
 import StoreButton from "../../components/site/StoreButton.astro";
 import Site from "../../layouts/Site.astro";
-import { apps, features, generatedFile, href, localized, screenshots, site, siteText } from "../../lib/site-data";
+import { apps, generatedFile, href, localized, modules, screenshots, site, siteText } from "../../lib/site-data";
 import { organization, softwareApplication } from "../../lib/structured-data";
 
 const text = siteText("en");
-const highlights = features.filter((feature) => feature.highlight).map((feature) => localized(feature, "en"));
+const overview = modules.map((module) => ({ ...localized(module, "en"), id: module.id }));
 // Only screenshots whose files exist after the sync; the hero takes the ones marked "hero"
 const shots = screenshots.map((shot) => localized(shot, "en")).filter((shot) => generatedFile(shot.light));
 const desktop = shots.find((shot) => shot.hero && shot.device === "desktop");
 const phone = shots.find((shot) => shot.hero && shot.device === "phone");
-const phones = shots.filter((shot) => shot.device === "phone").slice(0, 2);
-const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desktop").slice(0, 2);
+// One desktop screenshot per available module, preferably not the one of the hero; modules without files drop out
+const gallery = modules
+  .filter((module) => module.status === "available")
+  .map((module) => {
+    const own = shots.filter((shot) => shot.module === module.id && shot.device === "desktop");
+    return own.find((shot) => shot !== desktop) ?? own[0];
+  })
+  .filter((shot) => shot !== undefined);
 ---
 
 <Site lang="en" wide structuredData={[organization(Astro.site!), softwareApplication(Astro.site!, "en")]}>
@@ -69,21 +77,62 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
 
   <section class="section">
     <div class="section__head">
-      <p class="eyebrow">Features</p>
-      <h2>Everything the music librarian and the board need</h2>
-      <p>From the first scan of the score archive to the folder for the concert, from the uniform store to stocktaking.</p>
+      <p class="eyebrow">About Tutti</p>
+      <h2>What is Tutti?</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Tutti is a self-hosted club management for music associations. The software is open source under the AGPL and
+        free of charge: a club runs Tutti on its own server and pays only for that server. The data stays with the
+        club, the project has no access to it.
+      </p>
+      <p>
+        Tutti is made for music associations and their groups and consists of modules that each group switches on and
+        off. Sheet music manages score sets with PDF parts, puts together setlists with a print view, gives every
+        member all parts for their own instruments in a setlist under "My folder" and imports complete PDFs and scans.
+        Inventory knows instruments, uniforms and equipment with issuing and return by scan, and QR codes and labels
+        lead straight to the entry. Organization plans projects and events with tasks, a schedule, helpers and shifts.
+        Member management, committee and accounting are planned. Roles and groups decide who may see and change what.
+      </p>
+      <p>
+        Tutti is used as a web app in the browser on the club's own server. Apps for iPhone, iPad and Mac and for
+        Android, which keep sheet music and setlists available offline, are coming soon. Tutti runs wherever a club
+        operates a server or a small VPS with Docker. The interface is available in German and English.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Modules</p>
+      <h2>One management for the whole club</h2>
+      <p>
+        For the board, the music librarian, the inventory manager, the organizing team and the members: every group switches on the modules it needs.
+      </p>
     </div>
     <div class="cards cards--3">
       {
-        highlights.map((feature) => (
-          <article class="card">
-            <span class="card__icon">
-              <Icon name={feature.icon} size="1.4rem" />
-            </span>
-            <h3>{feature.title}</h3>
-            <p>{feature.summary}</p>
-          </article>
-        ))
+        overview.map((module) =>
+          module.status === "available" ? (
+            <a class="card" href={href(`/en/features/#${module.id}`)}>
+              <span class="card__icon">
+                <Icon name={module.icon} size="1.4rem" />
+              </span>
+              <h3>{module.title}</h3>
+              <p>{module.summary}</p>
+            </a>
+          ) : (
+            <article class="card card--planned">
+              <span class="card__icon">
+                <Icon name={module.icon} size="1.4rem" />
+              </span>
+              <h3>
+                {module.title} <span class="badge">Planned</span>
+              </h3>
+              <p>{module.summary}</p>
+            </article>
+          ),
+        )
       }
     </div>
     <div class="actions">
@@ -97,7 +146,7 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
         <div class="section__inner">
           <div class="section__head">
             <p class="eyebrow">A look inside</p>
-            <h2>Light, dark, phone and desktop</h2>
+            <h2>The modules in the browser</h2>
             <p>Tutti follows the color mode of your device. The screenshots show the demo data with invented clubs.</p>
           </div>
           <div class="gallery">
@@ -138,8 +187,8 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
   </section>
 
   <section class="section section--tinted">
-    <div class="section__inner split">
-      <div>
+    <div class="section__inner">
+      <div class="apps">
         <p class="eyebrow">Apps</p>
         <h2>Your sheet music in your pocket, even offline</h2>
         <p class="lead">
@@ -150,15 +199,6 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
           {apps.map((app) => <StoreButton app={localized(app, "en")} lang="en" />)}
         </div>
         <p><a href={href("/en/app/")}>More about the apps</a></p>
-      </div>
-      <div>
-        {phones.length > 0 && (
-          <div class="gallery gallery--phones">
-            {phones.map((shot) => (
-              <Screenshot shot={shot} caption={false} />
-            ))}
-          </div>
-        )}
       </div>
     </div>
   </section>
@@ -185,5 +225,14 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
       <a class="button button--secondary" href={site.repository}>Source code on GitHub</a>
       <a class="button button--secondary" href={href("/en/docs/referenz/server/api/")}>API documentation</a>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Support</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <Faq lang="en" />
+    <p><a href={href("/en/support/")}>More help and contact on the support page</a></p>
   </section>
 </Site>

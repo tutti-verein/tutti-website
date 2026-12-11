@@ -1,11 +1,15 @@
 # Screenshots of the web interface. The files come from the repository tutti (sources.yaml,
 # "files" of the source "server") and lie below public/generated/ after the sync. An entry whose
 # file is missing is left out, so the page also builds without the sources.
+# module: id of an entry in modules.yaml, or "allgemein": the section of /funktionen/ the screenshot belongs to.
+# Phone screenshots show the web interface in the mobile browser, not the native apps: say so in the title or
+# caption. The apps get no screenshots until they are released (apps.yaml has store links).
 # hero: shown large at the top of the start page (one desktop, one phone).
 # Only invented clubs (Stadtkapelle Beispielstadt, Brassband Musterhausen).
 
 - id: noten
   hero: true
+  module: noten
   title: Noten
   caption: Die Notenübersicht einer Gruppe mit Status der Besetzung.
   light: server/docs/screenshots/noten-desktop-hell.png
@@ -16,6 +20,7 @@
     caption: The score overview of a group with the instrumentation status.
 
 - id: setlist
+  module: noten
   title: Setlist
   caption: Eine Setlist mit Dauer, Notizen und Stimmen.
   light: server/docs/screenshots/setlist-desktop-hell.png
@@ -26,6 +31,7 @@
     caption: A setlist with duration, notes and parts.
 
 - id: verwaltung
+  module: allgemein
   title: Verwaltung
   caption: Mitglieder, Rollen und Einstellungen der Gruppe.
   light: server/docs/screenshots/verwaltung-desktop-hell.png
@@ -37,26 +43,29 @@
 
 - id: noten-handy
   hero: true
-  title: Auf dem Handy
-  caption: Die Navigation liegt unten, alles bleibt mit einer Hand erreichbar.
+  module: noten
+  title: Im Browser auf dem Handy
+  caption: Die Web-Oberfläche im Handy-Browser, die Navigation liegt unten und alles bleibt mit einer Hand erreichbar.
   light: server/docs/screenshots/noten-handy-hell.png
   dark: server/docs/screenshots/noten-handy-dunkel.png
   device: phone
   en:
-    title: On the phone
-    caption: Navigation sits at the bottom, everything stays within reach of one hand.
+    title: In the browser on the phone
+    caption: The web interface in the phone browser, navigation sits at the bottom and everything stays within reach of one hand.
 
 - id: setlist-handy
-  title: Setlist auf dem Handy
-  caption: Beim Auftritt die nächste Nummer im Blick.
+  module: noten
+  title: Setlist im Browser auf dem Handy
+  caption: Die Setlist im Handy-Browser, beim Auftritt die nächste Nummer im Blick.
   light: server/docs/screenshots/setlist-handy-hell.png
   dark: server/docs/screenshots/setlist-handy-dunkel.png
   device: phone
   en:
-    title: Setlist on the phone
-    caption: The next number in view during the performance.
+    title: Setlist in the browser on the phone
+    caption: The setlist in the phone browser, the next number in view during the performance.
 
 - id: druckansicht
+  module: noten
   title: Druckansicht
   caption: Die A4-Druckansicht einer Setlist im Design der Gruppe, immer auf einer Seite.
   light: server/docs/screenshots/druckansicht-desktop-hell.png
@@ -64,3 +73,102 @@
   en:
     title: Print view
     caption: The A4 print view of a setlist in the design of the group, always on one page.
+
+- id: organisation
+  module: organisation
+  title: Projekte
+  caption: Die Projektliste mit Veranstaltungen, Fortschritt der Aufgaben und nächstem Meilenstein.
+  light: server/docs/screenshots/organisation-desktop-hell.png
+  dark: server/docs/screenshots/organisation-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Projects
+    caption: The project list with events, task progress and the next milestone.
+
+- id: zeitplan
+  module: organisation
+  title: Zeitplan
+  caption: Der Zeitplan eines Projekts als Gantt-Diagramm mit Aufgaben, Meilensteinen und Abhängigkeiten.
+  light: server/docs/screenshots/zeitplan-desktop-hell.png
+  dark: server/docs/screenshots/zeitplan-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Schedule
+    caption: The schedule of a project as a Gantt chart with tasks, milestones and dependencies.
+
+- id: feedback
+  module: organisation
+  title: Feedback
+  caption: Rückmeldungen zu einer Veranstaltung, filterbar nach Kategorie, Verfasser und Status.
+  light: server/docs/screenshots/feedback-desktop-hell.png
+  dark: server/docs/screenshots/feedback-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Feedback
+    caption: Feedback on an event, filterable by category, author and status.
+
+- id: zeitplan-handy
+  module: organisation
+  title: Zeitplan im Browser auf dem Handy
+  caption: Der Zeitplan im Handy-Browser.
+  light: server/docs/screenshots/zeitplan-handy-hell.png
+  dark: server/docs/screenshots/zeitplan-handy-dunkel.png
+  device: phone
+  en:
+    title: Schedule in the browser on the phone
+    caption: The schedule in the phone browser.
+
+- id: feedback-handy
+  module: organisation
+  title: Feedback im Browser auf dem Handy
+  caption: Rückmeldungen während der Veranstaltung im Handy-Browser erfassen und ansehen.
+  light: server/docs/screenshots/feedback-handy-hell.png
+  dark: server/docs/screenshots/feedback-handy-dunkel.png
+  device: phone
+  en:
+    title: Feedback in the browser on the phone
+    caption: Capture and view feedback during the event in the phone browser.
+
+- id: inventar
+  module: inventar
+  title: Inventar-Übersicht
+  caption: Kennzahlen zu Gegenständen, Ausgaben, Prüfungen und Reparaturen, dazu Diagramme zu Ausgaben und fälligen Rückgaben.
+  light: server/docs/screenshots/inventar-desktop-hell.png
+  dark: server/docs/screenshots/inventar-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Inventory overview
+    caption: Figures on items, issues, inspections and repairs, plus charts on issues and returns that are due.
+
+- id: inventar-gegenstand
+  module: inventar
+  title: Instrument im Inventar
+  caption: Ein Instrument mit Ausgabe, Rücknahmebeleg und Vormerkung für ein Projekt.
+  light: server/docs/screenshots/inventar-gegenstand-desktop-hell.png
+  dark: server/docs/screenshots/inventar-gegenstand-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Instrument in the inventory
+    caption: An instrument with its issue history, return receipt and a reservation for a project.
+
+- id: ausgabe
+  module: inventar
+  title: Ausgegebene Bekleidung
+  caption: Ausgegebene Bekleidung mit Person und Rückgabedatum.
+  light: server/docs/screenshots/ausgabe-desktop-hell.png
+  dark: server/docs/screenshots/ausgabe-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Clothing on loan
+    caption: Clothing that is issued, with the person and the due date.
+
+- id: inventar-handy
+  module: inventar
+  title: Inventar im Browser auf dem Handy
+  caption: Die Kennzahlen des Inventars im Handy-Browser.
+  light: server/docs/screenshots/inventar-handy-hell.png
+  dark: server/docs/screenshots/inventar-handy-dunkel.png
+  device: phone
+  en:
+    title: Inventory in the browser on the phone
+    caption: The inventory figures in the phone browser.

@@ -1,0 +1,139 @@
+---
+/**
+ * The body of /funktionen/ and /en/features/: one section per available module (id = module id)
+ * with its function cards and its screenshots, then the functions that belong to no module
+ * ("Für alle Module"), then the planned modules. Texts come from modules.yaml, features.yaml and
+ * screenshots.yaml; screenshots whose files are missing (sync without sources) drop out.
+ *
+ * @prop lang Language of the page.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+import { features, GENERAL_MODULE, generatedFile, href, localized, modules, screenshots, type Lang } from "../../lib/site-data";
+import Screenshot from "./Screenshot.astro";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "de" } = Astro.props;
+const en = lang === "en";
+const text = en
+  ? {
+      docs: "Guides for this module",
+      detail: "More in the documentation",
+      general: "Across all modules",
+      generalSummary: "These functions belong to no single module and are available in every group.",
+      planned: "Planned",
+      plannedSummary: "These modules are planned. There are no dates yet.",
+      badge: "Planned",
+    }
+  : {
+      docs: "Anleitungen zum Modul",
+      detail: "Mehr dazu in der Dokumentation",
+      general: "Für alle Module",
+      generalSummary: "Diese Funktionen gehören zu keinem einzelnen Modul und stehen in jeder Gruppe bereit.",
+      planned: "In Planung",
+      plannedSummary: "Diese Module sind geplant. Einen Termin gibt es noch nicht.",
+      badge: "In Planung",
+    };
+
+const items = features.map((feature) => localized(feature, lang));
+const shots = screenshots.map((shot) => localized(shot, lang)).filter((shot) => generatedFile(shot.light));
+const all = modules.map((module) => localized(module, lang));
+
+/** One block of the page: its heading, optional guide link, function cards and screenshots. */
+const sections = [
+  ...all
+    .filter((module) => module.status === "available")
+    .map((module) => ({ id: module.id, title: module.title, summary: module.summary, docs: module.docs })),
+  { id: GENERAL_MODULE, title: text.general, summary: text.generalSummary, docs: undefined },
+].map((section) => ({
+  ...section,
+  items: items.filter((feature) => feature.module === section.id),
+  desktop: shots.filter((shot) => shot.module === section.id && shot.device === "desktop"),
+  phone: shots.filter((shot) => shot.module === section.id && shot.device === "phone"),
+}));
+const planned = all.filter((module) => module.status === "planned");
+---
+
+{
+  sections.map((section, index) => (
+    <section class:list={["section", { "section--tinted": index % 2 === 1 }]} id={section.id}>
+      <div class:list={{ section__inner: index % 2 === 1 }}>
+        <div class="section__head">
+          <h2>{section.title}</h2>
+          <p>{section.summary}</p>
+          {section.docs && (
+            <p>
+              <a href={href(section.docs)}>{text.docs}</a>
+            </p>
+          )}
+        </div>
+        <div class="cards">
+          {section.items.map((feature) => (
+            <article class="card" id={`funktion-${feature.id}`}>
+              <span class="card__icon">
+                <Icon name={feature.icon} size="1.4rem" />
+              </span>
+              <h3>{feature.title}</h3>
+              <p>{feature.summary}</p>
+              {feature.points.length > 0 && (
+                <ul>
+                  {feature.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {feature.docs && (
+                <a class="card__link" href={href(feature.docs)}>
+                  {text.detail}
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+        {section.desktop.length > 0 && (
+          <div class="gallery module__shots">
+            {section.desktop.map((shot) => (
+              <Screenshot shot={shot} />
+            ))}
+          </div>
+        )}
+        {section.phone.length > 0 && (
+          <div class="gallery gallery--phones module__shots">
+            {section.phone.map((shot) => (
+              <Screenshot shot={shot} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  ))
+}
+
+{
+  planned.length > 0 && (
+    <section class:list={["section", { "section--tinted": sections.length % 2 === 1 }]} id={en ? "planned" : "geplant"}>
+      <div class:list={{ section__inner: sections.length % 2 === 1 }}>
+        <div class="section__head">
+          <h2>{text.planned}</h2>
+          <p>{text.plannedSummary}</p>
+        </div>
+        <div class="cards cards--3">
+          {planned.map((module) => (
+            <article class="card card--planned" id={module.id}>
+              <span class="card__icon">
+                <Icon name={module.icon} size="1.4rem" />
+              </span>
+              <h3>
+                {module.title} <span class="badge">{text.badge}</span>
+              </h3>
+              <p>{module.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

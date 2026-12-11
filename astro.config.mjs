@@ -4,7 +4,9 @@
  * Two parts share one build: the project pages in src/pages/ (start page, apps, legal pages) with
  * their own layout, and the documentation below /docs/ with Starlight. The sidebar of the
  * documentation lists the hand-written guides by folder and the reference pages copied from
- * the repositories in the order of sources.yaml (scripts/sync-sources.mjs).
+ * the repositories in the order of sources.yaml (scripts/sync-sources.mjs). Every module with status
+ * "available" in src/data/modules.yaml has a group of its own with its guides and the reference page
+ * that sources.yaml assigns to it.
  *
  * For language models every page also exists as Markdown, listed in /llms.txt and joined in
  * /llms-full.txt (src/integrations/llms.mjs, after the build). Starlight's sitemap covers both
@@ -23,8 +25,59 @@ import llms from "./src/integrations/llms.mjs";
 import baseLinks from "./src/plugins/base-links.mjs";
 
 /**
+ * Reads the pages of sources.yaml as sidebar links.
+ *
+ * @returns {{page: object, source: object, link: object}[]} Every page with its source and link.
+ */
+function referencePages() {
+  const { sources = [] } = parse(readFileSync(new URL("./sources.yaml", import.meta.url), "utf8"));
+  return sources.flatMap((source) =>
+    (source.pages ?? []).map((page) => ({
+      page,
+      source,
+      link: {
+        label: page.title,
+        translations: { en: page.title_en ?? page.title },
+        slug: `docs/referenz/${source.key}/${page.to}`,
+      },
+    })),
+  );
+}
+
+/**
+ * Builds the sidebar group of one module: its hand-written guides (folder docs/<module>/) followed
+ * by the reference pages that sources.yaml places in the module ("area").
+ *
+ * @param {{id: string, title: string, en?: {title?: string}}} module Entry of src/data/modules.yaml.
+ * @returns {object} Sidebar group for Starlight.
+ */
+function moduleSidebar(module) {
+  const reference = referencePages()
+    .filter(({ page }) => page.area === module.id)
+    .map(({ link }) => link);
+  return {
+    label: module.title,
+    translations: { en: module.en?.title ?? module.title },
+    collapsed: true,
+    items: [{ autogenerate: { directory: `docs/${module.id}` } }, ...reference],
+  };
+}
+
+/**
+ * Builds the sidebar groups of all released modules from src/data/modules.yaml (status "available"),
+ * in the order of that file. Planned modules have no documentation area yet and get no group.
+ *
+ * @returns {object[]} One sidebar group per available module.
+ */
+function moduleSidebars() {
+  const modules = parse(readFileSync(new URL("./src/data/modules.yaml", import.meta.url), "utf8"));
+  return modules.filter((module) => module.status === "available").map(moduleSidebar);
+}
+
+/**
  * Builds the sidebar group "Referenz" from sources.yaml: one group per source, pages with a
- * "group" in a subgroup of their own. It reads the config, not the copied files, so the sidebar
+ * "group" in a subgroup of their own. Pages with an "area" are left out, they belong to the group
+ * of their module (moduleSidebar). It reads the config, not the copied files, so the sidebar
  * looks the same when a source was unreachable.
  *
  * Labels come in two languages: "title"/"group"/"label" in German, "title_en"/"group_en"/"label_en" in
@@ -38,6 +91,7 @@ function referenceSidebar() {
     const items = [];
     const groups = new Map();
     for (const page of source.pages ?? []) {
+      if (page.area) continue;
       const link = {
         label: page.title,
         translations: { en: page.title_en ?? page.title },
@@ -94,6 +148,7 @@ export default defineConfig({
           translations: { en: "Getting started" },
           items: [{ autogenerate: { directory: "docs/erste-schritte" } }],
         },
+        ...moduleSidebars(),
         { label: "Im Verein", translations: { en: "In the club" }, items: [{ autogenerate: { directory: "docs/verein" } }] },
         { label: "Apps", translations: { en: "Apps" }, items: [{ autogenerate: { directory: "docs/apps" } }] },
         { label: "Betrieb", translations: { en: "Operation" }, items: [{ autogenerate: { directory: "docs/betrieb" } }] },

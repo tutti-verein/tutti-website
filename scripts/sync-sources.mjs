@@ -84,7 +84,7 @@ export function parseOptions(argv, env = process.env) {
  *
  * @param {string} root Root of the website repository.
  * @returns {Promise<object[]>} The sources.
- * @throws {Error} When an entry lacks a field or a key or address appears twice.
+ * @throws {Error} When an entry lacks a field, a key or address appears twice or "area" is no module id.
  */
 export async function loadSources(root) {
   const config = parse(await readFile(path.join(root, "sources.yaml"), "utf8"));
@@ -103,6 +103,10 @@ export async function loadSources(root) {
       for (const field of ["to", "title", "from"]) {
         if (!page[field]) throw new Error(`sources.yaml: a page of "${source.key}" lacks "${field}"`);
       }
+      if (page.area !== undefined && !(typeof page.area === "string" && /^[a-z0-9-]+$/.test(page.area))) {
+        throw new Error(`sources.yaml: "area" of "${source.key}/${page.to}" is no module id`);
+      }
+      if (page.area !== undefined && page.group) throw new Error(`sources.yaml: "${source.key}/${page.to}" has "area" and "group"`);
       for (const field of ["title_en", "en_from", "group_en"]) {
         if (page[field] !== undefined && typeof page[field] !== "string") throw new Error(`sources.yaml: "${field}" of "${source.key}/${page.to}" is no text`);
       }
@@ -567,6 +571,7 @@ export async function sync(options, output = console) {
         title: page.title,
         title_en: page.title_en ?? page.title,
         group: page.group ?? null,
+        area: page.area ?? null,
         route: pageRoute(source, page),
         route_en: pageRoute(source, page, "en"),
       })),

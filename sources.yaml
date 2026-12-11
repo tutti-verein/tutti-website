@@ -16,7 +16,9 @@
 #             file gives a placeholder page and a warning, never a failed sync. Output: src/content/docs/en/...
 #   pages     to: address below the source, title: name in the sidebar (stays the same when the
 #             source is unreachable), from: file in the repository, sections: only these "## "
-#             headings of the file (one page may combine several), group: subgroup in the sidebar
+#             headings of the file (one page may combine several), group: subgroup in the sidebar,
+#             area: id of a module (noten, inventar, organisation): the page appears in the sidebar group
+#             of that module's documentation area instead of the group of the source
 #   files     extra files to copy (screenshots for the start page, downloads); images that a
 #             page shows are copied without an entry here
 #   English names: label_en (source), title_en and group_en (page) for the sidebar and the page title
@@ -62,10 +64,36 @@ sources:
         title: Rollen und Rechte
         title_en: Roles and permissions
         from: docs/rollen-und-rechte.md
-      - to: funktionen
-        title: Alle Funktionen
-        title_en: All features
+      # docs/funktionen.md is split by module: the pages with "area" go into the documentation area of that
+      # module (sidebar group of the module), the last one stays in the reference. The "## " headings must exist
+      # in docs/funktionen.md (and docs/en/funktionen.md), see the notes at the top of this file.
+      - to: funktionen-noten
+        area: noten
+        title: Noten im Detail
+        title_en: Sheet music in detail
         from: docs/funktionen.md
+        sections: [Noten und Setlists, Import]
+        sections_en: [Sheet music and setlists, Import]
+      - to: funktionen-inventar
+        area: inventar
+        title: Inventar im Detail
+        title_en: Inventory in detail
+        from: docs/funktionen.md
+        sections: [Inventar]
+        sections_en: [Inventory]
+      - to: funktionen-organisation
+        area: organisation
+        title: Organisation im Detail
+        title_en: Organization in detail
+        from: docs/funktionen.md
+        sections: [Organisation]
+        sections_en: [Organization]
+      - to: funktionen
+        title: Gruppen, Konten und Betrieb
+        title_en: Groups, accounts and operation
+        from: docs/funktionen.md
+        sections: ["Gruppen, Konten und Betrieb"]
+        sections_en: ["Groups, accounts and operation"]
       - to: profilbilder
         title: Profilbilder und Bild-Fallback
         title_en: Profile pictures and image fallback
@@ -121,6 +149,24 @@ sources:
       - docs/screenshots/setlist-handy-hell.png
       - docs/screenshots/setlist-handy-dunkel.png
       - docs/screenshots/druckansicht-desktop-hell.png
+      - docs/screenshots/organisation-desktop-hell.png
+      - docs/screenshots/organisation-desktop-dunkel.png
+      - docs/screenshots/zeitplan-desktop-hell.png
+      - docs/screenshots/zeitplan-desktop-dunkel.png
+      - docs/screenshots/zeitplan-handy-hell.png
+      - docs/screenshots/zeitplan-handy-dunkel.png
+      - docs/screenshots/feedback-desktop-hell.png
+      - docs/screenshots/feedback-desktop-dunkel.png
+      - docs/screenshots/feedback-handy-hell.png
+      - docs/screenshots/feedback-handy-dunkel.png
+      - docs/screenshots/ausgabe-desktop-dunkel.png
+      - docs/screenshots/ausgabe-desktop-hell.png
+      - docs/screenshots/inventar-gegenstand-desktop-dunkel.png
+      - docs/screenshots/inventar-gegenstand-desktop-hell.png
+      - docs/screenshots/inventar-handy-dunkel.png
+      - docs/screenshots/inventar-handy-hell.png
+      - docs/screenshots/inventar-desktop-dunkel.png
+      - docs/screenshots/inventar-desktop-hell.png
 
   # The apps follow once their repositories are public on GitHub, for example:
   # - key: ios

@@ -51,20 +51,57 @@ export function inlineHtml(line) {
     .join("");
 }
 
+/** Icons of the categories in the release notes, by heading text without icon (case-insensitive). */
+const CATEGORY_ICONS = new Map([
+  ["breaking changes", "🚨"],
+  ["security", "🔒"],
+  ["features", "🚀"],
+  ["enhancements", "🌟"],
+  ["bug fixes", "🐛"],
+  ["documentation", "📚"],
+  ["tests", "🧪"],
+  ["other", "🔧"],
+]);
+
+/** Pictographs, variation selectors, joiners and spaces at the start of a heading. */
+const LEADING_EMOJI = /^[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D\s]+/u;
+
 /**
- * Splits release notes into paragraphs, list items and block quotes.
+ * Finds the icon of a heading and removes any emoji the release notes already put in front of it,
+ * so old notes (no emoji) and new ones (emoji written by the release workflow) look the same.
  *
- * Headings lose their "#" and become paragraphs, consecutive list items one list, consecutive
- * quoted lines one quote. Empty lines only separate blocks.
+ * @param {string} heading Heading text without "#".
+ * @returns {{icon: string | undefined, text: string}} Icon of a known category, and the text
+ *   without leading emoji; for an unknown heading no icon and the text unchanged.
+ */
+export function categoryIcon(heading) {
+  const text = heading.replace(LEADING_EMOJI, "").trim();
+  const icon = CATEGORY_ICONS.get(text.toLowerCase());
+  return icon ? { icon, text } : { icon: undefined, text: heading };
+}
+
+/**
+ * Splits release notes into headings, paragraphs, list items and block quotes.
+ *
+ * Headings lose their "#" and become "h" blocks, with the icon of their category if they name
+ * one (see categoryIcon). Consecutive list items become one list, consecutive quoted lines one
+ * quote. Empty lines only separate blocks.
  *
  * @param {string} body Release notes as written on GitHub.
- * @returns {{type: "p" | "ul" | "quote", items: string[]}[]} Blocks whose items are HTML.
+ * @returns {{type: "h" | "p" | "ul" | "quote", items: string[], icon?: string}[]} Blocks whose
+ *   items are HTML; only "h" blocks of a known category have an icon.
  */
 export function releaseBlocks(body) {
   const result = [];
   for (const raw of String(body ?? "").split("\n")) {
-    const line = raw.trim().replace(/^#+\s*/, "");
+    const trimmed = raw.trim();
+    const line = trimmed.replace(/^#+\s*/, "");
     if (!line) continue;
+    if (/^#+\s/.test(trimmed)) {
+      const { icon, text } = categoryIcon(line);
+      result.push({ type: "h", items: [inlineHtml(text)], ...(icon ? { icon } : {}) });
+      continue;
+    }
     const item = /^[*-]\s+(.*)$/.exec(line);
     const quote = /^>\s?(.*)$/.exec(line);
     const type = item ? "ul" : quote ? "quote" : "p";

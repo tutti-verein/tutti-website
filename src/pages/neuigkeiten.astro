@@ -36,7 +36,16 @@ const shown = releases.filter((release) => !release.prerelease).slice(0, 30);
             <a href={release.url}>Release auf GitHub</a>
           </p>
           {releaseBlocks(release.body).map((block) =>
-            block.type === "ul" ? (
+            block.type === "h" ? (
+              <h3 class="release-heading">
+                {block.icon && (
+                  <span class="release-icon" aria-hidden="true">
+                    {block.icon}
+                  </span>
+                )}
+                <Fragment set:html={block.items[0]} />
+              </h3>
+            ) : block.type === "ul" ? (
               <ul>
                 {block.items.map((item) => (
                   <li set:html={item} />

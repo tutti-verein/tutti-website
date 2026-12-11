@@ -1,11 +1,12 @@
-# Functions of Tutti on the start page and on /funktionen/, in this order.
-# icon: name of a Starlight icon (see CLAUDE.md), docs: guide or reference page for the details,
-# highlight: also shown on the start page.
+# Functions of Tutti on /funktionen/, grouped by module and kept in this order inside each group.
+# module: id of an entry in modules.yaml, or "allgemein" for functions that belong to no single module.
+# icon: name of a Starlight icon (see CLAUDE.md), docs: guide or reference page for the details.
+# Planned modules get no entries here, their text lives in modules.yaml.
 
 - id: noten
   title: Noten
   icon: open-book
-  highlight: true
+  module: noten
   summary: Notensätze mit PDF-Stimmen, Besetzung und Metadaten. Mitglieder sehen zuerst die Stimmen ihres Instruments.
   points:
     - Stückekatalog je Verein mit Suche, die Tippfehler verzeiht
@@ -25,7 +26,7 @@
 - id: setlists
   title: Setlists
   icon: list-format
-  highlight: true
+  module: noten
   summary: Setlists per Drag-and-Drop, mit Dauer, A4-Druckansicht und öffentlichem Link.
   points:
     - Druckansicht für Musiker, Organisation und GEMA, immer auf einer Seite
@@ -44,7 +45,7 @@
 - id: mappe
   title: Meine Mappe
   icon: document
-  highlight: true
+  module: noten
   summary: Alle Stimmen der eigenen Instrumente einer Setlist als ein PDF mit Lesezeichen oder als ZIP.
   points:
     - Fehlende Stimmen werden aufgelistet
@@ -59,7 +60,7 @@
 - id: import
   title: Import
   icon: rocket
-  highlight: true
+  module: noten
   summary: Gesamt-PDFs und Scans hochladen, Tutti erkennt die Stimmen und schlägt Titel, Komponist und Arrangeur vor.
   points:
     - Textebene oder Texterkennung, auch für gedrehte Scans
@@ -76,7 +77,7 @@
 - id: inventar
   title: Inventar
   icon: puzzle
-  highlight: true
+  module: inventar
   summary: Instrumente, Uniformen und Technik mit Ausgabe, Wartung, Inventur und Größen.
   points:
     - Ausgabe und Rückgabe per Scan, auch mehrere Teile auf einmal
@@ -95,6 +96,7 @@
 - id: qr
   title: QR-Codes und Etiketten
   icon: magnifier
+  module: allgemein
   summary: Dauerhafte Kurzlinks für Notensätze und Gegenstände, Etiketten für A4-Bögen und Etikettendrucker.
   points:
     - Ein Scan führt nach der Anmeldung direkt zum Eintrag
@@ -109,7 +111,7 @@
 - id: rollen
   title: Rollen und Gruppen
   icon: setting
-  highlight: true
+  module: allgemein
   summary: Mehrere Gruppen eines Vereins in einer Installation, Rollen wie Vorstand, Notenwart und Inventarwart.
   points:
     - Eigene Rollen aus einzelnen Berechtigungen
@@ -127,6 +129,7 @@
 - id: selbst-hosten
   title: Selbst gehostet
   icon: server
+  module: allgemein
   summary: Läuft auf dem eigenen Server mit Docker. Die Daten bleiben beim Verein.
   points:
     - Open Source unter der AGPL
@@ -140,3 +143,84 @@
       - Open source under the AGPL
       - No advertising cookies, no tracking
       - For amd64 and arm64
+
+- id: projekte
+  title: Projekte und Veranstaltungen
+  icon: bars
+  module: organisation
+  summary: Konzerte, Feste, Jubiläen und Ausflüge als Projekte mit Veranstaltungstagen, Aufgaben und Zeitplan.
+  points:
+    - Arbeitspakete und Aufgaben mit Zuständigen und Fristen, dazu „Meine Aufgaben“
+    - Meilensteine und Abhängigkeiten, Zeitplan als Gantt-Diagramm
+    - Checklisten, Notizen, Dokumente und Kontakte am Projekt
+    - Vorlagen für wiederkehrende Veranstaltungen
+  en:
+    title: Projects and events
+    summary: Concerts, festivals, anniversaries and trips as projects with event days, tasks and a schedule.
+    points:
+      - Work packages and tasks with assignees and deadlines, plus "My tasks"
+      - Milestones and dependencies, schedule as a Gantt chart
+      - Checklists, notes, documents and contacts on the project
+      - Templates for recurring events
+
+- id: helfer
+  title: Helfer und Schichten
+  icon: heart
+  module: organisation
+  summary: Helferkartei, Schichtplan je Tag und Bereich und Zettel für alle, die mitanpacken.
+  points:
+    - Schichtplan je Tag und Bereich mit PDF
+    - Infozettel im Format A5 für jede eingeteilte Person
+    - Mitbringliste (z. B. Kuchen, Salat) mit Zetteln
+    - Material aus dem Inventar und Setlists am Projekt
+  en:
+    title: Helpers and shifts
+    summary: Helper register, shift plan per day and area, and slips for everyone who pitches in.
+    points:
+      - Shift plan per day and area with a PDF
+      - Info slips in A5 format for every person on the plan
+      - Bring list (e.g. cakes, salads) with slips
+      - Inventory items and setlists attached to the project
+
+- id: feedback
+  title: Feedback
+  icon: pencil
+  module: organisation
+  summary: Rückmeldungen während einer Veranstaltung sammeln und danach auswerten.
+  en:
+    title: Feedback
+    summary: Collect feedback during an event and evaluate it afterwards.
+
+- id: kalender
+  title: Kalender-Abo
+  icon: clock
+  module: allgemein
+  summary: Eigene Aufgaben, Schichten und Veranstaltungstage per geheimem Link im Kalender abonnieren.
+  points:
+    - Funktioniert mit Apple, Google und Outlook Kalender
+  en:
+    title: Calendar subscription
+    summary: Subscribe to your own tasks, shifts and event days in your calendar through a secret link.
+    points:
+      - Works with Apple, Google and Outlook calendar
+
+- id: uebersicht
+  title: Übersicht und Export
+  icon: setting
+  module: allgemein
+  summary: Eine Übersicht je Gruppe, abschaltbare Module und offene Schnittstellen für Export und KI-Assistenten.
+  points:
+    - Übersicht der Gruppe mit Kacheln je Bereich, je Person anpassbar
+    - Module je Gruppe ein- und ausschaltbar
+    - Export und Import des ganzen Kontos als ZIP
+    - Offene JSON-API
+    - Optionaler MCP-Server für KI-Assistenten, jedes Mitglied handelt mit seinen eigenen Rechten
+  en:
+    title: Overview and export
+    summary: One overview per group, modules you can switch off, and open interfaces for export and AI assistants.
+    points:
+      - Overview of the group with a tile per area, customizable per person
+      - Modules can be switched on and off per group
+      - Export and import of the whole account as a ZIP
+      - Open JSON API
+      - Optional MCP server for AI assistants, every member acts with their own permissions

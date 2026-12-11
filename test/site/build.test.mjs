@@ -2,7 +2,8 @@
  * Tests the built site in dist/ (run after "npm run build"): the pages that app stores and the
  * law need exist at their fixed addresses, every internal link and image leads to a file of the
  * build, no page loads anything from another server, and the site is readable for search engines
- * and language models (descriptions, headings, robots.txt, llms.txt, Markdown copies, JSON-LD).
+ * and language models (descriptions, headings, robots.txt, llms.txt, Markdown copies, JSON-LD,
+ * contact address in the footer, explanatory text and FAQ on the start pages).
  * BASE_PATH must be the same as for the build; scripts/verify.sh builds below a base path so that
  * a link without it shows up here.
  */
@@ -289,6 +290,10 @@ test("structured data describes the project and the questions", async () => {
   const app = start.find((entry) => entry["@type"] === "SoftwareApplication");
   assert.equal(app.author["@id"], start.find((entry) => entry["@type"] === "Organization")["@id"]);
   assert.equal(app.offers.price, "0");
+  const org = start.find((entry) => entry["@type"] === "Organization");
+  assert.equal(org.contactPoint.email, org.email);
+  assert.equal(org.contactPoint.contactType, "customer support");
+  assert.deepEqual(org.contactPoint.availableLanguage, ["German", "English"]);
   const faq = parse(await readFile(fileURLToPath(new URL("../../src/data/faq.yaml", import.meta.url)), "utf8"));
   for (const [page, lang] of [["support/index.html", "de"], ["en/support/index.html", "en"]]) {
     const [entry] = await jsonLd(page);
@@ -345,4 +350,92 @@ test("the footer of a page links only pages of its own language", async () => {
     (await readFile(path.join(DIST, page), "utf8")).match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
   assert.doesNotMatch(await footerOf("index.html"), /href="[^"]*\/en\//, "German footer links an English page");
   assert.match(await footerOf("en/index.html"), /href="[^"]*\/en\/privacy\/app\/"/, "English footer lost the app privacy page");
+});
+
+test("footer shows the contact address as a mailto link and the start pages explain Tutti", async () => {
+  const site = parse(await readFile(fileURLToPath(new URL("../../src/data/site.yaml", import.meta.url)), "utf8"));
+  const faq = parse(await readFile(fileURLToPath(new URL("../../src/data/faq.yaml", import.meta.url)), "utf8"));
+  const mail = `href="mailto:${site.contact.support}"`;
+  for (const [page, lang, heading, faqHeading] of [
+    ["index.html", "de", "Was ist Tutti?", "Häufige Fragen"],
+    ["en/index.html", "en", "What is Tutti?", "Frequently asked questions"],
+  ]) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    const footer = html.slice(html.indexOf('<footer class="site-footer"'));
+    assert.ok(footer.includes(mail), `${page}: footer without mailto link`);
+    assert.ok(html.includes(`>${heading}</h2>`), `${page}: heading "${heading}"`);
+    assert.ok(html.includes(`>${faqHeading}</h2>`), `${page}: heading "${faqHeading}"`);
+    const [first] = faq.filter((item) => (item.lang ?? "de") === lang);
+    assert.ok(html.includes(first.question), `${page}: FAQ question`);
+  }
+  const support = await readFile(path.join(DIST, "support/index.html"), "utf8");
+  assert.ok(support.includes(mail), "support page: footer mailto link");
+});
+
+/**
+ * Reads a page of the build for the module tests.
+ *
+ * @param {string} page Page below dist/, e.g. "funktionen/index.html".
+ * @returns {Promise<string>} The HTML.
+ */
+const built = (page) => readFile(path.join(DIST, page), "utf8");
+
+/**
+ * Cuts the part of a page between the opening tag of a section and its end.
+ *
+ * @param {string} html Page.
+ * @param {string} id Id of the section.
+ * @returns {string | null} The section's HTML, null when it does not exist.
+ */
+function section(html, id) {
+  const match = new RegExp(`<section[^>]*\\sid="${id}"[^>]*>`).exec(html);
+  if (!match) return null;
+  return html.slice(match.index, html.indexOf("</section>", match.index));
+}
+
+test("start pages show all six modules, planned ones with a badge, available ones linking to the features", async () => {
+  const modules = parse(await readFile(fileURLToPath(new URL("../../src/data/modules.yaml", import.meta.url)), "utf8"));
+  assert.equal(modules.length, 6);
+  for (const [page, lang, features, badge] of [
+    ["index.html", "de", "funktionen/", "In Planung"],
+    ["en/index.html", "en", "en/features/", "Planned"],
+  ]) {
+    const html = await built(page);
+    for (const module of modules) {
+      const title = lang === "en" ? module.en.title : module.title;
+      assert.ok(html.includes(`>${title}</h3>`) || html.includes(`${title} <span class="badge">`), `${page}: module "${title}"`);
+      if (module.status === "available") {
+        assert.ok(html.includes(`href="${BASE}${features}#${module.id}"`), `${page}: link to #${module.id}`);
+      }
+    }
+    assert.equal((html.match(new RegExp(`<span class="badge">${badge}</span>`, "g")) ?? []).length, modules.filter((m) => m.status === "planned").length, `${page}: badges`);
+    // The apps are not released: their section on the start page shows no screenshots
+    const appsStart = html.indexOf('<div class="apps">');
+    assert.notEqual(appsStart, -1, `${page}: apps section`);
+    const apps = html.slice(appsStart);
+    assert.ok(!apps.slice(0, apps.indexOf("</section>")).includes("<img"), `${page}: screenshot in the apps section`);
+  }
+});
+
+test("the features pages have a section per available module, the general functions and the planned modules", async () => {
+  const modules = parse(await readFile(fileURLToPath(new URL("../../src/data/modules.yaml", import.meta.url)), "utf8"));
+  for (const [page, planned, general] of [
+    ["funktionen/index.html", "geplant", "Für alle Module"],
+    ["en/features/index.html", "planned", "Across all modules"],
+  ]) {
+    const html = await built(page);
+    for (const module of modules.filter((entry) => entry.status === "available")) {
+      assert.ok(section(html, module.id), `${page}: section #${module.id}`);
+    }
+    assert.ok(section(html, "allgemein")?.includes(`>${general}</h2>`), `${page}: general section`);
+    assert.ok(section(html, planned), `${page}: planned section`);
+    // The guides link of every available module leads to its documentation area
+    const prefix = page.startsWith("en/") ? "en/" : "";
+    for (const module of modules.filter((entry) => entry.status === "available")) {
+      assert.ok(section(html, module.id)?.includes(`href="${BASE}${prefix}docs/${module.id}/"`), `${page}: guides link of #${module.id}`);
+    }
+    for (const module of modules.filter((entry) => entry.status === "planned")) {
+      assert.ok(section(html, planned)?.includes(`id="${module.id}"`), `${page}: planned module ${module.id}`);
+    }
+  }
 });

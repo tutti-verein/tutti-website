@@ -6,11 +6,14 @@ tableOfContents: false
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-Everything you need for Tutti is here: how a club gets started, how members, music librarians, and the board
-work with it, how the apps are connected, and how to run Tutti.
+Everything you need for Tutti is here: how a club gets started, how members, music librarians, inventory managers
+and the board work with it, what the modules Sheet music, Inventory and Organization do, how the apps are connected, and how to run Tutti.
 
 <CardGrid>
   <LinkCard title="Getting started" description="What Tutti is and which terms appear everywhere." href="erste-schritte/was-ist-tutti/" />
+  <LinkCard title="Sheet music" description="Score sets, setlists, My folder and import." href="noten/" />
+  <LinkCard title="Inventory" description="Instruments, uniforms and equipment with issuing, maintenance and stocktaking." href="inventar/" />
+  <LinkCard title="Organization" description="Projects and events with tasks, schedule, helpers and shifts." href="organisation/" />
   <LinkCard title="In the club" description="Add members, assign roles, work with sheet music and inventory." href="verein/" />
   <LinkCard title="Apps" description="Connect the apps for iPhone, iPad, Mac, and Android to the server." href="apps/" />
   <LinkCard title="Operations" description="Install, update, and back up Tutti on your own server." href="betrieb/" />
@@ -20,7 +23,7 @@ work with it, how the apps are connected, and how to run Tutti.
 
 The documentation has two kinds of pages:
 
-- **Guides** (Getting started, In the club, Apps, Operations) explain tasks step by step. They are written for
+- **Guides** (Getting started, the areas of the modules, In the club, Apps, Operations) explain tasks step by step. They are written for
   this website.
 - **Reference** shows configuration, sign-in, roles, and the API as they appear in the Tutti repository. These
   pages are pulled from the latest release every time the website is built, so they always match the current

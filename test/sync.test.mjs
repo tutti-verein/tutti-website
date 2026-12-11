@@ -257,10 +257,20 @@ test("sources.yaml is checked", async () => {
     [SOURCES.replace("sections_en: [Installation]", "sections_en: Installation"), /"sections_en" of "beispiel\/installation" is no list of texts/],
     [SOURCES.replace("sections_en: [Installation]", "sections_en: [1]"), /"sections_en" .* is no list of texts/],
     [SOURCES.replace("    label: Beispiel\n", "    label: Beispiel\n    label_en: [Example]\n"), /"label_en" of "beispiel" is no text/],
+    [SOURCES.replace("        sections: [Installation]\n", "        sections: [Installation]\n        area: Not A Module\n"), /"area" of "beispiel\/installation" is no module id/],
+    [SOURCES.replace("        group: Weiteres\n", "        group: Weiteres\n        area: noten\n"), /has "area" and "group"/],
   ];
   for (const [content, error] of cases) {
     await assert.rejects(loadSources(await siteRoot(content)), error);
   }
+});
+
+test("the state lists the area of a page", async () => {
+  const root = await siteRoot(SOURCES.replace("        sections: [Installation]\n", "        sections: [Installation]\n        area: noten\n"));
+  const options = { ...parseOptions([], {}), root, local: new Map([["beispiel", FIXTURE]]) };
+  await sync(options, quiet);
+  const state = JSON.parse(await readFile(path.join(root, "src/data/generated/sources.json"), "utf8"));
+  assert.deepEqual(state[0].pages.map((page) => page.area), ["noten", null, null]);
 });
 
 test("options come from the command line and the environment", () => {
