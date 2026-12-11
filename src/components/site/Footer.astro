@@ -1,7 +1,8 @@
 ---
 /**
- * Footer of the project pages: link groups from src/data/site.yaml, license and the note that
- * the website sets no cookies and loads nothing from other servers.
+ * Footer of the project pages: link groups from src/data/site.yaml, license, the contact address
+ * as a plain mailto link (the postal address stays in the legal notice) and the note that the
+ * website sets no cookies and loads nothing from other servers.
  *
  * @prop lang Language of the page.
  */
@@ -14,6 +15,7 @@ interface Props {
 
 const { lang = "de" } = Astro.props;
 const groups = siteText(lang).footer;
+const legalHref = href(linkFor(lang === "en" ? "/en/legal-notice/" : "/impressum/", lang));
 ---
 
 <footer class="site-footer">
@@ -26,6 +28,12 @@ const groups = siteText(lang).footer;
             ? "Self-hosted club management for music associations. Open source under the AGPL."
             : "Selbst gehostete Vereinsverwaltung für Musikvereine. Open Source unter der AGPL."
         }
+      </p>
+      <p>
+        {lang === "en" ? "Contact: " : "Kontakt: "}
+        <a href={`mailto:${site.contact.support}`}>{site.contact.support}</a>
+        {lang === "en" ? ". Postal address in the " : ". Postanschrift im "}
+        <a href={legalHref}>{lang === "en" ? "legal notice" : "Impressum"}</a>.
       </p>
       <p class="muted">
         {

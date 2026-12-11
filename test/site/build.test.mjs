@@ -2,7 +2,8 @@
  * Tests the built site in dist/ (run after "npm run build"): the pages that app stores and the
  * law need exist at their fixed addresses, every internal link and image leads to a file of the
  * build, no page loads anything from another server, and the site is readable for search engines
- * and language models (descriptions, headings, robots.txt, llms.txt, Markdown copies, JSON-LD).
+ * and language models (descriptions, headings, robots.txt, llms.txt, Markdown copies, JSON-LD,
+ * contact address in the footer, explanatory text and FAQ on the start pages).
  * BASE_PATH must be the same as for the build; scripts/verify.sh builds below a base path so that
  * a link without it shows up here.
  */
@@ -289,6 +290,10 @@ test("structured data describes the project and the questions", async () => {
   const app = start.find((entry) => entry["@type"] === "SoftwareApplication");
   assert.equal(app.author["@id"], start.find((entry) => entry["@type"] === "Organization")["@id"]);
   assert.equal(app.offers.price, "0");
+  const org = start.find((entry) => entry["@type"] === "Organization");
+  assert.equal(org.contactPoint.email, org.email);
+  assert.equal(org.contactPoint.contactType, "customer support");
+  assert.deepEqual(org.contactPoint.availableLanguage, ["German", "English"]);
   const faq = parse(await readFile(fileURLToPath(new URL("../../src/data/faq.yaml", import.meta.url)), "utf8"));
   for (const [page, lang] of [["support/index.html", "de"], ["en/support/index.html", "en"]]) {
     const [entry] = await jsonLd(page);
@@ -345,4 +350,24 @@ test("the footer of a page links only pages of its own language", async () => {
     (await readFile(path.join(DIST, page), "utf8")).match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
   assert.doesNotMatch(await footerOf("index.html"), /href="[^"]*\/en\//, "German footer links an English page");
   assert.match(await footerOf("en/index.html"), /href="[^"]*\/en\/privacy\/app\/"/, "English footer lost the app privacy page");
+});
+
+test("footer shows the contact address as a mailto link and the start pages explain Tutti", async () => {
+  const site = parse(await readFile(fileURLToPath(new URL("../../src/data/site.yaml", import.meta.url)), "utf8"));
+  const faq = parse(await readFile(fileURLToPath(new URL("../../src/data/faq.yaml", import.meta.url)), "utf8"));
+  const mail = `href="mailto:${site.contact.support}"`;
+  for (const [page, lang, heading, faqHeading] of [
+    ["index.html", "de", "Was ist Tutti?", "Häufige Fragen"],
+    ["en/index.html", "en", "What is Tutti?", "Frequently asked questions"],
+  ]) {
+    const html = await readFile(path.join(DIST, page), "utf8");
+    const footer = html.slice(html.indexOf('<footer class="site-footer"'));
+    assert.ok(footer.includes(mail), `${page}: footer without mailto link`);
+    assert.ok(html.includes(`>${heading}</h2>`), `${page}: heading "${heading}"`);
+    assert.ok(html.includes(`>${faqHeading}</h2>`), `${page}: heading "${faqHeading}"`);
+    const [first] = faq.filter((item) => (item.lang ?? "de") === lang);
+    assert.ok(html.includes(first.question), `${page}: FAQ question`);
+  }
+  const support = await readFile(path.join(DIST, "support/index.html"), "utf8");
+  assert.ok(support.includes(mail), "support page: footer mailto link");
 });

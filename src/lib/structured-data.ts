@@ -23,7 +23,8 @@ function absolute(route: string, origin: URL): string {
 }
 
 /**
- * The project behind Tutti, with its GitHub organization and contact address.
+ * The project behind Tutti, with its GitHub organization, contact address and a ContactPoint
+ * for customer support (German and English).
  *
  * @param origin Origin of the site (Astro.site).
  * @returns Organization with a stable @id for references.
@@ -38,6 +39,12 @@ export function organization(origin: URL): StructuredData {
     url: absolute("/", origin),
     logo: absolute("/apple-touch-icon.png", origin),
     email: site.contact.support,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: site.contact.support,
+      availableLanguage: ["German", "English"],
+    },
     sameAs: [`${github.origin}/${github.pathname.split("/")[1]}`],
   };
 }

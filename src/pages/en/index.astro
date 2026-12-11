@@ -1,11 +1,13 @@
 ---
 /**
- * English start page: same structure and components as src/pages/index.astro. Texts of the
+ * English start page: same structure and components as src/pages/index.astro (including the
+ * "What is Tutti?" text and the frequent questions). Texts of the
  * project come from src/data/ (English blocks and siteText("en")), the rest is written here.
  */
 import { Icon } from "@astrojs/starlight/components";
 
 import icon from "../../assets/brand/tutti-icon.svg";
+import Faq from "../../components/site/Faq.astro";
 import Screenshot from "../../components/site/Screenshot.astro";
 import StoreButton from "../../components/site/StoreButton.astro";
 import Site from "../../layouts/Site.astro";
@@ -64,6 +66,33 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
           )
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">About Tutti</p>
+      <h2>What is Tutti?</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Tutti is a self-hosted club management for music associations. The software is open source under the AGPL and
+        free of charge: a club runs Tutti on its own server and pays only for that server. The data stays with the
+        club, the project has no access to it.
+      </p>
+      <p>
+        Tutti is made for music associations and their groups: for the music librarian who looks after the score
+        archive, for the board and for all members. It manages score sets with PDF parts, puts together setlists with a
+        print view and gives every member all parts for their own instruments in a setlist under "My folder". Complete
+        PDFs and scans can be imported, the inventory of instruments, uniforms and equipment knows issuing and return
+        by scan, and QR codes and labels lead straight to the entry. Roles and groups decide who may see and change
+        what.
+      </p>
+      <p>
+        Tutti is used as a web app in the browser on the club's own server. Apps for iPhone, iPad and Mac and for
+        Android, which keep sheet music and setlists available offline, are coming soon. Tutti runs wherever a club
+        operates a server or a small VPS with Docker. The interface is available in German and English.
+      </p>
     </div>
   </section>
 
@@ -185,5 +214,14 @@ const gallery = shots.filter((shot) => shot !== desktop && shot.device === "desk
       <a class="button button--secondary" href={site.repository}>Source code on GitHub</a>
       <a class="button button--secondary" href={href("/en/docs/referenz/server/api/")}>API documentation</a>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow">Support</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <Faq lang="en" />
+    <p><a href={href("/en/support/")}>More help and contact on the support page</a></p>
   </section>
 </Site>
