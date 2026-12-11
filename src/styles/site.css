@@ -767,8 +767,28 @@ address {
   font-size: 1.35rem;
 }
 
+/* Category headings of the notes (Features, Bug fixes, ...) with their icon in front */
+.release .release-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tutti-text);
+}
+
+/* Decorative emoji, aria-hidden in the markup; fixed width keeps the headings aligned */
+.release .release-icon {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+}
+
+/* Bullets are indented below their heading */
 .release ul {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
+  padding-left: 2.25rem;
 }
 
 /* Quoted lines of the notes, e.g. the note on the release stage */

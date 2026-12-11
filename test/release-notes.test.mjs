@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { inlineHtml, releaseBlocks } from "../scripts/lib/release-notes.mjs";
+import { categoryIcon, inlineHtml, releaseBlocks } from "../scripts/lib/release-notes.mjs";
 
 test("notes of a release become heading text, quote, list and paragraphs", () => {
   const body = [
@@ -21,7 +21,7 @@ test("notes of a release become heading text, quote, list and paragraphs", () =>
   ].join("\n");
   assert.deepEqual(releaseBlocks(body), [
     { type: "quote", items: ["<strong>Alpha:</strong> Tutti is still in development."] },
-    { type: "p", items: ["Changes"] },
+    { type: "h", items: ["Changes"] },
     { type: "ul", items: ["Add setlist export", "Fix login loop"] },
     { type: "p", items: ["<strong>Image</strong>: <code>ghcr.io/owner/tutti:2026.11.10</code> (linux/amd64, linux/arm64)"] },
   ]);
@@ -52,4 +52,18 @@ test("HTML in the notes is escaped", () => {
 test("empty notes give no blocks", () => {
   assert.deepEqual(releaseBlocks(""), []);
   assert.deepEqual(releaseBlocks(undefined), []);
+});
+
+test("category headings get their icon, with or without emoji in the notes", () => {
+  const expected = { type: "h", items: ["Bug fixes"], icon: "🐛" };
+  assert.deepEqual(releaseBlocks("## Bug fixes"), [expected]);
+  assert.deepEqual(releaseBlocks("## 🐛 Bug fixes"), [expected]);
+  assert.deepEqual(releaseBlocks("### \u{1F41B}\uFE0F  bug fixes"), [{ ...expected, items: ["bug fixes"] }]);
+  assert.deepEqual(releaseBlocks("## 🚨 Breaking changes")[0].icon, "🚨");
+  assert.deepEqual(releaseBlocks("## Other")[0].icon, "🔧");
+});
+
+test("unknown headings keep their text and get no icon", () => {
+  assert.deepEqual(categoryIcon("Changes"), { icon: undefined, text: "Changes" });
+  assert.deepEqual(releaseBlocks("## 🎉 Party"), [{ type: "h", items: ["🎉 Party"] }]);
 });
