@@ -44,11 +44,12 @@
 - id: ausschuss
   title: Ausschuss
   icon: notes
-  status: planned
-  summary: Sitzungen mit Protokollen, Aufgaben (ToDos) und Vorlagen.
+  status: available
+  docs: /docs/ausschuss/
+  summary: Sitzungen mit Tagesordnung und Protokoll, Unterschrift in Tutti, Beschlüsse, Aufgaben, Satzung und Ämter sowie die Mitgliederversammlung.
   en:
     title: Committee
-    summary: Meetings with minutes, tasks (to-dos) and templates.
+    summary: Meetings with agenda and minutes, signing in Tutti, decisions, tasks, bylaws and offices, and the general assembly.
 
 - id: buchhaltung
   title: Buchhaltung

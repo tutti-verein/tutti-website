@@ -17,7 +17,7 @@
 #   pages     to: address below the source, title: name in the sidebar (stays the same when the
 #             source is unreachable), from: file in the repository, sections: only these "## "
 #             headings of the file (one page may combine several), group: subgroup in the sidebar,
-#             area: id of a module (noten, inventar, organisation): the page appears in the sidebar group
+#             area: id of a module (noten, inventar, organisation, ausschuss): the page appears in the sidebar group
 #             of that module's documentation area instead of the group of the source
 #   files     extra files to copy (screenshots for the start page, downloads); images that a
 #             page shows are copied without an entry here
@@ -88,6 +88,13 @@ sources:
         from: docs/funktionen.md
         sections: [Organisation]
         sections_en: [Organization]
+      - to: funktionen-ausschuss
+        area: ausschuss
+        title: Ausschuss im Detail
+        title_en: Committee in detail
+        from: docs/funktionen.md
+        sections: [Ausschuss]
+        sections_en: [Committee]
       - to: funktionen
         title: Gruppen, Konten und Betrieb
         title_en: Groups, accounts and operation
@@ -167,6 +174,22 @@ sources:
       - docs/screenshots/inventar-handy-hell.png
       - docs/screenshots/inventar-desktop-dunkel.png
       - docs/screenshots/inventar-desktop-hell.png
+      - docs/screenshots/ausschuss-sitzungen-desktop-hell.png
+      - docs/screenshots/ausschuss-sitzungen-desktop-dunkel.png
+      - docs/screenshots/ausschuss-protokoll-desktop-hell.png
+      - docs/screenshots/ausschuss-protokoll-desktop-dunkel.png
+      - docs/screenshots/ausschuss-unterschrift-desktop-hell.png
+      - docs/screenshots/ausschuss-unterschrift-desktop-dunkel.png
+      - docs/screenshots/ausschuss-beschluesse-desktop-hell.png
+      - docs/screenshots/ausschuss-beschluesse-desktop-dunkel.png
+      - docs/screenshots/ausschuss-satzung-desktop-hell.png
+      - docs/screenshots/ausschuss-satzung-desktop-dunkel.png
+      - docs/screenshots/ausschuss-aemter-desktop-hell.png
+      - docs/screenshots/ausschuss-aemter-desktop-dunkel.png
+      - docs/screenshots/ausschuss-unterschrift-handy-hell.png
+      - docs/screenshots/ausschuss-unterschrift-handy-dunkel.png
+      - docs/screenshots/ausschuss-satzung-handy-hell.png
+      - docs/screenshots/ausschuss-satzung-handy-dunkel.png
 
   # The apps follow once their repositories are public on GitHub, for example:
   # - key: ios

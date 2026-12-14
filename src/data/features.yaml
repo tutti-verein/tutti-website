@@ -191,6 +191,104 @@
     title: Feedback
     summary: Collect feedback during an event and evaluate it afterwards.
 
+- id: sitzungen
+  title: Sitzungen und Tagesordnung
+  icon: notes
+  module: ausschuss
+  summary: Sitzungen des Vereinsausschusses planen, mit Tagesordnung je Rubrik und einem Themenspeicher für alles, was noch keinen Platz hat.
+  points:
+    - Sitzung aus einer Vorlage planen, mit Rubriken, Textvorgaben und Ort
+    - Offene Punkte der vorigen Sitzung übernehmen
+    - Themenspeicher mit gewünschten, zurückgestellten und vorgemerkten Themen
+    - Termine, Einladungen und Geburtstage in einer Liste
+  docs: /docs/ausschuss/
+  en:
+    title: Meetings and agenda
+    summary: Plan meetings of the club committee with an agenda per category and a topic store for everything that has no slot yet.
+    points:
+      - Plan a meeting from a template, with categories, text defaults and venue
+      - Carry over the open items of the previous meeting
+      - Topic store with requested, postponed and noted topics
+      - Appointments, invitations and birthdays in one list
+
+- id: protokoll
+  title: Protokoll und Unterschrift
+  icon: pencil
+  module: ausschuss
+  summary: Das Protokoll während der Sitzung mitschreiben, abschließen und in Tutti unterzeichnen.
+  points:
+    - Teilnahme und Beschlussfähigkeit während der Sitzung im Blick
+    - Unterschrift in Tutti oder am Gerät der Protokollführung
+    - PDF von Tagesordnung und Protokoll, auf Wunsch per Mail an den Ausschuss
+    - Dokumente und Links an der Sitzung, alte Protokolle übernehmen
+  docs: /docs/ausschuss/
+  en:
+    title: Minutes and signature
+    summary: Take the minutes during the meeting, close them and sign them in Tutti.
+    points:
+      - Attendance and quorum in view during the meeting
+      - Signature in Tutti or on the device of the minute taker
+      - PDF of agenda and minutes, optionally sent to the committee by email
+      - Documents and links on the meeting, import old minutes
+
+- id: beschluesse
+  title: Beschlüsse und Aufgaben
+  icon: list-format
+  module: ausschuss
+  summary: Beschlüsse und Aufgaben direkt am Punkt des Protokolls festhalten und über alle Sitzungen verfolgen.
+  points:
+    - Beschluss mit Ergebnis, Stimmen, Betrag und Bedingung, frühere Beschlüsse aufheben oder ersetzen
+    - Aufgaben mit Zuständigen und Frist, überfällige auf einen Blick
+    - Jedes Mitglied sieht seine eigenen Sitzungsaufgaben
+    - Verantwortliche für Rubriken und Themen
+  docs: /docs/ausschuss/
+  en:
+    title: Decisions and tasks
+    summary: Record decisions and tasks right at the item of the minutes and follow them across all meetings.
+    points:
+      - Decision with result, votes, amount and condition, repeal or replace earlier decisions
+      - Tasks with assignees and deadline, overdue ones at a glance
+      - Every member sees their own meeting tasks
+      - People responsible for categories and topics
+
+- id: satzung
+  title: Satzung und Ämter
+  icon: document
+  module: ausschuss
+  summary: Satzung und Ordnungen mit Fassungen, dazu die Ämter des Vereins mit Amtszeiten und Wahlen.
+  points:
+    - Satzung und Ordnungen in Paragraphen und Absätzen, Fassungen vergleichen
+    - Jedes Mitglied liest die geltende Satzung
+    - Ämter mit Plätzen und Amtsdauer, Ämterchronik
+    - Anstehende Wahlen und Hinweise zur Besetzung
+  docs: /docs/ausschuss/
+  en:
+    title: Bylaws and offices
+    summary: Bylaws and regulations with versions, plus the offices of the club with terms and elections.
+    points:
+      - Bylaws and regulations in sections and paragraphs, compare versions
+      - Every member reads the bylaws in force
+      - Offices with seats and term length, history of offices
+      - Upcoming elections and hints on the composition
+
+- id: mitgliederversammlung
+  title: Mitgliederversammlung
+  icon: star
+  module: ausschuss
+  summary: Die Mitgliederversammlung vorbereiten und protokollieren, mit Fristen und Hinweisen.
+  points:
+    - Vorlage mit Berichten, Entlastung, Wahlen und Anträgen
+    - Einladungsfrist und Antragsfrist mit Hinweisen, die nichts sperren
+    - Zahl der anwesenden Stimmberechtigten im Protokoll
+  docs: /docs/ausschuss/
+  en:
+    title: General assembly
+    summary: Prepare and take the minutes of the general assembly, with deadlines and hints.
+    points:
+      - Template with reports, discharge, elections and motions
+      - Notice period and motion deadline with hints that block nothing
+      - Number of voting members present in the minutes
+
 - id: kalender
   title: Kalender-Abo
   icon: clock

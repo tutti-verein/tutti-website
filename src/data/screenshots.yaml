@@ -172,3 +172,91 @@
   en:
     title: Inventory in the browser on the phone
     caption: The inventory figures in the phone browser.
+
+- id: ausschuss-sitzungen
+  module: ausschuss
+  title: Sitzungen
+  caption: Die Sitzungsliste des Ausschusses, kommende und vergangene Sitzungen nach Jahr.
+  light: server/docs/screenshots/ausschuss-sitzungen-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-sitzungen-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Meetings
+    caption: The meeting list of the committee, upcoming and past meetings by year.
+
+- id: ausschuss-protokoll
+  module: ausschuss
+  title: Protokoll
+  caption: Das Protokoll einer Sitzung mit Teilnahme, Punkten, Beschlüssen und Aufgaben.
+  light: server/docs/screenshots/ausschuss-protokoll-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-protokoll-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Minutes
+    caption: The minutes of a meeting with attendance, items, decisions and tasks.
+
+- id: ausschuss-unterschrift
+  module: ausschuss
+  title: Unterschrift
+  caption: Das Protokoll wird in Tutti unterzeichnet.
+  light: server/docs/screenshots/ausschuss-unterschrift-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-unterschrift-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Signature
+    caption: The minutes are signed in Tutti.
+
+- id: ausschuss-beschluesse
+  module: ausschuss
+  title: Beschlüsse
+  caption: Das Beschlussbuch mit allen Beschlüssen des Ausschusses.
+  light: server/docs/screenshots/ausschuss-beschluesse-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-beschluesse-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Decisions
+    caption: The decision book with all decisions of the committee.
+
+- id: ausschuss-satzung
+  module: ausschuss
+  title: Satzung
+  caption: Die Satzung des Vereins mit ihren Fassungen.
+  light: server/docs/screenshots/ausschuss-satzung-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-satzung-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Bylaws
+    caption: The bylaws of the club with their versions.
+
+- id: ausschuss-aemter
+  module: ausschuss
+  title: Ämter
+  caption: Die Ämter des Vereins mit Plätzen, Amtsdauer und Verweis auf die Satzung.
+  light: server/docs/screenshots/ausschuss-aemter-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-aemter-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Offices
+    caption: The offices of the club with seats, term length and a reference to the bylaws.
+
+- id: ausschuss-unterschrift-handy
+  module: ausschuss
+  title: Unterschrift im Browser auf dem Handy
+  caption: Die Unterschrift unter dem Protokoll im Handy-Browser.
+  light: server/docs/screenshots/ausschuss-unterschrift-handy-hell.png
+  dark: server/docs/screenshots/ausschuss-unterschrift-handy-dunkel.png
+  device: phone
+  en:
+    title: Signature in the browser on the phone
+    caption: Signing the minutes in the phone browser.
+
+- id: ausschuss-satzung-handy
+  module: ausschuss
+  title: Satzung im Browser auf dem Handy
+  caption: Die Satzung im Handy-Browser.
+  light: server/docs/screenshots/ausschuss-satzung-handy-hell.png
+  dark: server/docs/screenshots/ausschuss-satzung-handy-dunkel.png
+  device: phone
+  en:
+    title: Bylaws in the browser on the phone
+    caption: The bylaws in the phone browser.

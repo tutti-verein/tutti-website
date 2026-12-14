@@ -7,7 +7,7 @@ sidebar:
 
 Tutti ist eine Vereinsverwaltung für Musikvereine, die der Verein selbst betreibt. Sie besteht aus Modulen, die jede
 Gruppe ein- und ausschaltet: Noten mit Setlists, Inventar mit Instrumenten, Uniformen und Technik sowie Organisation für
-Projekte und Veranstaltungen. Mitgliederverwaltung, Ausschuss und Buchhaltung sind geplant. Mitglieder sehen ihre
+Projekte und Veranstaltungen sowie Ausschuss für Sitzungen und Protokolle. Mitgliederverwaltung und Buchhaltung sind geplant. Mitglieder sehen ihre
 Stimmen im Browser, die Teams der Module pflegen Archiv, Bestand und Veranstaltungen.
 
 ## Für wen
