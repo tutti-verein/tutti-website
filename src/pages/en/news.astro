@@ -2,7 +2,7 @@
 /**
  * English counterpart of src/pages/neuigkeiten.astro: release notes of the server and the apps,
  * newest first, from src/data/generated/releases.json. The notes come from the GitHub releases
- * and are written in German, the page says so. Nothing else here is written by hand.
+ * and are written in English, like this page. Nothing else here is written by hand.
  */
 import Site from "../../layouts/Site.astro";
 import { releaseBlocks } from "../../../scripts/lib/release-notes.mjs";
@@ -15,7 +15,6 @@ const shown = releases.filter((release) => !release.prerelease).slice(0, 30);
   <p class="eyebrow">News</p>
   <h1>New versions</h1>
   <p class="lead">What has changed in Tutti and the apps. Every version is also a release on GitHub.</p>
-  <p class="notice">The release notes are written in German.</p>
 
   {
     shown.length === 0 ? (
