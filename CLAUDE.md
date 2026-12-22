@@ -92,7 +92,7 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   `index.md` als Überblick, englisch unter `src/content/docs/en/docs/<modul>/`), in der Sidebar eine Gruppe je Modul
   (`moduleSidebars()` in `astro.config.mjs`, aus `src/data/modules.yaml`, Status `available`). Eine Seite in `sources.yaml` mit `area: <modul>` steht in dieser Gruppe
   statt in „Referenz“. So kommen die `## `-Abschnitte von `docs/funktionen.md` aus Tutti (Noten und Setlists + Import,
-  Inventar, Organisation) in ihre Modulbereiche, „Gruppen, Konten und Betrieb“ bleibt in der Referenz.
+  Inventar, Organisation, Mitgliederverwaltung, Ausschuss) in ihre Modulbereiche, „Gruppen, Konten und Betrieb“ bleibt in der Referenz.
 - Ein neues Repo (z. B. die Apps, sobald sie auf GitHub sind) bekommt einen Eintrag in `sources.yaml`, sonst nichts.
 - Abschnittsnamen in `sources.yaml` müssen exakt den Überschriften im Repo entsprechen. Wird dort eine Überschrift
   umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`). Das trifft die ganze Quelle: Fehlt

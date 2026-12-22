@@ -35,11 +35,12 @@
 - id: mitglieder
   title: Mitgliederverwaltung
   icon: star
-  status: planned
-  summary: Mitglieder mit Anschrift und Status (aktiv, passiv, extern), Ehrungen und Stammblatt als PDF, verknüpft mit den Benutzern und den anderen Modulen.
+  status: available
+  docs: /docs/mitglieder/
+  summary: Kartei des ganzen Vereins mit Verläufen, Ehrungen, Qualifikationen und Beiträgen. Ihre eigenen Daten pflegen die Mitglieder selbst.
   en:
-    title: Member management
-    summary: Members with address and status (active, passive, external), honors and a master sheet as PDF, linked to the users and the other modules.
+    title: Member records
+    summary: One card index for the whole club with histories, honours, qualifications and fees. Members keep their own data up to date.
 
 - id: ausschuss
   title: Ausschuss

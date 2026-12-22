@@ -21,9 +21,19 @@ Postgres per Compose in wenigen Schritten. Die folgenden Schritte sind der ausf�
 4. **Gruppen anlegen** als App-Admin und den Vorstand aufnehmen, siehe
    [Mitglieder aufnehmen](/docs/verein/mitglieder-aufnehmen/).
 
+Wer die Mitgliederverwaltung mit Bankdaten nutzen will, setzt vorher `DATA_ENCRYPTION_KEY`. Ohne den Schlüssel läuft
+Tutti, die Bankdaten bleiben aber gesperrt. Wie er entsteht und warum er nie verloren gehen darf, steht unter
+[Datenschutz für Betreiber](/docs/referenz/server/datenschutz/).
+
+Docker Compose ist der empfohlene Weg. Für Kubernetes liegt im Repository ein
+[Helm-Chart](https://github.com/tutti-verein/tutti/tree/HEAD/deploy/helm) als Beispiel.
+
 ## Laufender Betrieb
 
 - Neue Versionen stehen unter [Neuigkeiten](/neuigkeiten/). Vor einem Update die Änderungen lesen.
-- Wie gesichert und wiederhergestellt wird, steht in [Betrieb mit Docker](/docs/referenz/server/betrieb-mit-docker/).
+- Wie gesichert und wiederhergestellt wird, steht in
+  [Sicherung und Updates](/docs/referenz/server/sicherung-und-updates/), auch die laufende Sicherung mit WAL-G.
+- Welche Maßnahmen, Löschfristen und Unterlagen zum Datenschutz gehören, beschreibt
+  [Datenschutz für Betreiber](/docs/referenz/server/datenschutz/).
 - Kennzahlen für Prometheus und das Format der Logs stehen unter
   [Metriken und Logs](/docs/referenz/server/metriken-und-logs/).

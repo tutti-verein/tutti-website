@@ -15,6 +15,8 @@ Every group has these roles from the start:
 - **Board** manages the group and may do everything in every module.
 - **Music librarian** maintains sheet music, imports, loans, and setlists.
 - **Inventory manager** maintains the inventory.
+- **Membership secretary** maintains the card index of the members, without fees and bank data.
+- **Committee** may do everything in the modules, only reads the card index and does not manage the group.
 
 The exact permissions are described under [Roles and permissions](/en/docs/referenz/server/rollen-und-rechte/).
 

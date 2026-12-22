@@ -173,6 +173,72 @@
     title: Inventory in the browser on the phone
     caption: The inventory figures in the phone browser.
 
+- id: mitglieder-liste
+  module: mitglieder
+  title: Mitglieder
+  caption: Die Kartei des Vereins mit Suche, Filtern und Stichtag.
+  light: server/docs/screenshots/register-liste-desktop-hell.png
+  dark: server/docs/screenshots/register-liste-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Members
+    caption: The card index of the club with search, filters and a reference date.
+
+- id: mitglieder-stammblatt
+  module: mitglieder
+  title: Stammblatt
+  caption: Das Stammblatt eines Mitglieds mit Kontakt, persönlichen Angaben und eigenen Feldern.
+  light: server/docs/screenshots/register-stammblatt-desktop-hell.png
+  dark: server/docs/screenshots/register-stammblatt-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Master sheet
+    caption: The master sheet of a member with contacts, personal details and custom fields.
+
+- id: mitglieder-ehrungen
+  module: mitglieder
+  title: Ehrungen
+  caption: Wer in diesem Jahr für welche Ehrung an der Reihe ist.
+  light: server/docs/screenshots/register-ehrungen-desktop-hell.png
+  dark: server/docs/screenshots/register-ehrungen-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Honours
+    caption: Who is due for which honour this year.
+
+- id: mitglieder-geaenderte-daten
+  module: mitglieder
+  title: Geänderte Daten
+  caption: Der Mitgliederwart sieht, was Mitglieder an ihren Daten geändert haben.
+  light: server/docs/screenshots/register-geaenderte-daten-desktop-hell.png
+  dark: server/docs/screenshots/register-geaenderte-daten-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Changed data
+    caption: The membership secretary sees what members have changed in their data.
+
+- id: mitglieder-meine-daten-handy
+  module: mitglieder
+  title: Meine Daten im Browser auf dem Handy
+  caption: Anschrift, Kontakte und Einwilligungen im Handy-Browser selbst pflegen.
+  light: server/docs/screenshots/register-meine-daten-handy-hell.png
+  dark: server/docs/screenshots/register-meine-daten-handy-dunkel.png
+  device: phone
+  en:
+    title: My data in the browser on the phone
+    caption: Maintain your address, contacts and consents in the phone browser.
+
+- id: mitglieder-liste-handy
+  module: mitglieder
+  title: Mitglieder im Browser auf dem Handy
+  caption: Die Mitgliederliste im Handy-Browser.
+  light: server/docs/screenshots/register-liste-handy-hell.png
+  dark: server/docs/screenshots/register-liste-handy-dunkel.png
+  device: phone
+  en:
+    title: Members in the browser on the phone
+    caption: The member list in the phone browser.
+
 - id: ausschuss-sitzungen
   module: ausschuss
   title: Sitzungen

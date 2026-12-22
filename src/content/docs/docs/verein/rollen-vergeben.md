@@ -15,6 +15,8 @@ Jede Gruppe hat diese Rollen von Anfang an:
 - **Vorstand** verwaltet die Gruppe und darf in jedem Modul alles.
 - **Notenwart** pflegt Noten, Importe, Ausleihen und Setlists.
 - **Inventarwart** pflegt das Inventar.
+- **Mitgliederwart** pflegt die Mitgliederkartei, ohne Beiträge und Bankdaten.
+- **Ausschuss** darf in den Modulen alles, liest die Mitgliederkartei nur und verwaltet die Gruppe nicht.
 
 Die genauen Rechte stehen unter [Rollen und Rechte](/docs/referenz/server/rollen-und-rechte/).
 
