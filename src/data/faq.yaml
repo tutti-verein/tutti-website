@@ -14,7 +14,7 @@
 
 - id: mitglied
   question: Ich habe mich angemeldet, sehe aber nichts. Was nun?
-  answer: Anmelden allein macht noch nicht zum Mitglied. Der Vorstand deiner Gruppe nimmt dich unter Verwaltung → Mitglieder auf, danach siehst du die Noten.
+  answer: Anmelden allein macht noch nicht zum Mitglied. Der Vorstand deiner Gruppe nimmt dich unter Verwaltung → Mitglieder auf, danach siehst du die Noten. Nutzt dein Verein die Mitgliederverwaltung, bekommst du stattdessen vom Mitgliederwart einen persönlichen Zugangslink.
 
 - id: app
   question: Wie verbinde ich die App mit unserem Server?
@@ -42,7 +42,7 @@
 - id: en-member
   lang: en
   question: I signed in but cannot see anything. What now?
-  answer: Signing in alone does not make you a member. The board of your group adds you under Administration → Members, after that you see the sheet music.
+  answer: Signing in alone does not make you a member. The board of your group adds you under Administration → Members, after that you see the sheet music. If your club uses the member records, the membership secretary gives you a personal access link instead.
 
 - id: en-app
   lang: en

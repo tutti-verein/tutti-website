@@ -6,9 +6,9 @@ sidebar:
 ---
 
 Tutti is club management software for music clubs, run by the club itself. It is made of modules that each
-group switches on and off: Sheet music with setlists, Inventory for instruments, uniforms, and equipment, and
-Organization for projects and events. Member management, Committee, and Accounting are planned. Members see their
-parts in the browser, while the teams of the modules maintain the archive, stock, and events.
+group switches on and off: Sheet music with setlists, Inventory for instruments, uniforms, and equipment,
+Organization for projects and events, Member records for the card index of the club, and Committee for meetings and
+minutes. Accounting is planned. Members see their parts in the browser, while the teams of the modules maintain the archive, stock, and events.
 
 ## Who it is for
 
@@ -17,6 +17,8 @@ parts in the browser, while the teams of the modules maintain the archive, stock
   together.
 - **Inventory managers** manage instruments, uniforms, and equipment, hand them out, and plan maintenance and
   stocktaking.
+- **The membership secretary** keeps the card index of the club with honours and qualifications and hands out access
+  links.
 - **The organizing team** plans projects and events with tasks, helpers, and shifts.
 - **The board** adds members, assigns roles, and configures the group.
 - **The operator** installs Tutti on a server, connects sign-in, and applies updates.

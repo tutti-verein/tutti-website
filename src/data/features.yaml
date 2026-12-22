@@ -10,7 +10,7 @@
   summary: Notensätze mit PDF-Stimmen, Besetzung und Metadaten. Mitglieder sehen zuerst die Stimmen ihres Instruments.
   points:
     - Stückekatalog je Verein mit Suche, die Tippfehler verzeiht
-    - Besetzung je Notensatz mit berechnetem Status, fehlende Stimmen auf einen Blick
+    - Besetzung je Notensatz mit berechnetem Status, große Besetzungen nach Register gruppiert, fehlende Stimmen auf einen Blick
     - Kaufdaten und Beleg, Ausleihe mit Verlängern und Rückgabe
     - Protokoll aller Änderungen, nur für Notenwarte
   docs: /docs/verein/
@@ -19,7 +19,7 @@
     summary: Score sets with PDF parts, instrumentation and metadata. Members see the parts of their own instrument first.
     points:
       - Catalog of pieces per club with a search that forgives typos
-      - Instrumentation per score set with a calculated status, missing parts at a glance
+      - Instrumentation per score set with a calculated status, large ones grouped by section, missing parts at a glance
       - Purchase data and receipt, loans with extension and return
       - Log of all changes, for music librarians only
 
@@ -32,6 +32,7 @@
     - Druckansicht für Musiker, Organisation und GEMA, immer auf einer Seite
     - GEMA-Musikfolge als CSV
     - Widerrufbarer Link ohne Anmeldung, ohne interne Angaben
+    - Dauer der ganzen Setlist und je Abschnitt
     - Nach dem Auftritt bleibt der Stand eingefroren
   en:
     title: Setlists
@@ -40,6 +41,7 @@
       - Print view for musicians, organizers and the performing rights society, always on one page
       - Performing rights society music report as CSV
       - Revocable link without sign-in, without internal details
+      - Duration of the whole setlist and of each section
       - After the performance the setlist stays frozen
 
 - id: mappe
@@ -191,6 +193,216 @@
     title: Feedback
     summary: Collect feedback during an event and evaluate it afterwards.
 
+- id: kartei
+  title: Kartei und Stammblatt
+  icon: open-book
+  module: mitglieder
+  summary: Eine Kartei für den ganzen Verein, auch für Mitglieder ohne Anmeldung wie Fördernde, Ehrenmitglieder und Kinder.
+  points:
+    - Verläufe von Status, Bereichen, Funktionen und Instrumenten, Auswertung zu jedem Stichtag
+    - Foto, eigene Felder, Familien und Erziehungsberechtigte
+    - Bereiche bestimmen, wer in welcher Gruppe Mitglied ist, Funktionen vergeben Rollen auf Zeit
+    - Startseite mit Kennzahlen, Altersstruktur und dem, was demnächst ansteht
+  docs: /docs/mitglieder/
+  en:
+    title: Card index and master sheet
+    summary: One card index for the whole club, including members without a login such as supporters, honorary members and children.
+    points:
+      - Histories of status, areas, functions and instruments, evaluated for any date
+      - Photo, custom fields, families and guardians
+      - Areas decide who is a member of which group, functions grant roles for a period
+      - Start page with figures, age structure and what is coming up
+
+- id: meine-daten
+  title: Meine Daten
+  icon: pencil
+  module: mitglieder
+  summary: Mitglieder pflegen Anschrift, Kontakte, Foto und Einwilligungen selbst, der Mitgliederwart sieht, was sich geändert hat.
+  points:
+    - Persönlicher Zugangslink mit QR-Code verbindet Anmeldung und Karteieintrag
+    - Je Kontakt festlegen, an wen er weitergegeben werden darf
+    - Erziehungsberechtigte pflegen die Daten minderjähriger Kinder ohne eigene Anmeldung
+  docs: /docs/mitglieder/
+  en:
+    title: My data
+    summary: Members maintain their address, contacts, photo and consents themselves, the membership secretary sees what has changed.
+    points:
+      - A personal access link with a QR code connects the login with the record
+      - Decide for each contact who it may be passed on to
+      - Guardians maintain the data of underage children without a login of their own
+
+- id: ehrungen
+  title: Ehrungen und Qualifikationen
+  icon: approve-check-circle
+  module: mitglieder
+  summary: Tutti rechnet aus, wer in einem Jahr für welche Ehrung an der Reihe ist, und erinnert an ablaufende Nachweise.
+  points:
+    - Ehrungskatalog mit eigenen Regeln nach aktiven Jahren, Mitgliedsjahren oder Jahren in einer Funktion
+    - Bestellliste als CSV und Spickzettel für die Laudatio als PDF
+    - Qualifikationen mit Ablaufdatum und Nachweis, dazu Angaben zu Ausbildern
+  docs: /docs/mitglieder/
+  en:
+    title: Honours and qualifications
+    summary: Tutti works out who is due for which honour in a year and reminds you of certificates that expire.
+    points:
+      - Catalog of honours with your own rules by active years, years of membership or years in a function
+      - Order list as CSV and notes for the laudatory speech as PDF
+      - Qualifications with expiry date and proof, plus details of teachers
+
+- id: beitraege
+  title: Beiträge und Bankdaten
+  icon: padlock
+  module: mitglieder
+  summary: Beitragsarten, Beiträge je Person und SEPA-Mandate, sichtbar nur für die, die das Recht dafür haben.
+  points:
+    - Familienbeitrag, eigener Betrag und Befreiung
+    - Die IBAN liegt verschlüsselt in der Datenbank, angezeigt werden nur Land und letzte vier Stellen
+    - Protokoll, wer Bankdaten angesehen oder geändert hat
+  docs: /docs/mitglieder/
+  en:
+    title: Fees and bank data
+    summary: Kinds of fees, fees per person and SEPA mandates, visible only to those with the permission.
+    points:
+      - Family fee, individual amount and exemption
+      - The IBAN is encrypted in the database, only the country and the last four digits are shown
+      - Log of who viewed or changed bank data
+
+- id: mitgliederlisten
+  title: Listen und Verbandsmeldung
+  icon: list-format
+  module: mitglieder
+  summary: Adressen, Telefonnummern, Geburtstage und Jubiläen als Seite, PDF oder CSV. Telefonnummern, Geburtstage und Jubiläen nur, soweit die Mitglieder sie freigeben.
+  points:
+    - Verbandsmeldung mit Zahlen nach Status, Alter und Geschlecht
+    - Adressetiketten für gängige Bögen
+    - Stammblätter als PDF im Design der Gruppe
+  docs: /docs/mitglieder/
+  en:
+    title: Lists and association report
+    summary: Addresses, phone numbers, birthdays and anniversaries as a page, PDF or CSV. Phone numbers, birthdays and anniversaries only as far as the members release them.
+    points:
+      - Association report with figures by status, age and gender
+      - Address labels for common sheets
+      - Master sheets as PDF in the design of the group
+
+- id: austritt
+  title: Austritt und Datenschutz
+  icon: document
+  module: mitglieder
+  summary: Ein Austritt beendet Funktionen, Mitgliedschaften und Rollen in einem Schritt. Danach laufen die Löschfristen, die der Verein festlegt.
+  points:
+    - Hinweis, wenn eine Löschfrist abgelaufen ist, auf Wunsch bleibt eine Chronik
+    - Auskunft über alle gespeicherten Daten einer Person als PDF oder JSON
+    - Einwilligungen mit Datum und Urheber
+  docs: /docs/mitglieder/
+  en:
+    title: Leaving and data protection
+    summary: Leaving the club ends functions, memberships and roles in one step. After that, the retention periods set by the club apply.
+    points:
+      - Notice when a retention period has ended, a chronicle can stay if you want
+      - Information on everything stored about a person as PDF or JSON
+      - Consents with date and author
+
+- id: sitzungen
+  title: Sitzungen und Tagesordnung
+  icon: notes
+  module: ausschuss
+  summary: Sitzungen des Vereinsausschusses planen, mit Tagesordnung je Rubrik und einem Themenspeicher für alles, was noch keinen Platz hat.
+  points:
+    - Sitzung aus einer Vorlage planen, mit Rubriken, Textvorgaben und Ort
+    - Offene Punkte der vorigen Sitzung übernehmen
+    - Themenspeicher mit gewünschten, zurückgestellten und vorgemerkten Themen
+    - Termine, Einladungen und Geburtstage in einer Liste
+  docs: /docs/ausschuss/
+  en:
+    title: Meetings and agenda
+    summary: Plan meetings of the club committee with an agenda per category and a topic store for everything that has no slot yet.
+    points:
+      - Plan a meeting from a template, with categories, text defaults and venue
+      - Carry over the open items of the previous meeting
+      - Topic store with requested, postponed and noted topics
+      - Appointments, invitations and birthdays in one list
+
+- id: protokoll
+  title: Protokoll und Unterschrift
+  icon: pencil
+  module: ausschuss
+  summary: Das Protokoll während der Sitzung mitschreiben, abschließen und in Tutti unterzeichnen.
+  points:
+    - Teilnahme und Beschlussfähigkeit während der Sitzung im Blick
+    - Gliederung mit Fortschritt neben dem Protokoll
+    - Unterschrift in Tutti oder am Gerät der Protokollführung
+    - PDF von Tagesordnung und Protokoll, auf Wunsch per Mail an den Ausschuss
+    - Dokumente und Links an der Sitzung, alte Protokolle übernehmen
+  docs: /docs/ausschuss/
+  en:
+    title: Minutes and signature
+    summary: Take the minutes during the meeting, close them and sign them in Tutti.
+    points:
+      - Attendance and quorum in view during the meeting
+      - Outline with progress next to the minutes
+      - Signature in Tutti or on the device of the minute taker
+      - PDF of agenda and minutes, optionally sent to the committee by email
+      - Documents and links on the meeting, import old minutes
+
+- id: beschluesse
+  title: Beschlüsse und Aufgaben
+  icon: list-format
+  module: ausschuss
+  summary: Beschlüsse und Aufgaben direkt am Punkt des Protokolls festhalten und über alle Sitzungen verfolgen.
+  points:
+    - Beschluss mit Ergebnis, Stimmen, Betrag und Bedingung, frühere Beschlüsse aufheben oder ersetzen
+    - Aufgaben mit Zuständigen und Frist, überfällige auf einen Blick
+    - Jedes Mitglied sieht seine eigenen Sitzungsaufgaben
+    - Verantwortliche für Rubriken und Themen
+  docs: /docs/ausschuss/
+  en:
+    title: Decisions and tasks
+    summary: Record decisions and tasks right at the item of the minutes and follow them across all meetings.
+    points:
+      - Decision with result, votes, amount and condition, repeal or replace earlier decisions
+      - Tasks with assignees and deadline, overdue ones at a glance
+      - Every member sees their own meeting tasks
+      - People responsible for categories and topics
+
+- id: satzung
+  title: Satzung und Ämter
+  icon: document
+  module: ausschuss
+  summary: Satzung und Ordnungen mit Fassungen, dazu die Ämter des Vereins mit Amtszeiten und Wahlen.
+  points:
+    - Satzung und Ordnungen in Paragraphen und Absätzen, Fassungen vergleichen
+    - Jedes Mitglied liest die geltende Satzung
+    - Ämter mit Plätzen und Amtsdauer, Ämterchronik
+    - Anstehende Wahlen und Hinweise zur Besetzung
+  docs: /docs/ausschuss/
+  en:
+    title: Bylaws and offices
+    summary: Bylaws and regulations with versions, plus the offices of the club with terms and elections.
+    points:
+      - Bylaws and regulations in sections and paragraphs, compare versions
+      - Every member reads the bylaws in force
+      - Offices with seats and term length, history of offices
+      - Upcoming elections and hints on the composition
+
+- id: mitgliederversammlung
+  title: Mitgliederversammlung
+  icon: star
+  module: ausschuss
+  summary: Die Mitgliederversammlung vorbereiten und protokollieren, mit Fristen und Hinweisen.
+  points:
+    - Vorlage mit Berichten, Entlastung, Wahlen und Anträgen
+    - Einladungsfrist und Antragsfrist mit Hinweisen, die nichts sperren
+    - Zahl der anwesenden Stimmberechtigten im Protokoll
+  docs: /docs/ausschuss/
+  en:
+    title: General assembly
+    summary: Prepare and take the minutes of the general assembly, with deadlines and hints.
+    points:
+      - Template with reports, discharge, elections and motions
+      - Notice period and motion deadline with hints that block nothing
+      - Number of voting members present in the minutes
+
 - id: kalender
   title: Kalender-Abo
   icon: clock
@@ -212,8 +424,9 @@
   points:
     - Übersicht der Gruppe mit Kacheln je Bereich, je Person anpassbar
     - Module je Gruppe ein- und ausschaltbar
-    - Export und Import des ganzen Kontos als ZIP
-    - Offene JSON-API
+    - Export und Import des ganzen Kontos als ZIP, die Mitgliederkartei bisher nur als Export
+    - Offene JSON-API für alle Module
+    - Farbmodus und Sprache gelten je Person, auf jedem Gerät
     - Optionaler MCP-Server für KI-Assistenten, jedes Mitglied handelt mit seinen eigenen Rechten
   en:
     title: Overview and export
@@ -221,6 +434,7 @@
     points:
       - Overview of the group with a tile per area, customizable per person
       - Modules can be switched on and off per group
-      - Export and import of the whole account as a ZIP
-      - Open JSON API
+      - Export and import of the whole account as a ZIP, the card index as export only for now
+      - Open JSON API for all modules
+      - Color mode and language are set per person and apply on every device
       - Optional MCP server for AI assistants, every member acts with their own permissions

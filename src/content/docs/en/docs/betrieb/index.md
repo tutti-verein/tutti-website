@@ -23,9 +23,19 @@ following steps are the more detailed route.
 4. **Create groups** as app admin and add the board, see
    [Add members](/en/docs/verein/mitglieder-aufnehmen/).
 
+To use the member records with bank data, set `DATA_ENCRYPTION_KEY` first. Tutti runs without the key, but the bank data
+stays locked. How to create it and why it must never be lost is described in
+[Data protection for operators](/en/docs/referenz/server/datenschutz/).
+
+Docker Compose is the recommended way. For Kubernetes, the repository contains a
+[Helm chart](https://github.com/tutti-verein/tutti/tree/HEAD/deploy/helm) as an example.
+
 ## Day-to-day operations
 
 - New versions are listed under [News](/en/news/). Read the changes before updating.
-- How to back up and restore is described in [Running with Docker](/en/docs/referenz/server/betrieb-mit-docker/).
+- How to back up and restore is described in
+  [Backup and updates](/en/docs/referenz/server/sicherung-und-updates/), including continuous backup with WAL-G.
+- Which measures, retention periods and documents belong to data protection is described in
+  [Data protection for operators](/en/docs/referenz/server/datenschutz/).
 - Metrics for Prometheus and the log format are described under
   [Metrics and logs](/en/docs/referenz/server/metriken-und-logs/).

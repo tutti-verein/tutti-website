@@ -172,3 +172,157 @@
   en:
     title: Inventory in the browser on the phone
     caption: The inventory figures in the phone browser.
+
+- id: mitglieder-liste
+  module: mitglieder
+  title: Mitglieder
+  caption: Die Kartei des Vereins mit Suche, Filtern und Stichtag.
+  light: server/docs/screenshots/register-liste-desktop-hell.png
+  dark: server/docs/screenshots/register-liste-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Members
+    caption: The card index of the club with search, filters and a reference date.
+
+- id: mitglieder-stammblatt
+  module: mitglieder
+  title: Stammblatt
+  caption: Das Stammblatt eines Mitglieds mit Kontakt, persönlichen Angaben und eigenen Feldern.
+  light: server/docs/screenshots/register-stammblatt-desktop-hell.png
+  dark: server/docs/screenshots/register-stammblatt-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Master sheet
+    caption: The master sheet of a member with contacts, personal details and custom fields.
+
+- id: mitglieder-ehrungen
+  module: mitglieder
+  title: Ehrungen
+  caption: Wer in diesem Jahr für welche Ehrung an der Reihe ist.
+  light: server/docs/screenshots/register-ehrungen-desktop-hell.png
+  dark: server/docs/screenshots/register-ehrungen-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Honours
+    caption: Who is due for which honour this year.
+
+- id: mitglieder-geaenderte-daten
+  module: mitglieder
+  title: Geänderte Daten
+  caption: Der Mitgliederwart sieht, was Mitglieder an ihren Daten geändert haben.
+  light: server/docs/screenshots/register-geaenderte-daten-desktop-hell.png
+  dark: server/docs/screenshots/register-geaenderte-daten-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Changed data
+    caption: The membership secretary sees what members have changed in their data.
+
+- id: mitglieder-meine-daten-handy
+  module: mitglieder
+  title: Meine Daten im Browser auf dem Handy
+  caption: Anschrift, Kontakte und Einwilligungen im Handy-Browser selbst pflegen.
+  light: server/docs/screenshots/register-meine-daten-handy-hell.png
+  dark: server/docs/screenshots/register-meine-daten-handy-dunkel.png
+  device: phone
+  en:
+    title: My data in the browser on the phone
+    caption: Maintain your address, contacts and consents in the phone browser.
+
+- id: mitglieder-liste-handy
+  module: mitglieder
+  title: Mitglieder im Browser auf dem Handy
+  caption: Die Mitgliederliste im Handy-Browser.
+  light: server/docs/screenshots/register-liste-handy-hell.png
+  dark: server/docs/screenshots/register-liste-handy-dunkel.png
+  device: phone
+  en:
+    title: Members in the browser on the phone
+    caption: The member list in the phone browser.
+
+- id: ausschuss-sitzungen
+  module: ausschuss
+  title: Sitzungen
+  caption: Die Sitzungsliste des Ausschusses, kommende und vergangene Sitzungen nach Jahr.
+  light: server/docs/screenshots/ausschuss-sitzungen-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-sitzungen-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Meetings
+    caption: The meeting list of the committee, upcoming and past meetings by year.
+
+- id: ausschuss-protokoll
+  module: ausschuss
+  title: Protokoll
+  caption: Das Protokoll einer Sitzung mit Teilnahme, Punkten, Beschlüssen und Aufgaben.
+  light: server/docs/screenshots/ausschuss-protokoll-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-protokoll-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Minutes
+    caption: The minutes of a meeting with attendance, items, decisions and tasks.
+
+- id: ausschuss-unterschrift
+  module: ausschuss
+  title: Unterschrift
+  caption: Das Protokoll wird in Tutti unterzeichnet.
+  light: server/docs/screenshots/ausschuss-unterschrift-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-unterschrift-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Signature
+    caption: The minutes are signed in Tutti.
+
+- id: ausschuss-beschluesse
+  module: ausschuss
+  title: Beschlüsse
+  caption: Das Beschlussbuch mit allen Beschlüssen des Ausschusses.
+  light: server/docs/screenshots/ausschuss-beschluesse-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-beschluesse-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Decisions
+    caption: The decision book with all decisions of the committee.
+
+- id: ausschuss-satzung
+  module: ausschuss
+  title: Satzung
+  caption: Die Satzung des Vereins mit ihren Fassungen.
+  light: server/docs/screenshots/ausschuss-satzung-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-satzung-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Bylaws
+    caption: The bylaws of the club with their versions.
+
+- id: ausschuss-aemter
+  module: ausschuss
+  title: Ämter
+  caption: Die Ämter des Vereins mit Plätzen, Amtsdauer und Verweis auf die Satzung.
+  light: server/docs/screenshots/ausschuss-aemter-desktop-hell.png
+  dark: server/docs/screenshots/ausschuss-aemter-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Offices
+    caption: The offices of the club with seats, term length and a reference to the bylaws.
+
+- id: ausschuss-unterschrift-handy
+  module: ausschuss
+  title: Unterschrift im Browser auf dem Handy
+  caption: Die Unterschrift unter dem Protokoll im Handy-Browser.
+  light: server/docs/screenshots/ausschuss-unterschrift-handy-hell.png
+  dark: server/docs/screenshots/ausschuss-unterschrift-handy-dunkel.png
+  device: phone
+  en:
+    title: Signature in the browser on the phone
+    caption: Signing the minutes in the phone browser.
+
+- id: ausschuss-satzung-handy
+  module: ausschuss
+  title: Satzung im Browser auf dem Handy
+  caption: Die Satzung im Handy-Browser.
+  light: server/docs/screenshots/ausschuss-satzung-handy-hell.png
+  dark: server/docs/screenshots/ausschuss-satzung-handy-dunkel.png
+  device: phone
+  en:
+    title: Bylaws in the browser on the phone
+    caption: The bylaws in the phone browser.

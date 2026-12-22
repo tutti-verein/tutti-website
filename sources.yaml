@@ -17,7 +17,7 @@
 #   pages     to: address below the source, title: name in the sidebar (stays the same when the
 #             source is unreachable), from: file in the repository, sections: only these "## "
 #             headings of the file (one page may combine several), group: subgroup in the sidebar,
-#             area: id of a module (noten, inventar, organisation): the page appears in the sidebar group
+#             area: id of a module (noten, inventar, organisation, mitglieder, ausschuss): the page appears in the sidebar group
 #             of that module's documentation area instead of the group of the source
 #   files     extra files to copy (screenshots for the start page, downloads); images that a
 #             page shows are copied without an entry here
@@ -88,12 +88,30 @@ sources:
         from: docs/funktionen.md
         sections: [Organisation]
         sections_en: [Organization]
+      - to: funktionen-mitglieder
+        area: mitglieder
+        title: Mitgliederverwaltung im Detail
+        title_en: Member records in detail
+        from: docs/funktionen.md
+        sections: [Mitgliederverwaltung]
+        sections_en: [Member records]
+      - to: funktionen-ausschuss
+        area: ausschuss
+        title: Ausschuss im Detail
+        title_en: Committee in detail
+        from: docs/funktionen.md
+        sections: [Ausschuss]
+        sections_en: [Committee]
       - to: funktionen
         title: Gruppen, Konten und Betrieb
         title_en: Groups, accounts and operation
         from: docs/funktionen.md
         sections: ["Gruppen, Konten und Betrieb"]
         sections_en: ["Groups, accounts and operation"]
+      - to: datenschutz
+        title: Datenschutz für Betreiber
+        title_en: Data protection for operators
+        from: docs/datenschutz.md
       - to: profilbilder
         title: Profilbilder und Bild-Fallback
         title_en: Profile pictures and image fallback
@@ -167,6 +185,34 @@ sources:
       - docs/screenshots/inventar-handy-hell.png
       - docs/screenshots/inventar-desktop-dunkel.png
       - docs/screenshots/inventar-desktop-hell.png
+      - docs/screenshots/register-liste-desktop-hell.png
+      - docs/screenshots/register-liste-desktop-dunkel.png
+      - docs/screenshots/register-stammblatt-desktop-hell.png
+      - docs/screenshots/register-stammblatt-desktop-dunkel.png
+      - docs/screenshots/register-ehrungen-desktop-hell.png
+      - docs/screenshots/register-ehrungen-desktop-dunkel.png
+      - docs/screenshots/register-geaenderte-daten-desktop-hell.png
+      - docs/screenshots/register-geaenderte-daten-desktop-dunkel.png
+      - docs/screenshots/register-meine-daten-handy-hell.png
+      - docs/screenshots/register-meine-daten-handy-dunkel.png
+      - docs/screenshots/register-liste-handy-hell.png
+      - docs/screenshots/register-liste-handy-dunkel.png
+      - docs/screenshots/ausschuss-sitzungen-desktop-hell.png
+      - docs/screenshots/ausschuss-sitzungen-desktop-dunkel.png
+      - docs/screenshots/ausschuss-protokoll-desktop-hell.png
+      - docs/screenshots/ausschuss-protokoll-desktop-dunkel.png
+      - docs/screenshots/ausschuss-unterschrift-desktop-hell.png
+      - docs/screenshots/ausschuss-unterschrift-desktop-dunkel.png
+      - docs/screenshots/ausschuss-beschluesse-desktop-hell.png
+      - docs/screenshots/ausschuss-beschluesse-desktop-dunkel.png
+      - docs/screenshots/ausschuss-satzung-desktop-hell.png
+      - docs/screenshots/ausschuss-satzung-desktop-dunkel.png
+      - docs/screenshots/ausschuss-aemter-desktop-hell.png
+      - docs/screenshots/ausschuss-aemter-desktop-dunkel.png
+      - docs/screenshots/ausschuss-unterschrift-handy-hell.png
+      - docs/screenshots/ausschuss-unterschrift-handy-dunkel.png
+      - docs/screenshots/ausschuss-satzung-handy-hell.png
+      - docs/screenshots/ausschuss-satzung-handy-dunkel.png
 
   # The apps follow once their repositories are public on GitHub, for example:
   # - key: ios
