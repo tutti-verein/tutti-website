@@ -11,12 +11,16 @@ Roles bundle permissions. Each member can have several roles, and the permission
 
 Every group has these roles from the start:
 
-- **Member** sees sheet music, setlists, and their own folder.
+- **Member** sees sheet music, setlists, and their own folder. In the group that leads the accounting, they also hand in
+  their own expenses.
 - **Board** manages the group and may do everything in every module.
 - **Music librarian** maintains sheet music, imports, loans, and setlists.
 - **Inventory manager** maintains the inventory.
 - **Membership secretary** maintains the card index of the members, without fees and bank data.
-- **Committee** may do everything in the modules, only reads the card index and does not manage the group.
+- **Treasurer** keeps the accounting, plus fees, bank data and direct debits in the member records.
+- **Auditor** views and audits the accounting without booking anything.
+- **Committee** may do almost everything in the modules. They only read the card index, only hand in their own expenses in
+  the accounting, and do not manage the group.
 
 The exact permissions are described under [Roles and permissions](/en/docs/referenz/server/rollen-und-rechte/).
 

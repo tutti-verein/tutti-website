@@ -3,11 +3,11 @@
 
 name: Tutti
 tagline: Vereinsverwaltung für Musikvereine
-claim: Noten, Mitglieder, Inventar und Organisation für deinen Verein.
+claim: Noten, Mitglieder, Inventar, Organisation und Buchhaltung für deinen Verein.
 description: >-
   Tutti ist die selbst gehostete Vereinsverwaltung für Musikvereine: Notensätze mit Setlists,
   Mitgliederkartei mit Ehrungen und Beiträgen, Inventar mit Ausgabe per Scan, Veranstaltungen mit Helfern und
-  Schichten und die Sitzungen des Ausschusses. Open Source, ohne Tracking, die Daten bleiben beim Verein.
+  Schichten, die Sitzungen des Ausschusses und die Buchhaltung mit Belegen und Kassenprüfung. Open Source, ohne Tracking, die Daten bleiben beim Verein.
 
 repository: https://github.com/tutti-verein/tutti
 issues: https://github.com/tutti-verein/tutti/issues
@@ -20,10 +20,11 @@ demo: "https://demo.tutti-verein.app/demo"
 # RELEASE_STAGE in the repository tutti; label: "" hides both notices once Tutti is stable. The
 # badge on the start page links to the self-hosting page, which shows the text.
 stage:
-  label: Alpha
+  label: Beta
   text: >-
-    Tutti ist noch in Entwicklung, einige Funktionen fehlen noch. Oberfläche, API und Datenformat
-    können sich zwischen zwei Releases ändern.
+    Alle geplanten Module sind da und werden noch erprobt, die Apps für iPhone, iPad und Android folgen. Die API
+    wird nur noch erweitert, Updates übernehmen vorhandene Daten. Oberfläche und Einstellungen können sich noch
+    ändern.
 
 # One public address for everything; the domain has a catch-all
 contact:
@@ -77,15 +78,16 @@ footer:
 # to the English pages; until a page exists the layout links the German one (src/lib/pages.ts).
 en:
   tagline: Club management for music associations
-  claim: Sheet music, members, inventory and organization for your club.
+  claim: Sheet music, members, inventory, organization and accounting for your club.
   description: >-
     Tutti is the self-hosted club management for music associations: score sets with setlists,
     member records with honours and fees, inventory with checkout by scan, events with helpers and
-    shifts, and the meetings of the committee. Open source, no tracking, the data stays with the club.
+    shifts, the meetings of the committee, and accounting with receipts and audits. Open source, no tracking, the data stays with the club.
   stage:
     text: >-
-      Tutti is still in development and some features are missing. The interface, the API and the
-      data format can change between two releases.
+      All planned modules are there and still being tried out, the apps for iPhone, iPad and Android will follow. The
+      API will only be extended from now on, and updates carry over existing data. The interface and the settings can
+      still change.
   navigation:
     - label: Features
       href: /en/features/

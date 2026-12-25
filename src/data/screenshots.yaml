@@ -326,3 +326,91 @@
   en:
     title: Bylaws in the browser on the phone
     caption: The bylaws in the phone browser.
+
+- id: buchhaltung
+  module: buchhaltung
+  title: Buchhaltung
+  caption: Die Startseite der Buchhaltung mit dem, was zu erledigen ist, und den Beständen der Geldkonten.
+  light: server/docs/screenshots/buchhaltung-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Accounting
+    caption: The start page of the accounting with what is to do and the balances of the money accounts.
+
+- id: buchhaltung-buchungen
+  module: buchhaltung
+  title: Buchungen
+  caption: Einnahmen und Ausgaben mit Sachkonto, Filtern und Summen.
+  light: server/docs/screenshots/buchhaltung-buchungen-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-buchungen-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Bookings
+    caption: Income and expenses with ledger account, filters and sums.
+
+- id: buchhaltung-bankabgleich
+  module: buchhaltung
+  title: Bankabgleich
+  caption: Umsätze eines eingelesenen Kontoauszugs, die noch keiner Buchung zugeordnet sind.
+  light: server/docs/screenshots/buchhaltung-bankabgleich-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-bankabgleich-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Bank reconciliation
+    caption: Transactions of an imported bank statement that are not assigned to a booking yet.
+
+- id: buchhaltung-spenden
+  module: buchhaltung
+  title: Spenden
+  caption: Geldspenden, Sachspenden und Verzicht auf Erstattung mit dem Stand der Bestätigung.
+  light: server/docs/screenshots/buchhaltung-spenden-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-spenden-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Donations
+    caption: Gifts of money, gifts in kind and waived refunds with the state of the donation receipt.
+
+- id: buchhaltung-budget
+  module: buchhaltung
+  title: Budget
+  caption: Plan, Ist und Rest je Kostenstelle und Konto.
+  light: server/docs/screenshots/buchhaltung-budget-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-budget-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Budget
+    caption: Plan, actual and what is left per cost center and account.
+
+- id: buchhaltung-kassenbericht
+  module: buchhaltung
+  title: Kassenbericht
+  caption: Der Kassenbericht eines Geschäftsjahrs für die Mitgliederversammlung.
+  light: server/docs/screenshots/buchhaltung-auswertung-desktop-hell.png
+  dark: server/docs/screenshots/buchhaltung-auswertung-desktop-dunkel.png
+  device: desktop
+  en:
+    title: Annual report
+    caption: The annual report of a fiscal year for the general assembly.
+
+- id: buchhaltung-meine-auslagen-handy
+  module: buchhaltung
+  title: Meine Auslagen im Browser auf dem Handy
+  caption: Eigene Auslagen im Handy-Browser einreichen und ihren Stand sehen.
+  light: server/docs/screenshots/buchhaltung-meine-auslagen-handy-hell.png
+  dark: server/docs/screenshots/buchhaltung-meine-auslagen-handy-dunkel.png
+  device: phone
+  en:
+    title: My expenses in the browser on the phone
+    caption: Hand in your own expenses in the phone browser and see how they stand.
+
+- id: buchhaltung-handy
+  module: buchhaltung
+  title: Buchhaltung im Browser auf dem Handy
+  caption: Die Startseite der Buchhaltung im Handy-Browser.
+  light: server/docs/screenshots/buchhaltung-handy-hell.png
+  dark: server/docs/screenshots/buchhaltung-handy-dunkel.png
+  device: phone
+  en:
+    title: Accounting in the browser on the phone
+    caption: The start page of the accounting in the phone browser.

@@ -21,8 +21,8 @@ Postgres per Compose in wenigen Schritten. Die folgenden Schritte sind der ausf�
 4. **Gruppen anlegen** als App-Admin und den Vorstand aufnehmen, siehe
    [Mitglieder aufnehmen](/docs/verein/mitglieder-aufnehmen/).
 
-Wer die Mitgliederverwaltung mit Bankdaten nutzen will, setzt vorher `DATA_ENCRYPTION_KEY`. Ohne den Schl체ssel l채uft
-Tutti, die Bankdaten bleiben aber gesperrt. Wie er entsteht und warum er nie verloren gehen darf, steht unter
+Wer in Mitgliederverwaltung oder Buchhaltung mit Bankdaten arbeiten will, setzt vorher `DATA_ENCRYPTION_KEY`. Ohne den
+Schl체ssel l채uft Tutti, die Bankdaten bleiben aber gesperrt. Wie er entsteht und warum er nie verloren gehen darf, steht unter
 [Datenschutz f체r Betreiber](/docs/referenz/server/datenschutz/).
 
 Docker Compose ist der empfohlene Weg. F체r Kubernetes liegt im Repository ein
