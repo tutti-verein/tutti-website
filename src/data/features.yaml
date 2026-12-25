@@ -267,6 +267,48 @@
       - The IBAN is encrypted in the database, only the country and the last four digits are shown
       - Log of who viewed or changed bank data
 
+- id: beitragseinzug
+  title: Beitragseinzug per Lastschrift
+  icon: right-arrow
+  module: mitglieder
+  summary: Tutti berechnet die fälligen Beiträge und erstellt die SEPA-Datei für die Bank. Freigegeben wird sie im Onlinebanking.
+  points:
+    - Vorschau je Zahler mit Warnungen, etwa bei fehlender IBAN oder verfallenem Mandat
+    - Je Person, Beitrag und Zeitraum nur eine Forderung
+    - Rücklastschriften mit Grund und Gebühr eintragen, der nächste Lauf zieht erneut ein
+    - Offene, bezahlte und erlassene Beiträge in einer Liste
+  docs: /docs/mitglieder/
+  en:
+    title: Fee collection by direct debit
+    summary: Tutti works out the fees that are due and creates the SEPA file for the bank. You release it in your online banking.
+    points:
+      - Preview per payer with warnings, for example about a missing IBAN or an expired mandate
+      - Only one charge per person, fee and period
+      - Enter returned debits with reason and fee, the next run collects again
+      - Open, paid and waived fees in one list
+
+- id: mitglieder-import
+  title: Import aus vorhandenen Listen
+  icon: add-document
+  module: mitglieder
+  summary: Mitglieder aus CSV- und Excel-Listen übernehmen, etwa aus Commusic oder einem anderen Programm.
+  points:
+    - Bis zu 20 Listen auf einmal, Tutti führt sie zu einer Person je Mitglied zusammen
+    - Bericht vor dem Übernehmen zeigt, was mit jeder Person geschieht
+    - Vorhandene Angaben werden nur auf Wunsch überschrieben
+    - Fotos als ZIP-Datei, benannt nach der Mitgliedsnummer
+    - Beiträge und Bankdaten trägt der Kassier danach ein
+  docs: /docs/mitglieder/
+  en:
+    title: Import from existing lists
+    summary: Take over members from CSV and Excel lists, for example from Commusic or another program.
+    points:
+      - Up to 20 lists at once, Tutti merges them into one person per member
+      - A report shows what happens to each person before anything is taken over
+      - Existing data are overwritten only on request
+      - Photos as a ZIP file, named after the member number
+      - The treasurer enters fees and bank data afterwards
+
 - id: mitgliederlisten
   title: Listen und Verbandsmeldung
   icon: list-format
@@ -403,6 +445,140 @@
       - Notice period and motion deadline with hints that block nothing
       - Number of voting members present in the minutes
 
+- id: buchungen
+  title: Buchungen und Belege
+  icon: notes
+  module: buchhaltung
+  summary: Einnahmen, Ausgaben und Umbuchungen erfassen, auf dem Handy mit Foto des Belegs.
+  points:
+    - Entwürfe prüfen und buchen, die Nummern je Geschäftsjahr haben keine Lücken
+    - Beträge auf mehrere Sachkonten und Kostenstellen aufteilen
+    - Kontenplan für Musikvereine als Auszug aus SKR 42 oder eigene Konten
+    - Wiederkehrende Buchungen wie Miete entstehen als Entwurf
+  docs: /docs/buchhaltung/
+  en:
+    title: Bookings and receipts
+    summary: Record income, expenses and transfers, on the phone with a photo of the receipt.
+    points:
+      - Check drafts and book them, the numbers per fiscal year have no gaps
+      - Split amounts over several ledger accounts and cost centers
+      - Chart of accounts for music clubs as an excerpt of the German SKR 42, or your own accounts
+      - Recurring bookings such as rent are created as drafts
+
+- id: bankabgleich
+  title: Bankabgleich
+  icon: random
+  module: buchhaltung
+  summary: Den Kontoauszug der Bank hochladen und Umsatz für Umsatz abhaken. Tutti hat keine Verbindung zur Bank.
+  points:
+    - CAMT.053-Dateien, CSV der Banken und der Aktivitätenbericht von PayPal
+    - Tutti schlägt passende Buchungen vor, du bestätigst sie
+    - Bankregeln merken sich Sachkonto und Kostenstelle
+    - Saldo der Bank und Bestand in den Büchern nebeneinander
+  docs: /docs/buchhaltung/
+  en:
+    title: Bank reconciliation
+    summary: Upload the statement of your bank and tick off one transaction after the other. Tutti has no connection to the bank.
+    points:
+      - CAMT.053 files, CSV files of banks and the German activity report of PayPal
+      - Tutti suggests bookings that fit, you confirm them
+      - Bank rules remember ledger account and cost center
+      - Balance of the bank and balance of the books side by side
+
+- id: kaufvorschlaege
+  title: Vorschläge aus Noten, Inventar und Veranstaltungen
+  icon: puzzle
+  module: buchhaltung
+  summary: Käufe, Reparaturen und abgeschlossene Festkassen warten beim Kassier als Vorschlag. Von selbst gebucht wird nie.
+  points:
+    - Betrag, Händler und Beleg kommen aus dem Kauf mit
+    - Ändert jemand den Kauf später, meldet sich der Vorschlag wieder
+    - Käufe von vor der Einführung lassen sich nachholen
+  docs: /docs/buchhaltung/
+  en:
+    title: Suggestions from sheet music, inventory and events
+    summary: Purchases, repairs and closed event cash registers wait for the treasurer as a suggestion. Nothing is ever booked by itself.
+    points:
+      - Amount, shop and receipt come along from the purchase
+      - When somebody changes the purchase later, the suggestion comes back
+      - Purchases from before the introduction can be added later
+
+- id: auslagen
+  title: Auslagen erstatten
+  icon: heart
+  module: buchhaltung
+  summary: Mitglieder fotografieren den Beleg und reichen ihn ein, der Kassier gibt ihn frei und bezahlt.
+  points:
+    - Mitglieder der Gruppe, die die Buchhaltung führt, sehen den Stand ihrer eigenen Auslagen
+    - Rückfrage, Ablehnung mit Grund und auf Wunsch zweite Freigabe ab einem Betrag
+    - Eine SEPA-Datei für alle freigegebenen Auslagen, überwiesen wird im Onlinebanking
+    - Verzicht auf die Erstattung als Spende
+  docs: /docs/buchhaltung/
+  en:
+    title: Pay back expenses
+    summary: Members take a photo of the receipt and hand it in, the treasurer approves and pays it.
+    points:
+      - Members of the group that leads the accounting see how their own expenses stand
+      - Questions, rejection with a reason and, if wanted, a second approval from an amount on
+      - One SEPA file for all approved expenses, you transfer the money in your online banking
+      - Do without the refund and donate it
+
+- id: spenden
+  title: Spenden
+  icon: star
+  module: buchhaltung
+  summary: Geldspenden, Sachspenden und Verzicht auf Erstattung erfassen und Zuwendungsbestätigungen als PDF erstellen.
+  points:
+    - Einzeln oder für ein ganzes Jahr, auf Wunsch als Sammelbestätigung
+    - Aufbau und Wortlaut nach den Mustern der Finanzverwaltung
+    - Ob eine Spende abziehbar ist, entscheidet der Verein
+  docs: /docs/buchhaltung/
+  en:
+    title: Donations
+    summary: Record gifts of money, gifts in kind and waived refunds and create donation receipts as PDF.
+    points:
+      - One by one or for a whole year, if wanted as a collective receipt
+      - Layout and wording follow the templates of the German tax administration, in German only
+      - Whether a donation is deductible is up to the club
+
+- id: budget
+  title: Budget und Auswertungen
+  icon: analytics
+  module: buchhaltung
+  summary: Das Jahr je Kostenstelle planen, Plan und Ist vergleichen und den Kassenbericht für die Mitgliederversammlung erstellen.
+  points:
+    - Gruppen und Projekte als Kostenstellen, das Budget steht auch am Projekt
+    - Kassenbericht mit Vorjahr, auch zum Präsentieren
+    - Einnahmen und Ausgaben nach den steuerlichen Bereichen des Vereins
+    - Download als Excel und CSV, Berichte auch als PDF
+  docs: /docs/buchhaltung/
+  en:
+    title: Budget and reports
+    summary: Plan the year per cost center, compare plan and actual, and create the annual report for the general assembly.
+    points:
+      - Groups and projects as cost centers, the budget is shown on the project too
+      - Annual report with the previous year, also for presenting
+      - Income and expenses by the tax areas of a German club
+      - Download as Excel and CSV, reports also as PDF
+
+- id: kassenpruefung
+  title: Festschreiben und Kassenprüfung
+  icon: approve-check-circle
+  module: buchhaltung
+  summary: Fertige Monate festschreiben, danach ändert sie niemand mehr. Die Kassenprüfer prüfen am eigenen Gerät.
+  points:
+    - Fehler werden mit einem Storno korrigiert, das Protokoll zeigt jede Änderung
+    - Stichproben ziehen, Buchungen abhaken, Rückfragen stellen
+    - Prüfbericht als PDF, alle Belege als ZIP
+  docs: /docs/buchhaltung/
+  en:
+    title: Locking and audit
+    summary: Lock finished months, after that nobody changes them any more. The auditors check the books on their own device.
+    points:
+      - Mistakes are corrected with a reversal, the audit log shows every change
+      - Draw samples, tick off bookings, ask questions
+      - Audit report as PDF, all receipts as ZIP
+
 - id: kalender
   title: Kalender-Abo
   icon: clock
@@ -424,8 +600,8 @@
   points:
     - Übersicht der Gruppe mit Kacheln je Bereich, je Person anpassbar
     - Module je Gruppe ein- und ausschaltbar
-    - Export und Import des ganzen Kontos als ZIP, die Mitgliederkartei bisher nur als Export
-    - Offene JSON-API für alle Module
+    - Export und Import des ganzen Kontos als ZIP, mit Mitgliederkartei und Buchhaltung
+    - Offene JSON-API für alle Module, die nur noch erweitert wird
     - Farbmodus und Sprache gelten je Person, auf jedem Gerät
     - Optionaler MCP-Server für KI-Assistenten, jedes Mitglied handelt mit seinen eigenen Rechten
   en:
@@ -434,7 +610,7 @@
     points:
       - Overview of the group with a tile per area, customizable per person
       - Modules can be switched on and off per group
-      - Export and import of the whole account as a ZIP, the card index as export only for now
-      - Open JSON API for all modules
+      - Export and import of the whole account as a ZIP, with card index and accounting
+      - Open JSON API for all modules that will only be extended from now on
       - Color mode and language are set per person and apply on every device
       - Optional MCP server for AI assistants, every member acts with their own permissions

@@ -37,10 +37,10 @@
   icon: star
   status: available
   docs: /docs/mitglieder/
-  summary: Kartei des ganzen Vereins mit Verläufen, Ehrungen, Qualifikationen und Beiträgen. Ihre eigenen Daten pflegen die Mitglieder selbst.
+  summary: Kartei des ganzen Vereins mit Verläufen, Ehrungen, Qualifikationen und Beitragseinzug per Lastschrift. Ihre eigenen Daten pflegen die Mitglieder selbst.
   en:
     title: Member records
-    summary: One card index for the whole club with histories, honours, qualifications and fees. Members keep their own data up to date.
+    summary: One card index for the whole club with histories, honours, qualifications and fee collection by direct debit. Members keep their own data up to date.
 
 - id: ausschuss
   title: Ausschuss
@@ -55,8 +55,9 @@
 - id: buchhaltung
   title: Buchhaltung
   icon: analytics
-  status: planned
-  summary: Belege und Buchungen, Verbindung zu Noten und Inventar, Budget je Kostenstelle und Export nach DATEV.
+  status: available
+  docs: /docs/buchhaltung/
+  summary: Buchungen mit Belegen, Bankabgleich, Auslagen, Spenden, Budget und Kassenprüfung. Käufe aus Noten und Inventar warten als Vorschläge.
   en:
     title: Accounting
-    summary: Receipts and bookings, connection to sheet music and inventory, budget per cost center and export to DATEV.
+    summary: Bookings with receipts, bank reconciliation, expenses, donations, budget and audit. Purchases of sheet music and inventory wait as suggestions.

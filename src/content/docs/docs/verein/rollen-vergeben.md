@@ -11,12 +11,16 @@ Rollen bündeln Berechtigungen. Jedes Mitglied kann mehrere Rollen haben, die Re
 
 Jede Gruppe hat diese Rollen von Anfang an:
 
-- **Mitglied** sieht Noten, Setlists und die eigene Mappe.
+- **Mitglied** sieht Noten, Setlists und die eigene Mappe. In der Gruppe, die die Buchhaltung führt, reicht es auch eigene
+  Auslagen ein.
 - **Vorstand** verwaltet die Gruppe und darf in jedem Modul alles.
 - **Notenwart** pflegt Noten, Importe, Ausleihen und Setlists.
 - **Inventarwart** pflegt das Inventar.
 - **Mitgliederwart** pflegt die Mitgliederkartei, ohne Beiträge und Bankdaten.
-- **Ausschuss** darf in den Modulen alles, liest die Mitgliederkartei nur und verwaltet die Gruppe nicht.
+- **Kassier** führt die Buchhaltung, dazu Beiträge, Bankdaten und Lastschriften in der Mitgliederverwaltung.
+- **Kassenprüfer** sieht die Buchhaltung an und prüft sie, ohne etwas zu buchen.
+- **Ausschuss** darf in den Modulen fast alles. Die Mitgliederkartei liest er nur, in der Buchhaltung reicht er nur eigene
+  Auslagen ein, und die Gruppe verwaltet er nicht.
 
 Die genauen Rechte stehen unter [Rollen und Rechte](/docs/referenz/server/rollen-und-rechte/).
 

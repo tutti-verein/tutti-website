@@ -66,7 +66,7 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   noch auf `/app/`. Handy-Screenshots zeigen die Web-Oberfläche im Browser und sagen das in Titel oder Beschreibung.
 - Listen bleiben in der Reihenfolge der Datei. Content Collections sortieren alphabetisch, deshalb liest
   `site-data.ts` die YAML-Dateien selbst.
-- `stage` in `site.yaml` ist die Entwicklungsstufe von Tutti (derzeit „Alpha“, gleicher Wert wie `RELEASE_STAGE` im
+- `stage` in `site.yaml` ist die Entwicklungsstufe von Tutti (derzeit „Beta“, gleicher Wert wie `RELEASE_STAGE` im
   Repo `Tutti`). Startseite und „Selbst hosten“ zeigen sie, `label: ""` blendet beide Hinweise aus.
 - Release-Notes auf „Neuigkeiten“ setzt `scripts/lib/release-notes.mjs` um (Listen, Zitate, Fett, Code, URLs,
   alles escapt). Ein Zitat erscheint als Hinweis, so etwa der Hinweis auf die Entwicklungsstufe aus `release.yaml`.
@@ -92,7 +92,7 @@ umzubauen, und lässt `scripts/verify.sh` laufen. Inhaltliche Änderungen gehen 
   `index.md` als Überblick, englisch unter `src/content/docs/en/docs/<modul>/`), in der Sidebar eine Gruppe je Modul
   (`moduleSidebars()` in `astro.config.mjs`, aus `src/data/modules.yaml`, Status `available`). Eine Seite in `sources.yaml` mit `area: <modul>` steht in dieser Gruppe
   statt in „Referenz“. So kommen die `## `-Abschnitte von `docs/funktionen.md` aus Tutti (Noten und Setlists + Import,
-  Inventar, Organisation, Mitgliederverwaltung, Ausschuss) in ihre Modulbereiche, „Gruppen, Konten und Betrieb“ bleibt in der Referenz.
+  Inventar, Organisation, Mitgliederverwaltung, Ausschuss, Buchhaltung) in ihre Modulbereiche, „Gruppen, Konten und Betrieb“ bleibt in der Referenz.
 - Ein neues Repo (z. B. die Apps, sobald sie auf GitHub sind) bekommt einen Eintrag in `sources.yaml`, sonst nichts.
 - Abschnittsnamen in `sources.yaml` müssen exakt den Überschriften im Repo entsprechen. Wird dort eine Überschrift
   umbenannt, schlägt die Übernahme fehl, und das Deployment bricht ab (`--strict`). Das trifft die ganze Quelle: Fehlt

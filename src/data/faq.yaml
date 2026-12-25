@@ -16,6 +16,18 @@
   question: Ich habe mich angemeldet, sehe aber nichts. Was nun?
   answer: Anmelden allein macht noch nicht zum Mitglied. Der Vorstand deiner Gruppe nimmt dich unter Verwaltung → Mitglieder auf, danach siehst du die Noten. Nutzt dein Verein die Mitgliederverwaltung, bekommst du stattdessen vom Mitgliederwart einen persönlichen Zugangslink.
 
+- id: umstieg
+  question: Können wir unsere Mitgliederliste übernehmen?
+  answer: Ja, als CSV- oder Excel-Datei. Vor dem Übernehmen zeigt ein Bericht, was mit jeder Person geschieht. Beiträge und Bankdaten trägt der Kassier danach ein. Dafür braucht die Gruppe das Modul Mitgliederverwaltung.
+
+- id: bank
+  question: Greift Tutti auf unser Bankkonto zu?
+  answer: Nein. Tutti erstellt Dateien für Lastschriften und Überweisungen, die der Kassier im Onlinebanking hochlädt und freigibt. Kontoauszüge lädt er selbst in Tutti hoch.
+
+- id: steuer
+  question: Ersetzt die Buchhaltung die Steuerberatung?
+  answer: Nein. Tutti hilft beim Buchen, bei Belegen und Berichten. Steuerliche Fragen klärt der Verein mit jemandem, der Steuerwissen hat.
+
 - id: app
   question: Wie verbinde ich die App mit unserem Server?
   answer: Auf deiner Profilseite in Tutti steht ein QR-Code. Scanne ihn mit der App, sie übernimmt die Adresse des Servers. Alternativ gibst du die Adresse von Hand ein.
@@ -43,6 +55,21 @@
   lang: en
   question: I signed in but cannot see anything. What now?
   answer: Signing in alone does not make you a member. The board of your group adds you under Administration → Members, after that you see the sheet music. If your club uses the member records, the membership secretary gives you a personal access link instead.
+
+- id: en-switch
+  lang: en
+  question: Can we take over our list of members?
+  answer: Yes, as a CSV or Excel file. Before anything is taken over, a report shows what happens to each person. The treasurer enters fees and bank data afterwards. The group needs the member records module for this.
+
+- id: en-bank
+  lang: en
+  question: Does Tutti access our bank account?
+  answer: No. Tutti creates files for direct debits and transfers, which the treasurer uploads and releases in the online banking. They upload bank statements to Tutti themselves.
+
+- id: en-tax
+  lang: en
+  question: Does the accounting replace tax advice?
+  answer: No. Tutti helps with bookings, receipts and reports. The club settles tax questions with somebody who knows about taxes.
 
 - id: en-app
   lang: en

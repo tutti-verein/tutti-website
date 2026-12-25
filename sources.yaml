@@ -17,7 +17,7 @@
 #   pages     to: address below the source, title: name in the sidebar (stays the same when the
 #             source is unreachable), from: file in the repository, sections: only these "## "
 #             headings of the file (one page may combine several), group: subgroup in the sidebar,
-#             area: id of a module (noten, inventar, organisation, mitglieder, ausschuss): the page appears in the sidebar group
+#             area: id of a module (noten, inventar, organisation, mitglieder, ausschuss, buchhaltung): the page appears in the sidebar group
 #             of that module's documentation area instead of the group of the source
 #   files     extra files to copy (screenshots for the start page, downloads); images that a
 #             page shows are copied without an entry here
@@ -102,6 +102,13 @@ sources:
         from: docs/funktionen.md
         sections: [Ausschuss]
         sections_en: [Committee]
+      - to: funktionen-buchhaltung
+        area: buchhaltung
+        title: Buchhaltung im Detail
+        title_en: Accounting in detail
+        from: docs/funktionen.md
+        sections: [Buchhaltung]
+        sections_en: [Accounting]
       - to: funktionen
         title: Gruppen, Konten und Betrieb
         title_en: Groups, accounts and operation
@@ -213,6 +220,22 @@ sources:
       - docs/screenshots/ausschuss-unterschrift-handy-dunkel.png
       - docs/screenshots/ausschuss-satzung-handy-hell.png
       - docs/screenshots/ausschuss-satzung-handy-dunkel.png
+      - docs/screenshots/buchhaltung-desktop-hell.png
+      - docs/screenshots/buchhaltung-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-buchungen-desktop-hell.png
+      - docs/screenshots/buchhaltung-buchungen-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-bankabgleich-desktop-hell.png
+      - docs/screenshots/buchhaltung-bankabgleich-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-spenden-desktop-hell.png
+      - docs/screenshots/buchhaltung-spenden-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-budget-desktop-hell.png
+      - docs/screenshots/buchhaltung-budget-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-auswertung-desktop-hell.png
+      - docs/screenshots/buchhaltung-auswertung-desktop-dunkel.png
+      - docs/screenshots/buchhaltung-meine-auslagen-handy-hell.png
+      - docs/screenshots/buchhaltung-meine-auslagen-handy-dunkel.png
+      - docs/screenshots/buchhaltung-handy-hell.png
+      - docs/screenshots/buchhaltung-handy-dunkel.png
 
   # The apps follow once their repositories are public on GitHub, for example:
   # - key: ios

@@ -428,7 +428,9 @@ test("the features pages have a section per available module, the general functi
       assert.ok(section(html, module.id), `${page}: section #${module.id}`);
     }
     assert.ok(section(html, "allgemein")?.includes(`>${general}</h2>`), `${page}: general section`);
-    assert.ok(section(html, planned), `${page}: planned section`);
+    // The section appears only while there are planned modules
+    const anyPlanned = modules.some((entry) => entry.status === "planned");
+    assert.equal(section(html, planned) !== null, anyPlanned, `${page}: planned section`);
     // The guides link of every available module leads to its documentation area
     const prefix = page.startsWith("en/") ? "en/" : "";
     for (const module of modules.filter((entry) => entry.status === "available")) {

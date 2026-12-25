@@ -23,7 +23,7 @@ following steps are the more detailed route.
 4. **Create groups** as app admin and add the board, see
    [Add members](/en/docs/verein/mitglieder-aufnehmen/).
 
-To use the member records with bank data, set `DATA_ENCRYPTION_KEY` first. Tutti runs without the key, but the bank data
+To use bank data in the member records or the accounting, set `DATA_ENCRYPTION_KEY` first. Tutti runs without the key, but the bank data
 stays locked. How to create it and why it must never be lost is described in
 [Data protection for operators](/en/docs/referenz/server/datenschutz/).
 
